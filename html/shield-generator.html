@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title id="big-title">Shield generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="author" content="Rimbault Enzo">
+    <link rel="icon" type="image/png" href="../image-perso/boss-nass/generateur-image.png">
+    <link rel="stylesheet" href="../style/unit-style.css">
+</head>
+
+<body class="simple">
+    <header class="perso" style="display: flex; align-items: center;">
+        <div style="flex: 0 0 20%; display: flex; justify-content: center; align-items: center;">
+            <img src="../image-perso/boss-nass/generateur-image.png" alt="Shield generator" style="max-width: 100%; max-height: 100%;">
+        </div>
+        <div style="flex: 1; padding-left: 20px;">
+            <!-- Sélecteur de langue -->
+            <div class="language-switcher">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_France.svg" alt="Français"
+                    id="lang-fr"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="English"
+                    id="lang-en"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+            </div>
+
+            <h1 id="title"><u>Shield generator</u></h1>
+            <br>
+
+            <nav class="perso" style="font-size: 20px;">
+                <a class="capacite" style="color:blue !important" href="../classement-perso/coté-lumineux.html" id="lightside">Light Side</a>
+                <a class="ere" href="#" style="background-color: #6a1b9a; color: white !important; display: none;" id="unit-era"></a>
+                <span id="raids-container" style="display: flex; gap: 10px; flex-wrap: wrap;"></span>
+            </nav>
+            <br>
+            <!-- Partie pour les invocations -->
+            <section class="header-invocation">
+                <a href="../html/boss-nass.html" class="invocation-link">
+                    <img class="invocation-image main-image" src="../image-perso/boss-nass/boss-nass-image.png" alt="Boss Nass">
+                </a>
+                <h2 class="invocation" id="invocation-title">
+                    <u style="margin-left: 25px;">Original Unit: Boss Nass</u>
+                </h2>
+            </section>
+        </div>
+    </header>
+    <br>
+
+    <!-- Capacités -->
+
+    <h2 class="titre" id="basic-attack-title"><u class="speciale">[Basic] Plasma Pulse:</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="generateur basic" src="../image-perso/boss-nass/generateur-basic.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="basic-attack">
+                All Gungan allies recover 100% Protection, gain 25% Turn Meter, and have their cooldowns reduced by 1.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability1-title" u class="speciale">[Unique] Big Bombad Shielding:</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="generateur unique 1" src="../image-perso/boss-nass/generateur-unique1.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability1">
+                The Shield Generator has 10 stacks of <u class="speciale">Plasma Shielding</u>, which can't be copied, dispelled, or prevented. Whenever it takes damage it loses 1 stack.
+                <br><br>
+                While Shield Generator is active, Gungan allies have the following benefits:
+                <br><br>
+                - +500% Defense<br>
+                - Immune to critical hits<br>
+                - Take reduced damage from Percent Health damage effects
+                <br><br>
+                <u class="speciale">Plasma Shielding:</u> While the Shield Generator has this, its allies gain bonuses
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability2-title" class="speciale">[Unique] Pride of the Grand Army:</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="generateur unique 2" src="../image-perso/boss-nass/generateur-unique2.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability2">
+                The Shield Generator has no Protection, its Max Health is 1, and it can't be defeated or destroyed while it has Plasma Shielding. When all stacks of Plasma Shielding expire, the Shield Generator is destroyed. The Shield Generator is immune to buffs and debuffs and its Max Health and Max Protection can't be increased.
+                <br><br>
+                The Shield Generator has 50 stacks of <u class="speciale">Recharge</u>, which can't be copied, dispelled, or prevented. When it loses all stacks of Recharge, it takes a bonus turn and gains 50 stacks of Recharge.
+                <br><br>
+                <u class="speciale">Recharge:</u> This unit will take a bonus turn when all stacks expire
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability3-title" class="speciale">[Unique] Summoned:</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="generateur invocation" src="../image-perso/boss-nass/generateur-invocation.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability3">
+                - This unit can only be summoned to the ally slot if it's available.<br>
+                - This unit can't be summoned in certain raids. This unit can't be revived.<br>
+                - If an effect counts defeated units, this unit doesn't count.<br>
+                - When there are no other allied combatants, this unit escapes from battle.<br>
+                - A unit can't be revived if this summoned unit exists in their slot.
+            </p>
+        </div>
+    </div>
+
+
+
+    <footer>
+        <button onclick="scrollToTop()" id="scrollBtn" title="Go to top">Top</button>
+        <script src="../javascript/bouton.js"></script>
+
+        <!-- SCRIPT DE TRADUCTION -->
+        <script>
+            // Dictionnaire français
+            const translationsFr = {
+                "big-title": "Générateur de bouclier",
+                "title": "<u>Générateur de bouclier</u>",
+
+                "lightside": "Coté Lumineux",
+
+                "basic-attack-title": "<u class='speciale'>[basique] Impulsion plasma :</u>",
+                "basic-attack": " Tous les alliés Gungans récupèrent 100 % de protection, gagnent 25 % de jauge de tour et voient leurs délais diminuer de 1.",
+
+                "unique-ability1-title": "<u class='speciale'>[Unique] Gors bouclier Bombad :</u>",
+                "unique-ability1": "Le générateur de bouclier dispose de 10 cumuls de <u class='speciale'>Bouclier plasma</u> (ne peut pas être copié, dissipé ou empêché). Lorsqu'il subit Brûlure, Choc ou Vulnérabilité, il perd 1 cumul.\n\nTant que le Générateur de bouclier est actif, les alliés Gungans bénéficient des avantages suivants :\n\n- +500 % de défense\n- Immunité aux coups critiques\n- Ils subissent des dégâts réduits lorsqu'ils sont portés par des effets ciblant le pourcentage de santé.\n\n<u class='speciale'>Bouclier plasma :</u> Tant qu'une unité le possède, ses alliés obtiennent des avantages.",
+
+                "unique-ability2-title": "<u class='speciale'>[Unique] Fierté de la grande armée :</u>",
+                "unique-ability2": "Le générateur de bouclier n'a pas de protection, sa santé maximale est de 1, et il ne peut pas être vaincu tant qu'il dispose du Bouclier plasma. Lorsque tous les cumuls de Bouclier plasma expirent, le générateur de bouclier est détruit. Le générateur de bouclier est immunisé contre les améliorations et les affaiblissements. Sa santé maximale et protection maximale ne peuvent pas être augmentées.\n\nLe générateur de bouclier dispose de 50 cumuls de <u class='speciale'>Recharge</u> (ne peut pas être copié, dissipé ou empêché). Lorsqu'il perd tous ses cumuls de Recharge, il prend un tour bonus et gagne 50 cumuls de Recharge.\n\n<u class='speciale'>Recharge :</u> Cette unité disposera d'un tour bonus lorsque tous les cumuls auront été supprimés.",
+
+                "unique-ability3-title": "<u class='speciale'>[Unique] Invocation :</u>",
+                "unique-ability3": "- Cette unité ne peut pas être invoquée que si l'emplacement d'allié est disponible.\n- Cette unité ne peut pas être invoquée dans les raids.\n- Cette unité ne peut pas être ranimée.\n- Si un effet compte les unités vaincus, cette unité ne compte pas.\n- Lorsqu'il n'y a plus d'autres combattants alliés, cette unité fuit la bataille.\n- Une unité ne peut pas être ranimée si cette unité invoquée se trouve dans son emplacement.",
+
+                "invocation-title": "<u style='margin-left: 25px'>unité invocatrice : Boss Nass</u> "
+            };
+
+            const originalTexts = {};
+            let eraDataGlobal = null;
+            let raidsDataGlobal = [];
+
+            function saveOriginalTexts() {
+                for (const id in translationsFr) {
+                    const el = document.getElementById(id);
+                    if (el) originalTexts[id] = el.innerHTML;
+                }
+            }
+
+            function replaceNewLinesWithBr(text) {
+                return text.replace(/\n\s*\n/g, '<br><br>').replace(/([^\n])\n([^\n])/g, '$1<br>$2');
+            }
+
+            function switchLanguageTo(lang) {
+                sessionStorage.setItem("selectedLanguage", lang);
+
+                if (lang === "fr") {
+                    for (const [id, text] of Object.entries(translationsFr)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = replaceNewLinesWithBr(text);
+                    }
+                } else {
+                    for (const [id, text] of Object.entries(originalTexts)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = text;
+                    }
+                }
+
+                // Traduction en direct du bouton de l'Ère
+                const eraLink = document.getElementById('unit-era');
+                if (eraLink && eraDataGlobal) {
+                    eraLink.innerText = lang === "fr" ? eraDataGlobal.fr : eraDataGlobal.en;
+                }
+
+                // Traduction en direct de TOUS les boutons de raids générés
+                raidsDataGlobal.forEach((raid, index) => {
+                    const raidLink = document.getElementById(`unit-raid-${index}`);
+                    if (raidLink) {
+                        raidLink.innerText = lang === "fr" ? raid.fr : raid.en;
+                    }
+                });
+
+                updateFlagActive();
+            }
+
+            function updateFlagActive() {
+                const lang = sessionStorage.getItem("selectedLanguage") || "en";
+                if (document.getElementById("lang-en")) document.getElementById("lang-en").style.borderColor = lang === "en" ? "#007bff" : "transparent";
+                if (document.getElementById("lang-fr")) document.getElementById("lang-fr").style.borderColor = lang === "fr" ? "#007bff" : "transparent";
+            }
+
+            function loadUnitEraData() {
+                const params = new URLSearchParams(window.location.search);
+                const unitId = params.get('id') || ""; //filtre unité ici
+
+                // On retourne le fetch pour pouvoir utiliser un .then() dans l'écouteur d'événement principal
+                return fetch('https://e-rimbault.github.io/swgoh-kit/filtre-recherche/units.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const currentUnit = data.find(u => u.id === unitId);
+                        const eraLink = document.getElementById('unit-era');
+                        const raidsContainer = document.getElementById('raids-container');
+
+                        if (currentUnit) {
+                            // Gestion de l'ère
+                            if (currentUnit.era) {
+                                eraDataGlobal = currentUnit.era;
+                                eraLink.href = `../classement-perso/era.html?name=${encodeURIComponent(currentUnit.era.en)}`;
+                                eraLink.style.display = 'inline-block';
+                            }
+
+                            // Gestion dynamique des Raids multiples
+                            if (currentUnit.raids && currentUnit.raids.length > 0) {
+                                raidsDataGlobal = currentUnit.raids;
+                                raidsContainer.innerHTML = ""; 
+
+                                currentUnit.raids.forEach((raid, index) => {
+                                    const newRaidLink = document.createElement('a');
+                                    newRaidLink.id = `unit-raid-${index}`;
+                                    newRaidLink.className = 'raid';
+                                    newRaidLink.href = `../classement-perso/raid.html?name=${encodeURIComponent(raid.en)}`;
+                                    
+                                    newRaidLink.style.backgroundColor = 'orange';
+                                    newRaidLink.style.color = 'white';
+                                    newRaidLink.style.textDecoration = 'none';
+                                    newRaidLink.style.padding = '2px 8px';
+                                    newRaidLink.style.borderRadius = '4px';
+
+                                    raidsContainer.appendChild(newRaidLink);
+                                });
+                            }
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Erreur lors du chargement des données JSON :", err);
+                    });
+            }
+
+            // ✨ Modification de l'ordre d'exécution ici
+            window.addEventListener("load", () => {
+                saveOriginalTexts(); // 1. Sauvegarde l'anglais de base
+                
+                loadUnitEraData().then(() => { 
+                    // 2. ATTEND que le JSON soit chargé et que les boutons soient créés
+                    // 3. Applique enfin la langue (Français ou Anglais) sur TOUS les éléments d'un coup
+                    switchLanguageTo(sessionStorage.getItem("selectedLanguage") || "en");
+                });
+
+                document.getElementById("lang-fr").onclick = () => switchLanguageTo("fr");
+                document.getElementById("lang-en").onclick = () => switchLanguageTo("en");
+            });
+            </script>
+    </footer>
+</body>
+</html>

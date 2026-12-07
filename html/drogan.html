@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title id="big-title">Captain Drogan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="author" content="Rimbault Enzo">
+    <link rel="icon" type="image/png" href="../image-perso/drogan/drogan-image.png">
+    <link rel="stylesheet" href="../style/unit-style.css">
+</head>
+
+<body class="simple">
+    <header class="perso" style="display: flex; align-items: center;">
+        <div style="flex: 0 0 20%; display: flex; justify-content: center; align-items: center;">
+            <img src="../image-perso/drogan/drogan-image.png" alt="Captain Drogan" style="max-width: 100%; max-height: 100%;">
+        </div>
+        <div style="flex: 1; padding-left: 20px;">
+            <!-- Sélecteur de langue -->
+            <div class="language-switcher">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_France.svg" alt="Français"
+                    id="lang-fr"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="English"
+                    id="lang-en"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+            </div>
+
+            <h1 id="title"><u>Captain Drogan</u></h1>
+            <p id="description">
+                Respected Rebel Captain who employs coordinated strikes to ruin enemy forces and turn the tide of battle
+            </p>
+            <br>
+
+            <nav class="perso" style="font-size: 20px;">
+                <a class="capacite" style="color:blue !important" href="../classement-perso/coté-lumineux.html" id="lightside">Light Side</a>
+                <a class="class" href="../classement-perso/attaquant.html" id="attacker">Attacker</a>
+                <a class="capacite" href="../classement-perso/new-republic.html" id="new-republic">New Republic</a>
+                <a class="capacite" href="../classement-perso/rebelle.html" id="rebel">Rebel</a>
+                <a class="capacite" href="../classement-perso/combattant-rebelle.html" id="fighter">Rebel Fighter</a>
+                <a class="pilote" href="../classement-perso/membres-équipages.html" id="crew-members">Crew Members</a>
+                <a class="ere" href="#" style="background-color: #6a1b9a; color: white !important; display: none;" id="unit-era"></a>
+                <span id="raids-container" style="display: flex; gap: 10px; flex-wrap: wrap;"></span>
+            </nav>
+
+            <!-- lien vers le vaisseaux -->
+            <section class="header-ship">
+                <a href="../html/b-wing-rebel.html" class="ship-link">
+                    <img class="ship-image main-image" src="../image-vaisseaux/" alt="Rebel B-wing">
+                </a>
+                <h2 class="vaisseaux" id="ship-title">
+                    <u>Ship: Rebel B-wing</u>
+                </h2>
+            </section>
+            </section>
+        </div>
+    </header>
+    <br>
+
+    <img class="first" src="../image-perso/" alt=""><br>
+
+    <!-- Capacités -->
+
+    <h2 class="titre" id="basic-attack-title"><u>Basic Attack: Coordinated Shot</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Captain Drogan basic" src="../image-perso/drogan/drogan-basic.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="basic-attack">
+                Deal Special damage to target enemy. If the ally in the Leader slot is a Tank, this attack can't be evaded.
+                <br><br>
+                If it's Drogan's turn, Stun target enemy for 1 turn. If it's not Drogan's turn and the enemy is Empire, inflict Offense Down for 1 turn.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack1-title"><u>Special Attack : Fire Support (cooldown: 3)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Captain Drogan special 1" src="../image-perso/drogan/drogan-spe1.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack1">
+                Dispel all buffs and deal Special damage twice to target enemy. If they were already debuffed, deal Special damage an additional time. Inflict Burning on target enemy for 2 turns.
+                <br><br>
+                If target enemy was already Burning, inflict it on a random enemy that doesn't already have it.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack2-title"><u>Special Attack : Battle Plan (cooldown: 3)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Captain Drogan special 2" src="../image-perso/drogan/drogan-spe2.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack2">
+                Dispel all debuffs on target other ally and allies with <u class="speciale">Keen Stratagem</u>. If target other ally didn't already have Keen Stratagem, they gain it until the end of the battle, which can't be copied, dispelled, or prevented.
+                <br><br>
+                Call all allies with Keen Stratagem to assist. Drogan, target other ally, and allies with Keen Stratagem recover 20% Protection. If target other ally is a Rebel, they recover an additional 30% Protection.
+                <br><br>
+                <u class="speciale">Keen Stratagem:</u> +25% Offense and Potency
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability1-title">Unique Ability : Second in Command</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Captain Drogan unique" src="../image-perso/drogan/drogan-unique.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability1">
+                Drogan has +50% Potency. Whenever his Turn Meter is removed, he recovers 20% Protection and gains 60% Offense for 1 turn (limit once per turn). The first time each encounter Drogan uses Coordinated Shot on his turn, it deals 75% more damage.
+                <br><br>
+                At the start of battle, Drogan gains Keen Stratagem until the end of the battle. Whenever an ally with Keen Stratagem uses an ability during their turn, Drogan assists dealing 30% less damage (limit once per turn). Whenever Drogan deals damage to an enemy, he and all allies with Keen Stratagem recover 5% Protection. Stat gains from Keen Stratagem are doubled for Rebel allies.
+                <br><br>
+                At the start of each encounter, if the ally in the Leader slot is a Rebel Tank: Drogan gains Protection Up (100%) for 1 turn.
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Grand Arenas:</u> Drogan has +50% Max Health.
+                <br><br>
+                At the start of battle, if the ally in the Leader slot is a Rebel Tank: Drogan is immune to Ability Block. At the start of each of his turns, he dispels all debuffs from another random ally and recovers 25% Health and Protection.
+                <br><br>
+                At the start of battle, if the ally in the Leader slot is a Rebel Fighter Support: Whenever Drogan scores a critical hit, all Rebel allies gain 10% Turn Meter.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <button onclick="scrollToTop()" id="scrollBtn" title="Go to top">Top</button>
+        <script src="../javascript/bouton.js"></script>
+
+        <!-- SCRIPT DE TRADUCTION -->
+        <script>
+            // Dictionnaire français
+            const translationsFr = {
+                "big-title": "Capitaine Drogan",
+                "title": "<u>Capitaine Drogan</u>",
+                "description": "Capitaine rebelle respecté qui utilise des frappes coordonnées pour détruire les forces ennemis et renverser le cours de la bataille.",
+
+                "lightside": "Côté Lumineux",
+                "attacker": "Attaquant",
+                "new-republic": "Nouvelle République",
+                "rebel": "Rebelle",
+                "fighter": "Combattant rebelle",
+                "crew-members": "Membres d’Équipage",
+
+                "basic-attack-title": "<u>Attaque Basique: Tir coordonnée</u>",
+                "basic-attack": "Inflige des dégâts spéciaux à la cible ennemie. Si l'allié dans l'emplacement de chef est un tank, cette attaque ne peut pas être esquivée.\n\nSi c'est au tour de Drogan, la cible ennemie subit Étourdissement pendant 1 tour. Si ce n'est pas au tour de Drogan et que l'ennemi appartient à l'Empire, inflige un malus d'attaque pendant 1 tour.",
+
+                "special-attack1-title": "<u>Attaque Spéciale : Soutien offensif (délai : 3)</u>",
+                "special-attack1": "Dissipe toutes les améliorations en cours et inflige des dégâts spéciaux deux fois à la cible ennemie. Si la cible subissait déjà un affaiblissement, inflige des dégâts spéciaux une seconde fois. Inflige Brûlure à la cible ennemie pendant 2 tours.\n\nSi la cible ennemie souffrait déjà de Brûlure, elle est infligée à un ennemi aléatoire qui ne la subit pas déjà.",
+
+                "special-attack2-title": "<u>Attaque Spéciale : Plan de bataille (délai : 3)</u>",
+                "special-attack2": "Dissipe tous les affaiblissements sut la cible alliée et les alliés disposant de <u class='speciale'>Stratagème affûté</u>. Si la cible alliée ne possédait pas déjà Stratagème affûté, elle l'obtient jusqu'à la fin de la bataille (ne peut pas être copié, dissipé ou empêché).\n\nInvoque tous les alliés disposant de Stratagème affûté, récupèrent 20 % de protection. Si la cible alliée appartient aux rangs rebelles, elle récupère 30 % de protection supplémentaire.\n\n<u class='speciale'>Stratagème affûté :</u> +25 % d'attaque et de pouvoir.",
+
+                "unique-ability1-title": "<u>Capacité Unique : Commandant en second </u>",
+                "unique-ability1": "Drogan a +50 % de pouvoir. lorsque sa jauge de tour est supprimé, il récupère 20 % de protection et obtient 60 % d'attaque pendant 1 tour (limité à une fois par tour). A chaque affrontement, la première fois que Drogan utilise Tir coordonnée pendant son tour, il inflige 75 % de dégâts supplémentaires.\n\nAu début de la bataille, Drogan obtient Stratagème affûté jusqu'à la fin de la bataille. Lorsqu'un allié disposant de Stratagème affûté utilise une capacité pendant son tour, Drogan est invoqué et inflige 30 % de dégâts en moins (limité à une fois par tour). Lorsque Drogan inflige des dégâts à un ennemi, lui et tous les alliés qui disposent de Stratagème affûté récupèrent 5 % de protection. Les gains de statistiques de Stratagème affûté sont doublés pour les alliés rebelles.\n\nAu début de chaque affrontement, si l'allié dans l'emplacement de chef est un tank rebelle, Drogan obtient un bonus de protection (100 %) pendant 1 tour.\n\n<u class='omicron'>Amélioration Omicron : Dans les Grandes arènes :</u> Drogan obtient +50 % de santé maximale.\n\nAu début de la bataille, si l'allié dans l'emplacement de chef est un tank rebelle : Drogan est immunisé contre Entrave des capacités. Au début de chacun de ses tours, il dissipe tous les affaiblissements d'un allié aléatoire et récupère 25 % de santé et de protection.\n\nAu début de la bataille, si l'allié dans l'emplacement de chef est un combattant de soutien rebelle : à chaque fois que Drogan inflige un coup critique, tous les alliés rebelles obtiennent 10 % de jauge de tour.",
+
+                "ship-title": "<u>Vaisseau : B-wing rebelle</u>",
+            };
+
+            const originalTexts = {};
+            let eraDataGlobal = null;
+            let raidsDataGlobal = [];
+
+            function saveOriginalTexts() {
+                for (const id in translationsFr) {
+                    const el = document.getElementById(id);
+                    if (el) originalTexts[id] = el.innerHTML;
+                }
+            }
+
+            function replaceNewLinesWithBr(text) {
+                return text.replace(/\n\s*\n/g, '<br><br>').replace(/([^\n])\n([^\n])/g, '$1<br>$2');
+            }
+
+            function switchLanguageTo(lang) {
+                sessionStorage.setItem("selectedLanguage", lang);
+
+                if (lang === "fr") {
+                    for (const [id, text] of Object.entries(translationsFr)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = replaceNewLinesWithBr(text);
+                    }
+                } else {
+                    for (const [id, text] of Object.entries(originalTexts)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = text;
+                    }
+                }
+
+                // Traduction en direct du bouton de l'Ère
+                const eraLink = document.getElementById('unit-era');
+                if (eraLink && eraDataGlobal) {
+                    eraLink.innerText = lang === "fr" ? eraDataGlobal.fr : eraDataGlobal.en;
+                }
+
+                // Traduction en direct de TOUS les boutons de raids générés
+                raidsDataGlobal.forEach((raid, index) => {
+                    const raidLink = document.getElementById(`unit-raid-${index}`);
+                    if (raidLink) {
+                        raidLink.innerText = lang === "fr" ? raid.fr : raid.en;
+                    }
+                });
+
+                updateFlagActive();
+            }
+
+            function updateFlagActive() {
+                const lang = sessionStorage.getItem("selectedLanguage") || "en";
+                if (document.getElementById("lang-en")) document.getElementById("lang-en").style.borderColor = lang === "en" ? "#007bff" : "transparent";
+                if (document.getElementById("lang-fr")) document.getElementById("lang-fr").style.borderColor = lang === "fr" ? "#007bff" : "transparent";
+            }
+
+            function loadUnitEraData() {
+                const params = new URLSearchParams(window.location.search);
+                const unitId = params.get('id') || "captain drogan"; //filtre unité ici
+
+                // On retourne le fetch pour pouvoir utiliser un .then() dans l'écouteur d'événement principal
+                return fetch('https://e-rimbault.github.io/swgoh-kit/filtre-recherche/units.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const currentUnit = data.find(u => u.id === unitId);
+                        const eraLink = document.getElementById('unit-era');
+                        const raidsContainer = document.getElementById('raids-container');
+
+                        if (currentUnit) {
+                            // Gestion de l'ère
+                            if (currentUnit.era) {
+                                eraDataGlobal = currentUnit.era;
+                                eraLink.href = `../classement-perso/era.html?name=${encodeURIComponent(currentUnit.era.en)}`;
+                                eraLink.style.display = 'inline-block';
+                            }
+
+                            // Gestion dynamique des Raids multiples
+                            if (currentUnit.raids && currentUnit.raids.length > 0) {
+                                raidsDataGlobal = currentUnit.raids;
+                                raidsContainer.innerHTML = ""; 
+
+                                currentUnit.raids.forEach((raid, index) => {
+                                    const newRaidLink = document.createElement('a');
+                                    newRaidLink.id = `unit-raid-${index}`;
+                                    newRaidLink.className = 'raid';
+                                    newRaidLink.href = `../classement-perso/raid.html?name=${encodeURIComponent(raid.en)}`;
+                                    
+                                    newRaidLink.style.backgroundColor = 'orange';
+                                    newRaidLink.style.color = 'white';
+                                    newRaidLink.style.textDecoration = 'none';
+                                    newRaidLink.style.padding = '2px 8px';
+                                    newRaidLink.style.borderRadius = '4px';
+
+                                    raidsContainer.appendChild(newRaidLink);
+                                });
+                            }
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Erreur lors du chargement des données JSON :", err);
+                    });
+            }
+
+            // ✨ Modification de l'ordre d'exécution ici
+            window.addEventListener("load", () => {
+                saveOriginalTexts(); // 1. Sauvegarde l'anglais de base
+                
+                loadUnitEraData().then(() => { 
+                    // 2. ATTEND que le JSON soit chargé et que les boutons soient créés
+                    // 3. Applique enfin la langue (Français ou Anglais) sur TOUS les éléments d'un coup
+                    switchLanguageTo(sessionStorage.getItem("selectedLanguage") || "en");
+                });
+
+                document.getElementById("lang-fr").onclick = () => switchLanguageTo("fr");
+                document.getElementById("lang-en").onclick = () => switchLanguageTo("en");
+            });
+            </script>
+    </footer>
+</body>
+</html>

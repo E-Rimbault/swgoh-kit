@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title id="big-title">Geonosian Spy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="author" content="Rimbault Enzo">
+    <link rel="icon" type="image/png" href="../image-perso/geonosian-spy/geonosian-spy-image.png">
+    <link rel="stylesheet" href="../style/unit-style.css">
+</head>
+
+<body class="simple">
+    <header class="perso" style="display: flex; align-items: center;">
+        <div style="flex: 0 0 20%; display: flex; justify-content: center; align-items: center;">
+            <img src="../image-perso/geonosian-spy/geonosian-spy-image.png" alt="Geonosian Spy" style="max-width: 100%; max-height: 100%;">
+        </div>
+        <div style="flex: 1; padding-left: 20px;">
+            <!-- Sélecteur de langue -->
+            <div class="language-switcher">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_France.svg" alt="Français"
+                    id="lang-fr"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="English"
+                    id="lang-en"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+            </div>
+
+            <h1 id="title"><u>Geonosian Spy</u></h1>
+            <p id="description">
+                Stealthy Geonosian Attacker who Exposes enemies and has high damage potential
+            </p>
+            <br>
+
+            <nav class="perso" style="font-size: 20px;">
+                <a class="capacite" style="color:red !important" href="../classement-perso/coté-obscur.html" id="darkside">Dark Side</a>
+                <a class="class" href="../classement-perso/attaquant.html" id="attacker">Attacker</a>
+                <a class="capacite" href="../classement-perso/géonosien.html" id="geonosian">Geonosian</a>
+                <a class="capacite" href="../classement-perso/séparatiste.html" id="separatist">Separatist</a>
+                <a class="pilote" href="../classement-perso/membres-équipages.html" id="crew-members">Crew Members</a>
+                <a class="ere" href="#" style="background-color: #6a1b9a; color: white !important; display: none;" id="unit-era"></a>
+                <span id="raids-container" style="display: flex; gap: 10px; flex-wrap: wrap;"></span>
+            </nav>
+            <br>
+            <!-- lien vers le vaisseaux -->
+            <section class="header-ship">
+                <a href="../html/geonosian-spy-starfighter.html" class="ship-link">
+                    <img class="ship-image main-image" src="../image-vaisseaux/" alt="Geonosian Spy Starfighter">
+                </a>
+                <h2 class="vaisseaux" id="ship-title">
+                    <u>Ship: Geonosian Spy's Starfighter</u>
+                </h2>
+            </section>
+        </div>
+    </header>
+    <br>
+
+    <img class="first" src="../image-perso/" alt=""><br>
+
+    <!-- Capacités -->
+
+    <h2 class="titre" id="basic-attack-title"><u>Basic Attack: Feint</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Geonosian Spy basic" src="../image-perso/geonosian-spy/geonosian-spy-basic.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="basic-attack">
+                Deal Physical damage to target enemy and Geonosian Spy gains Critical Chance Up for 2 turns. This ability can't be evaded.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack1-title"><u>Special Attack : Silent Strike (cooldown: 3)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Geonosian Spy special 1" src="../image-perso/geonosian-spy/geonosian-spy-spe1.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack1">
+                Deal Physical damage to target enemy. If Geonosian Spy is Stealthed when this ability is used, dispel all status effects on himself and the target, and deal 40% more damage for each effect dispelled this way. This ability can’t be evaded.
+                <br><br>
+                <u class="speciale">Hive Mind bonus:</u> Inflict Evasion Down on the target enemy for 2 turns after all other effects have been dispelled.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack2-title"><u>Special Attack : Illicit Intel (cooldown: 4)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Geonosian Spy special 2" src="../image-perso/geonosian-spy/geonosian-spy-spe2.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack2">
+                Grant all Separatist allies Potency Up for 2 turns and then Expose all enemies for 2 turns. This ability can’t be evaded.
+                <br><br>
+                <u class="speciale">Hive Mind bonus:</u> Reduce Silent Strike's cooldown by 1.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability1-title">Unique Ability : Hive Tactics</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Geonosian Spy unique" src="../image-perso/geonosian-spy/geonosian-spy-unique.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability1">
+                Geonosian Spy gains Stealth for 3 turns at the start of each encounter and whenever he scores a critical hit. During their turn, whenever a Geonosian ally inflicts a debuff on an enemy, Geonosian Spy gains 35% Turn Meter.
+                <br><br>
+                <u class="speciale">Hive Mind bonus:</u> Whenever an enemy is Exposed, they lose Stealth if they had it.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <button onclick="scrollToTop()" id="scrollBtn" title="Go to top">Top</button>
+        <script src="../javascript/bouton.js"></script>
+
+        <!-- SCRIPT DE TRADUCTION -->
+        <script>
+            // Dictionnaire français
+            const translationsFr = {
+                "big-title": "Espion Géonosien",
+                "title": "<u>Espion Géonosien</u>",
+                "description": "Attaquant Géonosien furtif qui expose les ennemis et dispose d'un potentiel de dégâts élevé.",
+
+                "darkside": "Coté Obscur",
+                "attacker": "Attaquant",
+                "geonosian": "Géonosien",
+                "separatist": "Séparatiste",
+                "crew-members": "Membres d’Équipage",
+
+                "basic-attack-title": "<u>Attaque Basique: Feinte</u>",
+                "basic-attack": "Inflige des dégâts physiques à une cible ennemie, et l'espion géonosien obtient un bonus de chances de coup critique pendant 2 tours. Cette capacité ne peut pas être esquivée.",
+
+                "special-attack1-title": "<u>Attaque Spéciale : Frappe silencieuse (délai : 3)</u>",
+                "special-attack1": "Inflige des dégâts physiques à une cible ennemie. Si l'Espion Géonosien est camouflé lors de l'utilisation de cette capacité, dissipe tous les effets en cours sur lui et sa cible, et inflige 40 % de dégâts supplémentaires pour chaque effet ainsi dissipé. Cette capacité ne peut pas être esquivée.\n\n<u class='speciale'>Bonus Conscience collective :</u> Inflige un malus d'esquive à la cible ennemie pendant 2 tours une fois tous les autres effets dissipés.",
+
+                "special-attack2-title": "<u>Attaque Spéciale : Renseignements interdits (délai : 4)</u>",
+                "special-attack2": "Confère un bonus de pouvoir à tous les alliés Séparatistes pendant 2 tours, puis expose tous les ennemis pendant 2 tours. Cette capacité ne peut pas être esquivée.\n\n<u class='speciale'>Bonus Conscience collective :</u> Diminue le délai de Frappe silencieuse de 1.",
+
+                "unique-ability1-title": "<u>Capacité Unique : Tactiques collectives</u>",
+                "unique-ability1": "L'Espion Géonosien obtient le camouflage pendant 3 tours au début de chaque affrontement, et à chaque fois qu'il inflige un coup critique. Lorsqu'un allié Géonosien inflige un affaiblissement à un ennemi pendant son tour, la jauge de tour de l'Espion Géonosien se remplit de 35 %.\n\n<u class='speciale'>Bonus Conscience collective :</u> Lorsqu'un ennemi est exposé, il perd le camouflage.",
+
+                "ship-title": "<u>Vaisseau : Chasseur stellaire de l'Espion Géonosien</u>",
+            };
+
+            const originalTexts = {};
+            let eraDataGlobal = null;
+            let raidsDataGlobal = [];
+
+            function saveOriginalTexts() {
+                for (const id in translationsFr) {
+                    const el = document.getElementById(id);
+                    if (el) originalTexts[id] = el.innerHTML;
+                }
+            }
+
+            function replaceNewLinesWithBr(text) {
+                return text.replace(/\n\s*\n/g, '<br><br>').replace(/([^\n])\n([^\n])/g, '$1<br>$2');
+            }
+
+            function switchLanguageTo(lang) {
+                sessionStorage.setItem("selectedLanguage", lang);
+
+                if (lang === "fr") {
+                    for (const [id, text] of Object.entries(translationsFr)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = replaceNewLinesWithBr(text);
+                    }
+                } else {
+                    for (const [id, text] of Object.entries(originalTexts)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = text;
+                    }
+                }
+
+                // Traduction en direct du bouton de l'Ère
+                const eraLink = document.getElementById('unit-era');
+                if (eraLink && eraDataGlobal) {
+                    eraLink.innerText = lang === "fr" ? eraDataGlobal.fr : eraDataGlobal.en;
+                }
+
+                // Traduction en direct de TOUS les boutons de raids générés
+                raidsDataGlobal.forEach((raid, index) => {
+                    const raidLink = document.getElementById(`unit-raid-${index}`);
+                    if (raidLink) {
+                        raidLink.innerText = lang === "fr" ? raid.fr : raid.en;
+                    }
+                });
+
+                updateFlagActive();
+            }
+
+            function updateFlagActive() {
+                const lang = sessionStorage.getItem("selectedLanguage") || "en";
+                if (document.getElementById("lang-en")) document.getElementById("lang-en").style.borderColor = lang === "en" ? "#007bff" : "transparent";
+                if (document.getElementById("lang-fr")) document.getElementById("lang-fr").style.borderColor = lang === "fr" ? "#007bff" : "transparent";
+            }
+
+            function loadUnitEraData() {
+                const params = new URLSearchParams(window.location.search);
+                const unitId = params.get('id') || "geonosian spy"; //filtre unité ici
+
+                // On retourne le fetch pour pouvoir utiliser un .then() dans l'écouteur d'événement principal
+                return fetch('https://e-rimbault.github.io/swgoh-kit/filtre-recherche/units.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const currentUnit = data.find(u => u.id === unitId);
+                        const eraLink = document.getElementById('unit-era');
+                        const raidsContainer = document.getElementById('raids-container');
+
+                        if (currentUnit) {
+                            // Gestion de l'ère
+                            if (currentUnit.era) {
+                                eraDataGlobal = currentUnit.era;
+                                eraLink.href = `../classement-perso/era.html?name=${encodeURIComponent(currentUnit.era.en)}`;
+                                eraLink.style.display = 'inline-block';
+                            }
+
+                            // Gestion dynamique des Raids multiples
+                            if (currentUnit.raids && currentUnit.raids.length > 0) {
+                                raidsDataGlobal = currentUnit.raids;
+                                raidsContainer.innerHTML = ""; 
+
+                                currentUnit.raids.forEach((raid, index) => {
+                                    const newRaidLink = document.createElement('a');
+                                    newRaidLink.id = `unit-raid-${index}`;
+                                    newRaidLink.className = 'raid';
+                                    newRaidLink.href = `../classement-perso/raid.html?name=${encodeURIComponent(raid.en)}`;
+                                    
+                                    newRaidLink.style.backgroundColor = 'orange';
+                                    newRaidLink.style.color = 'white';
+                                    newRaidLink.style.textDecoration = 'none';
+                                    newRaidLink.style.padding = '2px 8px';
+                                    newRaidLink.style.borderRadius = '4px';
+
+                                    raidsContainer.appendChild(newRaidLink);
+                                });
+                            }
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Erreur lors du chargement des données JSON :", err);
+                    });
+            }
+
+            // ✨ Modification de l'ordre d'exécution ici
+            window.addEventListener("load", () => {
+                saveOriginalTexts(); // 1. Sauvegarde l'anglais de base
+                
+                loadUnitEraData().then(() => { 
+                    // 2. ATTEND que le JSON soit chargé et que les boutons soient créés
+                    // 3. Applique enfin la langue (Français ou Anglais) sur TOUS les éléments d'un coup
+                    switchLanguageTo(sessionStorage.getItem("selectedLanguage") || "en");
+                });
+
+                document.getElementById("lang-fr").onclick = () => switchLanguageTo("fr");
+                document.getElementById("lang-en").onclick = () => switchLanguageTo("en");
+            });
+            </script>
+    </footer>
+</body>
+</html>

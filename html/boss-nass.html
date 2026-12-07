@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title id="big-title">Boss Nass</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="author" content="Rimbault Enzo">
+    <link rel="icon" type="image/png" href="../image-perso/boss-nass/boss-nass-image.png">
+    <link rel="stylesheet" href="../style/unit-style.css">
+</head>
+
+<body class="simple">
+    <header class="perso" style="display: flex; align-items: center;">
+        <div style="flex: 0 0 20%; display: flex; justify-content: center; align-items: center;">
+            <img src="../image-perso/boss-nass/boss-nass-image.png" alt="Boss Nass" style="max-width: 100%; max-height: 100%;">
+        </div>
+        <div style="flex: 1; padding-left: 20px;">
+            <!-- Sélecteur de langue -->
+            <div class="language-switcher">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_France.svg" alt="Français"
+                    id="lang-fr"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="English"
+                    id="lang-en"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+            </div>
+
+            <h1 id="title"><u>Boss Nass</u></h1>
+            <p id="description">
+                A boisterous Leader who commands the Gungans of Otoh Gunga with pride and utilizes their unique technology to achieve victory
+            </p>
+            <br>
+
+            <nav class="perso" style="font-size: 20px;">
+                <a class="capacite" style="color:blue !important" href="../classement-perso/coté-lumineux.html" id="lightside">Light Side</a>
+                <a class="class" href="../classement-perso/soutien.html" id="support">Support</a>
+                <a class="capacite" href="../classement-perso/chef.html" id="leader">Leader</a>
+                <a class="capacite" href="../classement-perso/gungan.html" id="gungan">Gungan</a>
+                <a class="ere" href="#" style="background-color: #6a1b9a; color: white !important; display: none;" id="unit-era"></a>
+                <span id="raids-container" style="display: flex; gap: 10px; flex-wrap: wrap;"></span>
+            </nav>
+            <br>
+            <!-- Partie pour les invocations -->
+            <section class="header-invocation">
+                <a href="../html/shield-generator.html" class="invocation-link">
+                    <img class="invocation-image main-image" src="../image-perso/boss-nass/generateur-image.png" alt="Shield Generator">
+                </a>
+                <h2 class="invocation" id="invocation-title">
+                    <u style="margin-left: 25px;">Invocation: Shield generator</u>
+                </h2>
+            </section>
+        </div>
+    </header>
+    <br>
+
+    <img class="first" src="../image-perso/" alt=""><br>
+
+    <!-- Capacités -->
+
+    <h2 class="titre" id="basic-attack-title"><u>Basic Attack: Boss' Command</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Boss Nass basic" src="../image-perso/boss-nass/boss-nass-basic.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="basic-attack">
+                Inflict Offense Down on target enemy for 1 turn and call another random Gungan ally to assist, dealing 30% more damage.
+                <br><br>
+                During Boss Nass' turn, he recovers 30% Protection, gains 10% Max Protection (stacking, max 100%) until the end of the encounter, and inflicts Vulnerable on target enemy for 1 turn.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack1-title"><u>Special Attack : Bombad Favor (cooldown: 3)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Boss Nass special 1" src="../image-perso/boss-nass/boss-nass-spe1.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack1">
+                Dispel all debuffs on Gungan allies and they gain 25% Turn Meter and Retribution for 2 turns.
+                <br><br>
+                Allies recover 20% Protection. If there is an active ally Shield Generator, remove 1 stack of Recharge from it.
+                <br><br>
+                Gungan allies gain additional benefits based on their role:
+                <br><br>
+                - <strong>Attackers:</strong> Critical Damage Up for 2 turns<br>
+                - <strong>Tanks:</strong> Taunt for 2 turns<br>
+                - <strong>Supports and Healers:</strong> Speed Up for 2 turns
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack2-title"><u>Special Attack : Intimidating Order (cooldown: 4)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Boss Nass special 2" src="../image-perso/boss-nass/boss-nass-spe2.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack2">
+                Dispel buffs on all enemies. If an enemy was buffed, remove 25% Turn Meter from them. If they were a Separatist, remove 50% Turn Meter instead.
+                <br><br>
+                Inflict target enemy with Expose for 2 turns and inflict all enemies with Defense Down, 2 Damage Over Time, and Healing Immunity for 2 turns.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="lead-ability-title">Leader Ability: Boss of Otoh Gunga</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Boss Nass lead" src="../image-perso/boss-nass/boss-nass-lead.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="lead-ability">
+                Gungan allies have +30% Max Protection, and Offense, and +30 Speed.
+                <br><br>
+                Whenever a Gungan ally attacks out of turn, they inflict Speed Down for 1 turn. The first time each Gungan ally drops below 50% Health, they gain 50% bonus Protection for 2 turns.
+                <br><br>
+                If there is an ally Shield Generator, whenever it loses a stack of Recharge, Gungan allies gain 1% Max Protection (max 50%) until the end of the encounter. If the Shield Generator is defeated, Gungan allies gain 50% Turn Meter. At the end of each Gungan ally's turn, they remove a stack of Recharge.
+                <br><br>
+                If all allies are Gungans at the start of battle: Summon a Shield Generator to battle if the ally slot is available.
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Territory Wars:</u> Gungans gain 50% Max Protection and 30 Speed.
+                <br><br>
+                At the start of each Gungan ally's turn, they recover 20% Protection and dispel all debuffs on themselves.
+                <br><br>
+                Whenever a Gungan ally is Dazed or Stunned, they dispel it and recover 75% Protection and gain 4 stacks of Protection Over Time (10%) for 2 turns.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability1-title">Unique Ability : Ankura Resilience</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Boss Nass unique" src="../image-perso/boss-nass/boss-nass-unique.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability1">
+                At the start of battle, Boss Nass loses 75% Max Health and gains that much Max Protection.
+                <br><br>
+                At the start of Boss Nass' turn, he gains Potency equal to 50% of his current Protection percent until the start of his next turn. Whenever enemies are inflicted with Speed Down, they have -25% Critical Chance and Offense.
+                <br><br>
+                If there is an active ally Shield Generator: Whenever a Gungan ally loses Turn Meter, they gain 10% of their current Max Protection (stacking) until the end of the battle, and whenever Boss Nass inflicts a debuff, he deals True damage to the afflicted target.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="invocation"><u id="unique-ability2-title">Shield generator</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Boss Nass unique 2" src="../image-perso/boss-nass/generateur-image.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability2">
+                <u class="blue">Light Side</u>
+                <br><br>
+                <u class="speciale">[Basic] Plasma Pulse:</u> All Gungan allies recover 100% Protection, gain 25% Turn Meter, and have their cooldowns reduced by 1.
+                <br><br>
+                <u class="speciale">[Unique] Big Bombad Shielding:</u> The Shield Generator has 10 stacks of <u class="speciale">Plasma Shielding</u>, which can't be copied, dispelled, or prevented. Whenever it takes damage it loses 1 stack.
+                <br><br>
+                While Shield Generator is active, Gungan allies have the following benefits:
+                <br><br>
+                - +500% Defense<br>
+                - Immune to critical hits<br>
+                - Take reduced damage from Percent Health damage effects
+                <br><br>
+                <u class="speciale">Plasma Shielding:</u> While the Shield Generator has this, its allies gain bonuses
+                <br><br>
+                <u class="speciale">[Unique] Pride of the Grand Army:</u> The Shield Generator has no Protection, its Max Health is 1, and it can't be defeated or destroyed while it has Plasma Shielding. When all stacks of Plasma Shielding expire, the Shield Generator is destroyed. The Shield Generator is immune to buffs and debuffs and its Max Health and Max Protection can't be increased.
+                <br><br>
+                The Shield Generator has 50 stacks of <u class="speciale">Recharge</u>, which can't be copied, dispelled, or prevented. When it loses all stacks of Recharge, it takes a bonus turn and gains 50 stacks of Recharge.
+                <br><br>
+                <u class="speciale">Recharge:</u> This unit will take a bonus turn when all stacks expire
+                <br><br>
+                <u class="speciale">[Unique] Summoned:</u> This unit can only be summoned to the ally slot if it's available. This unit can't be summoned in certain raids. This unit can't be revived. If an effect counts defeated units, this unit doesn't count. When there are no other allied combatants, this unit escapes from battle. A unit can't be revived if this summoned unit exists in their slot.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <button onclick="scrollToTop()" id="scrollBtn" title="Go to top">Top</button>
+        <script src="../javascript/bouton.js"></script>
+
+        <!-- SCRIPT DE TRADUCTION -->
+        <script>
+            // Dictionnaire français
+            const translationsFr = {
+                "big-title": "Boss Nass",
+                "title": "<u>Boss Nass</u>",
+                "description": "Un chef à l'attitude tonitruante qui commande avec fierté les Gungans d'Otoh Gugna et use de leur technologie unique pour remporter la victoire.",
+
+                "lightside": "Coté Lumineux",
+                "support": "Soutien",
+                "leader": "Chef",
+                "gungan": "Gungan",
+
+                "basic-attack-title": "<u>Attaque Basique: Ordre du boss</u>",
+                "basic-attack": "Inflige un malus d'attaque à la cible ennemie pendant 1 tour et invoque un autre allié Gungan aléatoire, qui inflige 30 % de dégâts en moins.\n\nPendant le tour de Boss Nass, il récupère 30 % de protection, obtient 10 % de protection maximale (cumulatif, 100 % maximum) jusqu'à la fin de l'affrontement et inflige Vulnérabilité à la cible ennemie pendant 1 tour.",
+
+                "special-attack1-title": "<u>Attaque Spéciale : Faveur de Bombad (délai : 3)</u>",
+                "special-attack1": "Dissipe tous les affaiblissements affectant les alliés Gungans qui gagnent 25 % de jauge de tour et Rétribution pendant 2 tours.\n\nLes alliés récupèrent 20 % de protection. Si un générateur de bouclier allié est actif, il retire 1 cumul de Recharge.\n\nLes alliés Gungans obtiennent des avantages supplémentaires en fonction de leur rôle :\n\n- <strong>Attaquants :</strong> bonus de dégâts critiques pendant 2 tours.\n- <strong>Tanks :</strong> Raillerie pendant 2 tours.\n- <strong>Soutiens et soigneurs :</strong> bonus de vitesse pendant 2 tours.",
+
+                "special-attack2-title": "<u>Attaque Spéciale : Ordre intimidant (délai : 4)</u>",
+                "special-attack2": "Dissipe toutes les améliorations dont les ennemis disposent. Si un ennemi bénéficiait d'une amélioration, diminue sa jauge de tour de 25 %. S'il s'agissait d'une unité Séparatist, retire 50 % de jauge de tour à la place.\n\nInflige Exposition à la cible ennemie pendant 2 tours ainsi qu'un malus de défense, deux effets de dégâts sur la durée et Immunité aux soins à tous les ennemis pendant 2 tours.",
+
+                "lead-ability-title": "<u>Capacité de Chef: Chef d'otoh Gunga</u>",
+                "lead-ability": "Les alliés Gungans ont +30 % de protection maximale, un bonus d'attaque et un bonus de vitesse de +30.\n\nLorsqu'un allié Gungan attaque en dehors de son tour, il inflige un malus de vitesse pendant 1 tour. La première fois que la santé de chaque allié Gungan passe en dessous de 50 %, ils obtiennent un bonus de protection de 50 % pendant 2 tours.\n\nA chaque fois qu'un Générateur de bouclier allié perd un cumul de Recharge, les alliés Gungans obtiennent 1 % de protection maximale (50 % max) jusqu'à la fin de l'affrontement. Si le générateur de bouclier est vaincu, les alliés Gungans obtiennent 50 % de jauge de tour. A la fin de leur tour, chaque allié Gungan retire un cumul de Recharge.\n\nSi tous les alliés sont des Gungans au début de la bataille : invoque un générateur de bouclier sur le champ de bataille, si l'emplacement d'allié est disponible.\n\n<u class='omicron'>Amélioration Omicron : Dans les Batailles de territoire :</u> Les Gungans obtiennent 50 % de protection maximale et 30 de vitesse.\n\nAu début de leut tour, chaque allié Gungan récupère 20 % de protection et dissipe tous les affaiblissements qu'il a reçus.\n\nA chaque fois qu'un allié Gungan subit Confusion ou Étourdissement, il dissipe cet effet, récupère 75 % de protection et obtient 4 points de protection sur la durée (10 %) pendant 2 tours.",
+
+                "unique-ability1-title": "<u>Capacité Unique : Résidence des Ankura</u>",
+                "unique-ability1": "Au début de la bataille, Boss Nass perd 75 % de sa santé maximale et obtient le même montant de protection maximale.\n\nAu début du tour de Boss Nass, il obtient du pouvoir à hauteur de 50 % du pourcentage de sa protection actuelle jusqu'au début de son prochain tour. Lorsque les ennemis subissent un malus de vitesse, ils ont -25 % de chance de coup critique et d'attaque.\n\nEn cas de générateur de bouclier allié actif : lorsqu'un allié Gungan perd de la jauge de tour, il obtient 10 % de sa protection maximale actuelle (cumulatif) jusqu'à la fin de la bataille, et à chaque fois que Boss Nass inflige un affaiblissement, il porte des dégâts réels à la cible affectée.",
+
+                "unique-ability2-title": "<u>générateur de bouclier</u>",
+                "unique-ability2": "<u class='blue'>Côté Lumineux</u>\n\n<u class='speciale'>[basique] Impulsion plasma :</u> Tous les alliés Gungans récupèrent 100 % de protection, gagnent 25 % de jauge de tour et voient leurs délais diminuer de 1.\n\n<u class='speciale'>[Unique] Gors bouclier Bombad :</u> Le générateur de bouclier dispose de 10 cumuls de <u class='speciale'>Bouclier plasma</u> (ne peut pas être copié, dissipé ou empêché). Lorsqu'il subit Brûlure, Choc ou Vulnérabilité, il perd 1 cumul.\n\nTant que le Générateur de bouclier est actif, les alliés Gungans bénéficient des avantages suivants :\n\n- +500 % de défense\n- Immunité aux coups critiques\n- Ils subissent des dégâts réduits lorsqu'ils sont portés par des effets ciblant le pourcentage de santé.\n\n<u class='speciale'>Bouclier plasma :</u> Tant qu'une unité le possède, ses alliés obtiennent des avantages.\n\n<u class='speciale'>[Unique] Fierté de la grande armée :</u> Le générateur de bouclier n'a pas de protection, sa santé maximale est de 1, et il ne peut pas être vaincu tant qu'il dispose du Bouclier plasma. Lorsque tous les cumuls de Bouclier plasma expirent, le générateur de bouclier est détruit. Le générateur de bouclier est immunisé contre les améliorations et les affaiblissements. Sa santé maximale et protection maximale ne peuvent pas être augmentées.\n\nLe générateur de bouclier dispose de 50 cumuls de <u class='speciale'>Recharge</u> (ne peut pas être copié, dissipé ou empêché). Lorsqu'il perd tous ses cumuls de Recharge, il prend un tour bonus et gagne 50 cumuls de Recharge.\n\n<u class='speciale'>Recharge :</u> Cette unité disposera d'un tour bonus lorsque tous les cumuls auront été supprimés.\n\n<u class='speciale'>[Unique] Invocation :</u> Cette unité ne peut pas être invoquée que si l'emplacement d'allié est disponible. Cette unité ne peut pas être invoquée dans les raids. Cette unité ne peut pas être ranimée. Si un effet compte les unités vaincus, cette unité ne compte pas. Lorsqu'il n'y a plus d'autres combattants alliés, cette unité fuit la bataille. Une unité ne peut pas être ranimée si cette unité invoquée se trouve dans son emplacement.",
+
+                "invocation-title": "<u style='margin-left: 25px'>Invocation : Générateur de bouclier</u> "
+            };
+
+            const originalTexts = {};
+            let eraDataGlobal = null;
+            let raidsDataGlobal = [];
+
+            function saveOriginalTexts() {
+                for (const id in translationsFr) {
+                    const el = document.getElementById(id);
+                    if (el) originalTexts[id] = el.innerHTML;
+                }
+            }
+
+            function replaceNewLinesWithBr(text) {
+                return text.replace(/\n\s*\n/g, '<br><br>').replace(/([^\n])\n([^\n])/g, '$1<br>$2');
+            }
+
+            function switchLanguageTo(lang) {
+                sessionStorage.setItem("selectedLanguage", lang);
+
+                if (lang === "fr") {
+                    for (const [id, text] of Object.entries(translationsFr)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = replaceNewLinesWithBr(text);
+                    }
+                } else {
+                    for (const [id, text] of Object.entries(originalTexts)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = text;
+                    }
+                }
+
+                // Traduction en direct du bouton de l'Ère
+                const eraLink = document.getElementById('unit-era');
+                if (eraLink && eraDataGlobal) {
+                    eraLink.innerText = lang === "fr" ? eraDataGlobal.fr : eraDataGlobal.en;
+                }
+
+                // Traduction en direct de TOUS les boutons de raids générés
+                raidsDataGlobal.forEach((raid, index) => {
+                    const raidLink = document.getElementById(`unit-raid-${index}`);
+                    if (raidLink) {
+                        raidLink.innerText = lang === "fr" ? raid.fr : raid.en;
+                    }
+                });
+
+                updateFlagActive();
+            }
+
+            function updateFlagActive() {
+                const lang = sessionStorage.getItem("selectedLanguage") || "en";
+                if (document.getElementById("lang-en")) document.getElementById("lang-en").style.borderColor = lang === "en" ? "#007bff" : "transparent";
+                if (document.getElementById("lang-fr")) document.getElementById("lang-fr").style.borderColor = lang === "fr" ? "#007bff" : "transparent";
+            }
+
+            function loadUnitEraData() {
+                const params = new URLSearchParams(window.location.search);
+                const unitId = params.get('id') || "boss nass"; //filtre unité ici
+
+                // On retourne le fetch pour pouvoir utiliser un .then() dans l'écouteur d'événement principal
+                return fetch('https://e-rimbault.github.io/swgoh-kit/filtre-recherche/units.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const currentUnit = data.find(u => u.id === unitId);
+                        const eraLink = document.getElementById('unit-era');
+                        const raidsContainer = document.getElementById('raids-container');
+
+                        if (currentUnit) {
+                            // Gestion de l'ère
+                            if (currentUnit.era) {
+                                eraDataGlobal = currentUnit.era;
+                                eraLink.href = `../classement-perso/era.html?name=${encodeURIComponent(currentUnit.era.en)}`;
+                                eraLink.style.display = 'inline-block';
+                            }
+
+                            // Gestion dynamique des Raids multiples
+                            if (currentUnit.raids && currentUnit.raids.length > 0) {
+                                raidsDataGlobal = currentUnit.raids;
+                                raidsContainer.innerHTML = ""; 
+
+                                currentUnit.raids.forEach((raid, index) => {
+                                    const newRaidLink = document.createElement('a');
+                                    newRaidLink.id = `unit-raid-${index}`;
+                                    newRaidLink.className = 'raid';
+                                    newRaidLink.href = `../classement-perso/raid.html?name=${encodeURIComponent(raid.en)}`;
+                                    
+                                    newRaidLink.style.backgroundColor = 'orange';
+                                    newRaidLink.style.color = 'white';
+                                    newRaidLink.style.textDecoration = 'none';
+                                    newRaidLink.style.padding = '2px 8px';
+                                    newRaidLink.style.borderRadius = '4px';
+
+                                    raidsContainer.appendChild(newRaidLink);
+                                });
+                            }
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Erreur lors du chargement des données JSON :", err);
+                    });
+            }
+
+            // ✨ Modification de l'ordre d'exécution ici
+            window.addEventListener("load", () => {
+                saveOriginalTexts(); // 1. Sauvegarde l'anglais de base
+                
+                loadUnitEraData().then(() => { 
+                    // 2. ATTEND que le JSON soit chargé et que les boutons soient créés
+                    // 3. Applique enfin la langue (Français ou Anglais) sur TOUS les éléments d'un coup
+                    switchLanguageTo(sessionStorage.getItem("selectedLanguage") || "en");
+                });
+
+                document.getElementById("lang-fr").onclick = () => switchLanguageTo("fr");
+                document.getElementById("lang-en").onclick = () => switchLanguageTo("en");
+            });
+            </script>
+    </footer>
+</body>
+</html>
