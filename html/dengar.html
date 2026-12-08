@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title id="big-title">Dengar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="author" content="Rimbault Enzo">
+    <link rel="icon" type="image/png" href="../image-perso/dengar/dengar-image.png">
+    <link rel="stylesheet" href="../style/unit-style.css">
+</head>
+
+<body class="simple">
+    <header class="perso" style="display: flex; align-items: center;">
+        <div style="flex: 0 0 20%; display: flex; justify-content: center; align-items: center;">
+            <img src="../image-perso/dengar/dengar-image.png" alt="Dengar" style="max-width: 100%; max-height: 100%;">
+        </div>
+        <div style="flex: 1; padding-left: 20px;">
+            <!-- Sélecteur de langue -->
+            <div class="language-switcher">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_France.svg" alt="Français"
+                    id="lang-fr"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="English"
+                    id="lang-en"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+            </div>
+
+            <h1 id="title"><u>Dengar</u></h1>
+            <p id="description">
+                Adaptable Scoundrel attacker that Stuns and inflicts Tenacity Down.
+            </p>
+            <br>
+
+            <nav class="perso" style="font-size: 20px;">
+                <a class="capacite" style="color:red !important" href="../classement-perso/coté-obscur.html" id="darkside">Dark Side</a>
+                <a class="class" href="../classement-perso/attaquant.html" id="attacker">Attacker</a>
+                <a class="capacite" href="../classement-perso/chef.html" id="leader">Leader</a>
+                <a class="capacite" href="../classement-perso/chasseur-de-primes.html" id="hunter">Bounty Hunter</a>
+                <a class="capacite" href="../classement-perso/mercenaire.html" id="mercenary">Mercenaire</a>
+                <a class="capacite" href="../classement-perso/vaurien.html" id="scoundrel">Scoundrel</a>
+                <a class="pilote" href="../classement-perso/membres-équipages.html" id="crew-members">Crew Members</a>
+                <a class="ere" href="#" style="background-color: #6a1b9a; color: white !important; display: none;" id="unit-era"></a>
+                <span id="raids-container" style="display: flex; gap: 10px; flex-wrap: wrap;"></span>
+            </nav>
+
+            <!-- lien vers le vaisseaux -->
+            <section class="header-ship">
+                <a href="../html/punishing-one.html" class="ship-link">
+                    <img class="ship-image main-image" src="../image-vaisseaux/" alt="Punishing One">
+                </a>
+                <h2 class="vaisseaux" id="ship-title">
+                    <u>Ship: Punishing One</u>
+                </h2>
+            </section>
+        </div>
+    </header>
+    <br>
+
+    <img class="first" src="../image-perso/" alt=""><br>
+
+    <!-- Capacités -->
+
+    <h2 class="titre" id="basic-attack-title"><u>Basic Attack: Target Spotted</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Dengar basic" src="../image-perso/dengar/dengar-basic.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="basic-attack">
+                Deal Physical damage to target enemy. If the target is suffering from any debuffs, there is a 60% chance to call an Ally to assist. If the assisting ally is a Scoundrel, the attack is guaranteed to be a Critical Hit.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack1-title"><u>Special Attack : Blast & Smash (cooldown: 3)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Dengar special 1" src="../image-perso/dengar/dengar-spe1.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack1">
+                Deal Physical damage to target enemy with a 75% chance to inflict Speed Down for 3 turns. If the target had 50% Turn Meter or more, they are also Stunned for 1 turn.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack2-title"><u>Special Attack : Mini-Mine Mayhem (cooldown: 3)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Dengar special 2" src="../image-perso/dengar/dengar-spe2.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack2">
+                Deal Physical damage to all enemies. Deal Physical damage 2 times to random enemies, dealing 50% less damage. Then inflict negative status effects on all enemies that suffer a Critical Hit. Effects inflicted depend on number of Critical Hits scored.
+                <br><br>
+                1 Critical Hit: Tenacity Down for 3 turns<br>
+                2 Critical Hits: Damage Over Time for 3 turns and Dengar gains Stealth for 2 turns<br>
+                3 Critical Hits: 50% Turn Meter Reduction
+                <br><br>
+                Finally, apply 1 Thermal Detonator to a random enemy target for each Bounty Hunter ally.
+                <br><br>
+                This attack can't be Countered.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="lead-ability-title">Leader Ability: Job Satisfaction</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Dengar lead" src="../image-perso/dengar/dengar-lead.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="lead-ability">
+                Bounty Hunter allies have +50% Health Steal. In addition, all enemies have -50% Critical Damage. When Dengar is in the Leader slot, and not the Ally slot, the following Contract is active:
+                <br><br>
+                <u class="speciale">Contract:</u> Damage the healthiest enemy 10 times. (Only Bounty Hunter allies can contribute to the Contract.)
+                <br><br>
+                <u class="speciale">Reward:</u> All enemies have -20% Offense for the rest of the battle. All Bounty Hunter allies have their Payouts activated.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability1-title">Unique Ability : Grizzled Veteran</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Dengar unique" src="../image-perso/dengar/dengar-unique.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability1">
+                Whenever Dengar receives a Critical Hit, he gains Stealth for 2 turns. Whenever an enemy evades Dengar’s attack, he gains +60% Turn Meter. Whenever Dengar suffers a negative status effect, he gains Tenacity Up for 2 turns. While Dengar is Stealthed, enemies can't gain Stealth. Whenever this ability's effects trigger, Dengar recovers 3% Health and Protection.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="prime"><u class="prime" id="prime-title">Dengar's Payout</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Dengar prime" src="../image-perso/dengar/dengar-prime.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="prime">
+                Whenever Dengar receives Rewards from a Contract, he also gains the following Payout. (Contracts are granted by certain Bounty Hunter Leader Abilities.)
+                <br><br>
+                <u class="speciale">Payout:</u> Dengar gains +25% Offense and +25% Speed until the end of battle. In addition, while Dengar is Stealthed, he has +60% chance to Assist when another Bounty Hunter ally uses a Special Ability.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <button onclick="scrollToTop()" id="scrollBtn" title="Go to top">Top</button>
+        <script src="../javascript/bouton.js"></script>
+
+        <!-- SCRIPT DE TRADUCTION -->
+        <script>
+            // Dictionnaire français
+            const translationsFr = {
+                "big-title": "Dengar",
+                "title": "<u>Dengar</u>",
+                "description": "Attaquant vaurien qui sait s'adapter et étourdit ou inflige des malus de ténacité.",
+
+                "darkside": "Coté Obscur",
+                "attacker": "Attaquant",
+                "leader": "Chef",
+                "hunter": "Chasseur de primes",
+                "mercenary": "Mercenaire",
+                "scoundrel": "Vaurien",
+                "crew-members": "Membres d’Équipage",
+
+                "basic-attack-title": "<u>Attaque Basique: Cible acquise</u>",
+                "basic-attack": "Inflige des dégâts physiques à la cible ennemie. Si la cible subit un affaiblissement, vous avez 60 % de chances d'appeler un allié à l'aide. Si l'allié appelé est un Vaurien, il portera à coup sur un coup critique.",
+
+                "special-attack1-title": "<u>Attaque Spéciale : Explosion et fracas (délai : 3)</u>",
+                "special-attack1": "Inflige des dégâts physiques à la cible ennemie avec 75 % de chances d'infliger un malus de vitesse pendant 3 tours. Si la jauge de tour de l'ennemi est à 50 % ou plus, il sera également étourdit pendant 1 tour.",
+
+                "special-attack2-title": "<u>Attaque Spéciale : Carnage miné (délai : 3)</u>",
+                "special-attack2": "Inflige des dégâts physiques à tous les ennemis. Inflige des dégâts physiques 2 fois à des ennemis aléatoires, avec 50 % de dégâts en moins. Inflige ensuite des effets négatifs à tous les ennemis qui subissent un coup critique. La nature de ces effets dépend du nombre de coup critique infligés.\n\n1 coup critique : malus de ténacité pendant 3 tours\n2 coups critiques : dégâts sur la durée pendant 3 tours et Dengar gagne le camouflage pendant 2 tours\n3 coups critiques : jauge de tour réduite de 50 %\n\nEnfin, place 1 détonateur thermique sur une cible ennemie aléatoire pour chaque Chasseur de primes allié.\n\nCette attaque ne peut pas être contrée.",
+
+                "lead-ability-title": "<u>Capacité de Chef: Épanouissement professionnel</u>",
+                "lead-ability": "Les Chasseurs de primes alliés gagnent un bonus de vol de santé de +50 %. De plus, tous les ennemis infligent -50 % de dégâts critiques. Lorsque Dengar est dans l'emplacement de chef et non dans l'emplacement allié, le contrat suivant est actif :\n\n<u class='speacial'>Contrat :</u> infliger 10 fois des dégâts à l'ennemi disposant de la santé la plus élevée. (Seuls les Chasseurs de primes alliés peuvent participer au contrat.)\n\n<u class='speciale'>Récompense :</u> tous les ennemis subissent un malus d'attaque de -20 % pendant le reste de l'affrontement. La prime de tous les Chasseurs de primes alliés est activée.",
+
+                "unique-ability1-title": "<u>Capacité Unique : Vétéran grisonnant</u>",
+                "unique-ability1": "A chaque fois que Dengar subit un coup critique, il gagne le camouflage pendant 2 tours. Lorsqu'un ennemi esquive une de ses attaques, sa jauge de tour se remplit de 60 %. S'il est la cible d'un effet négatif, il gagne un bonus de ténacité pendant 2 tours. lorsque Dengar est camouflé, les ennemis ne peuvent pas gagner le camouflage. A chaque fois que les effets de cette capacité se déclenchent, Dengar gagne 3 % de santé et de protection.",
+
+                "prime-title": "Prime de Dengar",
+                "prime": "A chaque fois que Dengar reçoit des récompenses pour un contrat rempli, il bénéficie également de la prime suivante. (Les contrats sont conférés par certaines capacités de chef des Chasseurs de primes).\n\n<u class='speciale'>Prime :</u> Dengar gagne +25 % d'attaque et +25 % de vitesse jusqu'à la fin de l'affrontement. De plus, lorsque Dengar est camouflé, il a +60 % de chances d'assister lorsqu'un Chasseur de primes allié utilise une capacité spéciale.",
+
+                "ship-title": "<u>Vaisseau : Punishing One</u>",
+            };
+
+            const originalTexts = {};
+            let eraDataGlobal = null;
+            let raidsDataGlobal = [];
+
+            function saveOriginalTexts() {
+                for (const id in translationsFr) {
+                    const el = document.getElementById(id);
+                    if (el) originalTexts[id] = el.innerHTML;
+                }
+            }
+
+            function replaceNewLinesWithBr(text) {
+                return text.replace(/\n\s*\n/g, '<br><br>').replace(/([^\n])\n([^\n])/g, '$1<br>$2');
+            }
+
+            function switchLanguageTo(lang) {
+                sessionStorage.setItem("selectedLanguage", lang);
+
+                if (lang === "fr") {
+                    for (const [id, text] of Object.entries(translationsFr)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = replaceNewLinesWithBr(text);
+                    }
+                } else {
+                    for (const [id, text] of Object.entries(originalTexts)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = text;
+                    }
+                }
+
+                // Traduction en direct du bouton de l'Ère
+                const eraLink = document.getElementById('unit-era');
+                if (eraLink && eraDataGlobal) {
+                    eraLink.innerText = lang === "fr" ? eraDataGlobal.fr : eraDataGlobal.en;
+                }
+
+                // Traduction en direct de TOUS les boutons de raids générés
+                raidsDataGlobal.forEach((raid, index) => {
+                    const raidLink = document.getElementById(`unit-raid-${index}`);
+                    if (raidLink) {
+                        raidLink.innerText = lang === "fr" ? raid.fr : raid.en;
+                    }
+                });
+
+                updateFlagActive();
+            }
+
+            function updateFlagActive() {
+                const lang = sessionStorage.getItem("selectedLanguage") || "en";
+                if (document.getElementById("lang-en")) document.getElementById("lang-en").style.borderColor = lang === "en" ? "#007bff" : "transparent";
+                if (document.getElementById("lang-fr")) document.getElementById("lang-fr").style.borderColor = lang === "fr" ? "#007bff" : "transparent";
+            }
+
+            function loadUnitEraData() {
+                const params = new URLSearchParams(window.location.search);
+                const unitId = params.get('id') || "dengar"; //filtre unité ici
+
+                // On retourne le fetch pour pouvoir utiliser un .then() dans l'écouteur d'événement principal
+                return fetch('https://e-rimbault.github.io/swgoh-kit/filtre-recherche/units.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const currentUnit = data.find(u => u.id === unitId);
+                        const eraLink = document.getElementById('unit-era');
+                        const raidsContainer = document.getElementById('raids-container');
+
+                        if (currentUnit) {
+                            // Gestion de l'ère
+                            if (currentUnit.era) {
+                                eraDataGlobal = currentUnit.era;
+                                eraLink.href = `../classement-perso/era.html?name=${encodeURIComponent(currentUnit.era.en)}`;
+                                eraLink.style.display = 'inline-block';
+                            }
+
+                            // Gestion dynamique des Raids multiples
+                            if (currentUnit.raids && currentUnit.raids.length > 0) {
+                                raidsDataGlobal = currentUnit.raids;
+                                raidsContainer.innerHTML = ""; 
+
+                                currentUnit.raids.forEach((raid, index) => {
+                                    const newRaidLink = document.createElement('a');
+                                    newRaidLink.id = `unit-raid-${index}`;
+                                    newRaidLink.className = 'raid';
+                                    newRaidLink.href = `../classement-perso/raid.html?name=${encodeURIComponent(raid.en)}`;
+                                    
+                                    newRaidLink.style.backgroundColor = 'orange';
+                                    newRaidLink.style.color = 'white';
+                                    newRaidLink.style.textDecoration = 'none';
+                                    newRaidLink.style.padding = '2px 8px';
+                                    newRaidLink.style.borderRadius = '4px';
+
+                                    raidsContainer.appendChild(newRaidLink);
+                                });
+                            }
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Erreur lors du chargement des données JSON :", err);
+                    });
+            }
+
+            // ✨ Modification de l'ordre d'exécution ici
+            window.addEventListener("load", () => {
+                saveOriginalTexts(); // 1. Sauvegarde l'anglais de base
+                
+                loadUnitEraData().then(() => { 
+                    // 2. ATTEND que le JSON soit chargé et que les boutons soient créés
+                    // 3. Applique enfin la langue (Français ou Anglais) sur TOUS les éléments d'un coup
+                    switchLanguageTo(sessionStorage.getItem("selectedLanguage") || "en");
+                });
+
+                document.getElementById("lang-fr").onclick = () => switchLanguageTo("fr");
+                document.getElementById("lang-en").onclick = () => switchLanguageTo("en");
+            });
+            </script>
+    </footer>
+</body>
+</html>

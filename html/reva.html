@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title id="big-title">Third Sister</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="author" content="Rimbault Enzo">
+    <link rel="icon" type="image/png" href="../image-perso/reva/reva-image.png">
+    <link rel="stylesheet" href="../style/unit-style.css">
+</head>
+
+<body class="simple">
+    <header class="perso" style="display: flex; align-items: center;">
+        <div style="flex: 0 0 20%; display: flex; justify-content: center; align-items: center;">
+            <img src="../image-perso/reva/reva-image.png" alt="Third Sister" style="max-width: 100%; max-height: 100%;">
+        </div>
+        <div style="flex: 1; padding-left: 20px;">
+            <!-- Sélecteur de langue -->
+            <div class="language-switcher">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_France.svg" alt="Français"
+                    id="lang-fr"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="English"
+                    id="lang-en"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+            </div>
+
+            <h1 id="title"><u>Third Sister</u></h1>
+            <p id="description">
+                A merciless Inquisitor who will stop at nothing till she achieves her goals
+            </p>
+            <br>
+
+            <nav class="perso" style="font-size: 20px;">
+                <a class="capacite" style="color: red !important" href="../classement-perso/coté-obscur.html" id="darkside">Dark Side</a>
+                <a class="class" href="../classement-perso/tank.html" id="tank">Tank</a>
+                <a class="capacite" href="../classement-perso/chef.html" id="leader">Leader</a>
+                <a class="capacite" href="../classement-perso/empire.html" id="empire">Empire</a>
+                <a class="capacite" href="../classement-perso/inquisitorious.html" id="inuqisitorius">Inquisitorius</a>
+                <a class="capacite" href="../classement-perso/utilisateur-de-la-force-non-aligné.html" id="force-user">Unaligned Force user</a>
+                <a class="ere" href="#" style="background-color: #6a1b9a; color: white !important; display: none;" id="unit-era"></a>
+                <span id="raids-container" style="display: flex; gap: 10px; flex-wrap: wrap;"></span>
+            </nav>
+        </div>
+    </header>
+    <br>
+
+    <img class="first" src="../image-perso/" alt=""><br>
+
+    <!-- Capacités -->
+
+    <h2 class="titre" id="basic-attack-title"><u>Basic Attack: No More Hiding</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Third Sister basic" src="../image-perso/reva/reva-basic.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="basic-attack">
+                Deal Physical damage to target enemy and inflict a stack of Purge (max 6) for the rest of the encounter, which can't be evaded. If target enemy is already inflicted with Purge, inflict Ability Block for 2 turns and dispel all debuffs on Third Sister.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack1-title"><u>Special Attack : Unyielding Onslaught (cooldown: 3)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Third Sister special 1" src="../image-perso/reva/reva-spe1.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack1">
+                Deal Physical damage to target enemy and recover Health equal to the amount of damage dealt. For each stack of Purge on the enemy, this attack deals 30% more damage. If Third Sister is at full Health after using this ability, inflict Armor Shred on target enemy for the rest of the encounter.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack2-title"><u>Special Attack : Reckless Sweep (cooldown: 4)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Third Sister special 2" src="../image-perso/reva/reva-spe2.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack2">
+                Deal Physical damage to all enemies and consume 1 stack of Purge from each enemy. If all enemies had at least 1 stack of Purge, inflict Defense Down and Healing Immunity on all enemies for 2 turns, which can't be dispelled, evaded or resisted, and all Inquisitorius allies gain 20% Turn Meter. Otherwise, inflict Defense Down and Healing Immunity on all enemies for 2 turns.
+                <br><br>
+                While in Grand Arenas: All Inquisitorius allies gain Critical Damage Up for 2 turns and have their cooldowns reduced by 1.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="lead-ability-title">Leader Ability: Harbored Aggression</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Third Sister lead" src="../image-perso/reva/reva-lead.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="lead-ability">
+                Inquisitorius allies gain 40% Max Health, 20% Offense, 30 Speed, and are immune to Stun. At the start of the encounter and whenever an Inquisitorius ally is defeated or defeats an enemy, all enemies are inflicted with 5 stacks of Purge (max 6) for the rest of the encounter, which can't be resisted. Inquisitorius ally attacks always score a critical hit if able against enemies with at least 5 stacks of Purge. Whenever an enemy recovers Protection or gains Protection Up, all enemies lose 2% Defense (stacking, max 50%) for the rest of the encounter.
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Grand Arenas:</u> Whenever an ally or enemy is defeated, all Inquisitorius allies gain Defense Penetration Up for 2 turns. Whenever all stacks of Purge is dispelled during an enemy's turn, the character (excluding Galactic Legends) who dispelled it gains <u class="speciale">Deathmark</u> for 2 turns which can't be dispelled or resisted.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability1-title">Unique Ability : Driven by Revenge</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Third Sister unique" src="../image-perso/reva/reva-unique1.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability1">
+                Third Sister gains 30% Max Health and 30 Speed. Third Sister takes reduced damage from percent Health damage effects. At the start of battle and when she's defeated for the first time, she gains <u class="speciale">Hatred</u> for the rest of the battle. Whenever Third Sister is revived, she gains 100% Offense and Defense (stacking, max 200%), and 25% Critical Chance for the rest of the encounter (stacking, max 50%). Whenever Purge is dispelled during an enemy's turn, or when an enemy uses an attack that damages more than 1 ally, all enemies gain 1 stack of Purge and Third Sister Taunts for 2 turns.
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Grand Arenas:</u> Whenever Third Sister is revived from Hatred, the cooldown of Unyielding Onslaught is refreshed, and she gains 100% Offense until her next attack and ignores taunt effects for 1 turn.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability2-title">Unique Ability : Impatience</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Third Sister unique" src="../image-perso/reva/reva-unique2.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability2">
+                At the start of battle, if all allies (minimum 3) are Inquisitorius, this character gains 20% Critical Damage, Max Health, and Offense. This character Taunts for 2 turns at the start of the encounter and whenever an ally or enemy is defeated. Whenever an enemy damages this character with an attack while attacking out of turn, that enemy gains a stack of Purge (max 6), which can't be evaded or resisted. Whenever Purge is consumed or dispelled, this character gains 3% Turn Meter.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <button onclick="scrollToTop()" id="scrollBtn" title="Go to top">Top</button>
+        <script src="../javascript/bouton.js"></script>
+
+        <!-- SCRIPT DE TRADUCTION -->
+        <script>
+            // Dictionnaire français
+            const translationsFr = {
+                "big-title": "Troisième Sœur",
+                "title": "<u>Troisième Sœur</u>",
+                "description": "Une Inquisitrice implacable qui ne s'arrêtera devant rien tant qu'elle n'aura pas atteint ses objectifs.",
+
+                "darkside": "Coté Obscur",
+                "tank": "Tank",
+                "leader": "Chef",
+                "empire": "Empire",
+                "inquisitorius": "Inquisitorius",
+                "force-user": "Utilisateur de la Force non aligné",
+
+                "basic-attack-title": "<u>Attaque Basique: A découvert</u>",
+                "basic-attack": "Inflige des dégâts physiques à une cible ennemie et inflige un cumul de Purge (6 maximum) pour le reste de l'affrontement (ne peut pas être esquivé). Si la cible ennemie souffre déjà de Purge, entrave les capacités pendant 2 tours et dissipe tous les affaiblissements que subit la Troisième Sœur.",
+
+                "special-attack1-title": "<u>Attaque Spéciale : Charge implacable (délai : 3)</u>",
+                "special-attack1": "Inflige des dégâts physiques à une cible ennemie et régénère de la santé à hauteur des dégâts infligés. Pour chaque cumul de Purge sur l'ennemi, cette attaque inflige 30 % de dégâts supplémentaires. Si la Troisième Sœur dispose de toute sa santé après avoir utilisé cette capacité, inflige Destruction d'armure à la cible ennemie jusqu'à la fin de l'affrontement.",
+
+                "special-attack2-title": "<u>Attaque Spéciale : Balayage imprudent (délai : 4)</u>",
+                "special-attack2": "Inflige des dégâts physiques à tous les ennemis et consomme 1 cumul de Purge de chaque ennemi. Si tous les ennemis disposaient d'au moins 1 cumul de Purge, inflige malus de défense et Immunité aux soins à tous les ennemis pendant 2 tours (ne peut pas être dissipé, esquivé ou résisté), et tous les alliés de l'Inquisitorius obtiennent 20 % de jauge de tour. Sinon, ilnflige un malus de défense et Immunité aux soins à tous les ennemis pendant 2 tours.\n\n<u class='omicron'>Amélioration Omicron : Dans les Grandes arènes :</u> tous les alliés de l'Inquisitorius obtiennent un bonus de dégâts critiques pendant 2 tours et voient leurs délais réduits de 1.",
+
+                "lead-ability-title": "<u>Capacité de Chef: Agression continue</u>",
+                "lead-ability": "Les alliés de l'Inquisitorius gagnent 40 % de santé maximale, 20 % d'attaque, 30 de vitesse et sont immunisés contre Étourdissement. Au début de l'affrontement, et chaque fois qu'un allié de l'Inquisitorius est vaincu, ou vainc un ennemi, tous les ennemis subissent 5 cumuls de Purge (6 max., ne peut pas être résisté) pour le reste de l'affrontement. Les attaques de l'allié de l'Inquisitorius infligent toujours des coups critiques (si possible) contre les ennemis qui ont au moins 5 cumuls de Purge.Lorsqu'un ennemi récupère de la protection ou gagne un bonus de protection, tous les ennemis perdent 2 % de défense (cumulatif, 50 % maximum) pour le resye de l'affrontement.\n\n<u class='omicron'>Amélioration Omicron : Dans les Grandes arènes :</u> lorsqu'un allié ou un ennemi est vaincu, tous les alliés de l'Inquisitorius obtiennent un bonus de pénétration de défense pendant 2 tours. Lorsque tous les cumuls de Purge sont dissipés pendant le tour d'un ennemi, le personnage qui les a dissipés (à l'exception des Légendes galactiques) reçoit <u class='speciale'>Marque de mort</u> pendant 2 tours (ne peut pas être dissipé ou résisté).",
+
+                "unique-ability1-title": "<u>Capacité Unique : Motivé par la vengeance</u>",
+                "unique-ability1": "La Troisième Sœur gagne 30 % de santé maximale et 30 de vitesse. Elle subit des dégâts réduits des effets de dégâts de pourcentage de santé. Au début de la bataille, et loesqu'elle est vaincue pour la première fois, elle obtient <u class='speciale'>Haine</u> pour le reste de l'affrontement. Lorsque la Troisième Sœur est ranimée, elle gagne 100 % d'attaque, de défense (cumulatif, maximum 200 %) et 25 % de chances de coup critique pour le reste de l'affrontement (cumulatif, maximum 50 %). Lorsque Purge est dissipée pendant le tour d'un ennemi, ou lorsqu'un ennemi utilise une attaque qui inflige des dégâts à plus de 1 allié, tous les ennemis obtiennent 1 cumul de Purge et la Troisième Sœur utilise Raillerie pendant 2 tours.\n\n<u class='Omicron'>Amélioration Omicron : Dans les Grandes arènes :</u> lorsque la Troisième Sœur est ranimée avec Haine, le délai de Charge implacable est réinitialisé et elle gagne 100 % d'attaque jusqu'à sa prochaine attaque et ignore les effets de Raillerie pendant 1 tour.",
+
+                "unique-ability2-title": "<u>Capacité Unique : Impatience</u>",
+                "unique-ability2": "Au début de la bataille, si tous les alliés (3 minimum) sont de l'Inquisitorius, ce personnage obtient 20 % de dégâts critiques, de santé maximale et d'attaque. Ce personnage utilise Raillerie pendant 2 tours au début de l'affrontement et lorsqu'un allié est vaincu. Lorsqu'un ennemi inflige des dégâts à ce personnage avec une attaque en degors de son tour, cet ennemi obtient un cumul de Purge (6 max.,ne peut pas être esquivé ou résisté). Lorsque les cumuls de Purge sont consommés ou dissipés, ce personnage obtient 3 % de jauge de tour.",
+            };
+
+            const originalTexts = {};
+            let eraDataGlobal = null;
+            let raidsDataGlobal = [];
+
+            function saveOriginalTexts() {
+                for (const id in translationsFr) {
+                    const el = document.getElementById(id);
+                    if (el) originalTexts[id] = el.innerHTML;
+                }
+            }
+
+            function replaceNewLinesWithBr(text) {
+                return text.replace(/\n\s*\n/g, '<br><br>').replace(/([^\n])\n([^\n])/g, '$1<br>$2');
+            }
+
+            function switchLanguageTo(lang) {
+                sessionStorage.setItem("selectedLanguage", lang);
+
+                if (lang === "fr") {
+                    for (const [id, text] of Object.entries(translationsFr)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = replaceNewLinesWithBr(text);
+                    }
+                } else {
+                    for (const [id, text] of Object.entries(originalTexts)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = text;
+                    }
+                }
+
+                // Traduction en direct du bouton de l'Ère
+                const eraLink = document.getElementById('unit-era');
+                if (eraLink && eraDataGlobal) {
+                    eraLink.innerText = lang === "fr" ? eraDataGlobal.fr : eraDataGlobal.en;
+                }
+
+                // Traduction en direct de TOUS les boutons de raids générés
+                raidsDataGlobal.forEach((raid, index) => {
+                    const raidLink = document.getElementById(`unit-raid-${index}`);
+                    if (raidLink) {
+                        raidLink.innerText = lang === "fr" ? raid.fr : raid.en;
+                    }
+                });
+
+                updateFlagActive();
+            }
+
+            function updateFlagActive() {
+                const lang = sessionStorage.getItem("selectedLanguage") || "en";
+                if (document.getElementById("lang-en")) document.getElementById("lang-en").style.borderColor = lang === "en" ? "#007bff" : "transparent";
+                if (document.getElementById("lang-fr")) document.getElementById("lang-fr").style.borderColor = lang === "fr" ? "#007bff" : "transparent";
+            }
+
+            function loadUnitEraData() {
+                const params = new URLSearchParams(window.location.search);
+                const unitId = params.get('id') || "third sister"; //filtre unité ici
+
+                // On retourne le fetch pour pouvoir utiliser un .then() dans l'écouteur d'événement principal
+                return fetch('https://e-rimbault.github.io/swgoh-kit/filtre-recherche/units.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const currentUnit = data.find(u => u.id === unitId);
+                        const eraLink = document.getElementById('unit-era');
+                        const raidsContainer = document.getElementById('raids-container');
+
+                        if (currentUnit) {
+                            // Gestion de l'ère
+                            if (currentUnit.era) {
+                                eraDataGlobal = currentUnit.era;
+                                eraLink.href = `../classement-perso/era.html?name=${encodeURIComponent(currentUnit.era.en)}`;
+                                eraLink.style.display = 'inline-block';
+                            }
+
+                            // Gestion dynamique des Raids multiples
+                            if (currentUnit.raids && currentUnit.raids.length > 0) {
+                                raidsDataGlobal = currentUnit.raids;
+                                raidsContainer.innerHTML = ""; 
+
+                                currentUnit.raids.forEach((raid, index) => {
+                                    const newRaidLink = document.createElement('a');
+                                    newRaidLink.id = `unit-raid-${index}`;
+                                    newRaidLink.className = 'raid';
+                                    newRaidLink.href = `../classement-perso/raid.html?name=${encodeURIComponent(raid.en)}`;
+                                    
+                                    newRaidLink.style.backgroundColor = 'orange';
+                                    newRaidLink.style.color = 'white';
+                                    newRaidLink.style.textDecoration = 'none';
+                                    newRaidLink.style.padding = '2px 8px';
+                                    newRaidLink.style.borderRadius = '4px';
+
+                                    raidsContainer.appendChild(newRaidLink);
+                                });
+                            }
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Erreur lors du chargement des données JSON :", err);
+                    });
+            }
+
+            // ✨ Modification de l'ordre d'exécution ici
+            window.addEventListener("load", () => {
+                saveOriginalTexts(); // 1. Sauvegarde l'anglais de base
+                
+                loadUnitEraData().then(() => { 
+                    // 2. ATTEND que le JSON soit chargé et que les boutons soient créés
+                    // 3. Applique enfin la langue (Français ou Anglais) sur TOUS les éléments d'un coup
+                    switchLanguageTo(sessionStorage.getItem("selectedLanguage") || "en");
+                });
+
+                document.getElementById("lang-fr").onclick = () => switchLanguageTo("fr");
+                document.getElementById("lang-en").onclick = () => switchLanguageTo("en");
+            });
+            </script>
+    </footer>
+</body>
+</html>

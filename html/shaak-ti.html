@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title id="big-title">Shaak Ti</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="author" content="Rimbault Enzo">
+    <link rel="icon" type="image/png" href="../image-perso/shaak-ti/shaak-ti-image.png">
+    <link rel="stylesheet" href="../style/unit-style.css">
+</head>
+
+<body class="simple">
+    <header class="perso" style="display: flex; align-items: center;">
+        <div style="flex: 0 0 20%; display: flex; justify-content: center; align-items: center;">
+            <img src="../image-perso/shaak-ti/shaak-ti-image.png" alt="Shaak Ti" style="max-width: 100%; max-height: 100%;">
+        </div>
+        <div style="flex: 1; padding-left: 20px;">
+            <!-- Sélecteur de langue -->
+            <div class="language-switcher">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_France.svg" alt="Français"
+                    id="lang-fr"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="English"
+                    id="lang-en"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+            </div>
+
+            <h1 id="title"><u>Shaak Ti</u></h1>
+            <p id="description">
+                Inspiring Jedi Leader with heightened reflexes
+            </p>
+            <br>
+
+            <nav class="perso" style="font-size: 20px;">
+                <a class="capacite" style="color:blue !important" href="../classement-perso/coté-lumineux.html" id="lightside">Light Side</a>
+                <a class="class" href="../classement-perso/soutien.html" id="support">Support</a>
+                <a class="capacite" href="../classement-perso/chef.html" id="leader">Leader</a>
+                <a class="capacite" href="../classement-perso/république-galactique.html" id="galactic-republic">Galactic Republic</a>
+                <a class="capacite" href="../classement-perso/jedi" id="jedi">Jedi</a>
+                <a class="capacite" href="../classement-perso/vanguard.html" id="vanguard">Jedi Vanguard</a>
+                <a class="ere" href="#" style="background-color: #6a1b9a; color: white !important; display: none;" id="unit-era"></a>
+                <span id="raids-container" style="display: flex; gap: 10px; flex-wrap: wrap;"></span>
+            </nav>
+        </div>
+    </header>
+    <br>
+
+    <img class="first" src="../image-perso/" alt=""><br>
+
+    <!-- Capacités -->
+
+    <h2 class="titre" id="basic-attack-title"><u>Basic Attack: Courageous Strike</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Shaak Ti basic" src="../image-perso/shaak-ti/shaak-ti-basic.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="basic-attack">
+                Dispel all buffs on target enemy, deal Physical damage to them, and grant Offense Up for 1 turn to all allies who didn't already have it.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack1-title"><u>Special Attack : Assault Team (cooldown: 3)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Shaak Ti special 1" src="../image-perso/shaak-ti/shaak-ti-spe1.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack1">
+                Dispel all debuffs on all allies. Call all Clone Trooper allies to assist. If target ally is a Clone Trooper, they gain 100% Turn Meter.
+                <br><br>
+                Target ally gains buffs for 3 turns based on their role:<br>
+                - Attacker: Stealth and Critical Chance Up<br>
+                - Support or Healer: Speed Up and Tenacity Up<br>
+                - Tank: Taunt and Critical Hit Immunity
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack2-title"><u>Special Attack : Training Exercises (cooldown: 3)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Shaak Ti special 2" src="../image-perso/shaak-ti/shaak-ti-spe2.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack2">
+                Call target other ally to assist, and if they are a Clone Trooper, they attack again. Shaak Ti and target ally recover 35% of their Health and Protection.
+                <br><br>
+                If target ally is a Clone Trooper, they gain 25% Critical Damage (max 5 stacks) until the end of the battle.
+                <br><br>
+                If target ally is a Galactic Republic Jedi, they gain 25% Tenacity (max 5 stacks) until the end of the battle.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="lead-ability-title">Leader Ability: Unity Wins War</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Shaak Ti lead" src="../image-perso/shaak-ti/shaak-ti-lead.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="lead-ability">
+                Clone Trooper allies have +35 Speed. Clone Trooper allies recover 5% Health and Protection when they attack out of turn.
+                <br><br>
+                For each Clone Trooper ally at the start of battle (excluding summoned allies), Galactic Republic allies have +15% Max Health, +5% Max Protection, and +15% Offense.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability1-title">Unique Ability : Heightened Reflexes</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Shaak Ti unique" src="../image-perso/shaak-ti/shaak-ti-unique.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability1">
+                Whenever Shaak Ti or a Clone Trooper ally takes damage from an attack, Shaak Ti gains 20% Turn Meter.
+                <br><br>
+                Whenever Shaak Ti or a Clone Trooper ally takes damage from an attack, they gain Retribution for 2 turns at the end of that turn.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <button onclick="scrollToTop()" id="scrollBtn" title="Go to top">Top</button>
+        <script src="../javascript/bouton.js"></script>
+
+        <!-- SCRIPT DE TRADUCTION -->
+        <script>
+            // Dictionnaire français
+            const translationsFr = {
+                "big-title": "Shaak Ti",
+                "title": "<u>Shaak Ti</u>",
+                "description": "Chef Jedi exaltant aux réflexes déculpés.",
+
+                "lightside": "Coté Lumineux",
+                "support": "Soutien",
+                "leader": "Chef",
+                "galactic-republic": "République Galactique",
+                "jedi": "Jedi",
+                "vanguard": "Avant-garde Jedi",
+
+                "basic-attack-title": "<u>Attaque Basique: Frappe courageuse</u>",
+                "basic-attack": "Dissipe toutes les améliorations en cours sur la cible ennemie, lui infligeant des dégâts physiques et confère un bonus d'attaque à tous les ennemis qui n'en disposaient pas pendant 1 tour.",
+
+                "special-attack1-title": "<u>Attaque Spéciale : Escouade d'assaut (délai : 3)</u>",
+                "special-attack1": "Dissipe tous les affaiblissements en cours sur les alliés. Invoque tous les Soldats clones alliés. Si la cible alliée est un soldat clone, sa jauge de tour se remplit de 100 %.\n\nLa cible alliée obtient des améliorations pendant 3 tours en fonction de son rôle :\n\n- Attaquant : camouflage et bonus de chances de coup critique\n- Soutien ou soigneur : bonus de vitesse et de ténacité\n- Tank : Raillerie et Immunité aux coups critiques.",
+
+                "special-attack2-title": "<u>Attaque Spéciale : Exercice d'entraînement (délai : 3)</u>",
+                "special-attack2": "Invoque la cible alliée. S'il s'agit d'un soldat clone, celui-ci attaque à nouveau. Shaak Ti et la cible alliée récupèrent 35 % de leur santé et de leur protection.\n\nSi la cible alliée est un soldat clone, elle obtient 25 % de dégâts critiques (5 cumuls maximum) jusqu'à la fin de la bataille.\n\nSi la cible alliée est un Jedi de la République Galactique, elle obtient 25 % de ténacité (5 cumuls maximum) jusqu'à la fin de la bataille.",
+
+                "lead-ability-title": "<u>Capacité de Chef: L'unité gagne la guerre</u>",
+                "lead-ability": "Les Soldats clones alliés ont +35 de vitesse, et récupèrent 5 % de santé et de protection lorsqu'ils attaquent en dehors de leur tour.\n\nPour chaque soldat clone allié au début de la bataille (à l'exception des alliés invoqués), les alliés de la République Galactique bénéficient de +15 % à la santé maximale, +5 % à la protection maximale et +15 % d'attaque.",
+
+                "unique-ability1-title": "<u>Capacité Unique : Réflexes déculpés</u>",
+                "unique-ability1": "Lorsque Shaak Ti ou un soldat clone allié subit des dégâts, la jauge de tour de Shaak Ti se remplit de 20 %.\n\nLorsque Shaak Ti ou un soldat clone allié subit des dégâts, ils obtiennent la rétribution pendant 2 tours à la fin du tour.",
+            };
+
+            const originalTexts = {};
+            let eraDataGlobal = null;
+            let raidsDataGlobal = [];
+
+            function saveOriginalTexts() {
+                for (const id in translationsFr) {
+                    const el = document.getElementById(id);
+                    if (el) originalTexts[id] = el.innerHTML;
+                }
+            }
+
+            function replaceNewLinesWithBr(text) {
+                return text.replace(/\n\s*\n/g, '<br><br>').replace(/([^\n])\n([^\n])/g, '$1<br>$2');
+            }
+
+            function switchLanguageTo(lang) {
+                sessionStorage.setItem("selectedLanguage", lang);
+
+                if (lang === "fr") {
+                    for (const [id, text] of Object.entries(translationsFr)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = replaceNewLinesWithBr(text);
+                    }
+                } else {
+                    for (const [id, text] of Object.entries(originalTexts)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = text;
+                    }
+                }
+
+                // Traduction en direct du bouton de l'Ère
+                const eraLink = document.getElementById('unit-era');
+                if (eraLink && eraDataGlobal) {
+                    eraLink.innerText = lang === "fr" ? eraDataGlobal.fr : eraDataGlobal.en;
+                }
+
+                // Traduction en direct de TOUS les boutons de raids générés
+                raidsDataGlobal.forEach((raid, index) => {
+                    const raidLink = document.getElementById(`unit-raid-${index}`);
+                    if (raidLink) {
+                        raidLink.innerText = lang === "fr" ? raid.fr : raid.en;
+                    }
+                });
+
+                updateFlagActive();
+            }
+
+            function updateFlagActive() {
+                const lang = sessionStorage.getItem("selectedLanguage") || "en";
+                if (document.getElementById("lang-en")) document.getElementById("lang-en").style.borderColor = lang === "en" ? "#007bff" : "transparent";
+                if (document.getElementById("lang-fr")) document.getElementById("lang-fr").style.borderColor = lang === "fr" ? "#007bff" : "transparent";
+            }
+
+            function loadUnitEraData() {
+                const params = new URLSearchParams(window.location.search);
+                const unitId = params.get('id') || "shaak ti"; //filtre unité ici
+
+                // On retourne le fetch pour pouvoir utiliser un .then() dans l'écouteur d'événement principal
+                return fetch('https://e-rimbault.github.io/swgoh-kit/filtre-recherche/units.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const currentUnit = data.find(u => u.id === unitId);
+                        const eraLink = document.getElementById('unit-era');
+                        const raidsContainer = document.getElementById('raids-container');
+
+                        if (currentUnit) {
+                            // Gestion de l'ère
+                            if (currentUnit.era) {
+                                eraDataGlobal = currentUnit.era;
+                                eraLink.href = `../classement-perso/era.html?name=${encodeURIComponent(currentUnit.era.en)}`;
+                                eraLink.style.display = 'inline-block';
+                            }
+
+                            // Gestion dynamique des Raids multiples
+                            if (currentUnit.raids && currentUnit.raids.length > 0) {
+                                raidsDataGlobal = currentUnit.raids;
+                                raidsContainer.innerHTML = ""; 
+
+                                currentUnit.raids.forEach((raid, index) => {
+                                    const newRaidLink = document.createElement('a');
+                                    newRaidLink.id = `unit-raid-${index}`;
+                                    newRaidLink.className = 'raid';
+                                    newRaidLink.href = `../classement-perso/raid.html?name=${encodeURIComponent(raid.en)}`;
+                                    
+                                    newRaidLink.style.backgroundColor = 'orange';
+                                    newRaidLink.style.color = 'white';
+                                    newRaidLink.style.textDecoration = 'none';
+                                    newRaidLink.style.padding = '2px 8px';
+                                    newRaidLink.style.borderRadius = '4px';
+
+                                    raidsContainer.appendChild(newRaidLink);
+                                });
+                            }
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Erreur lors du chargement des données JSON :", err);
+                    });
+            }
+
+            // ✨ Modification de l'ordre d'exécution ici
+            window.addEventListener("load", () => {
+                saveOriginalTexts(); // 1. Sauvegarde l'anglais de base
+                
+                loadUnitEraData().then(() => { 
+                    // 2. ATTEND que le JSON soit chargé et que les boutons soient créés
+                    // 3. Applique enfin la langue (Français ou Anglais) sur TOUS les éléments d'un coup
+                    switchLanguageTo(sessionStorage.getItem("selectedLanguage") || "en");
+                });
+
+                document.getElementById("lang-fr").onclick = () => switchLanguageTo("fr");
+                document.getElementById("lang-en").onclick = () => switchLanguageTo("en");
+            });
+            </script>
+    </footer>
+</body>
+</html>

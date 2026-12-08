@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title id="big-title">General Hux</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="author" content="Rimbault Enzo">
+    <link rel="icon" type="image/png" href="../image-perso/hux/hux-image.png">
+    <link rel="stylesheet" href="../style/unit-style.css">
+</head>
+
+<body class="simple">
+    <header class="perso" style="display: flex; align-items: center;">
+        <div style="flex: 0 0 20%; display: flex; justify-content: center; align-items: center;">
+            <img src="../image-perso/hux/hux-image.png" alt="General Hux" style="max-width: 100%; max-height: 100%;">
+        </div>
+        <div style="flex: 1; padding-left: 20px;">
+            <!-- Sélecteur de langue -->
+            <div class="language-switcher">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_France.svg" alt="Français"
+                    id="lang-fr"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="English"
+                    id="lang-en"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+            </div>
+
+            <h1 id="title"><u>General Hux</u></h1>
+            <p id="description">
+                Ruthless First Order Support that can prevent enemies from counterattacking.
+            </p>
+            <br>
+
+            <nav class="perso" style="font-size: 20px;">
+                <a class="capacite" style="color: red !important" href="../classement-perso/coté-obscur.html" id="darkside">Dark Side</a>
+                <a class="class" href="../classement-perso/soutien.html" id="support">Support</a>
+                <a class="capacite" href="../classement-perso/chef.html" id="leader">Leader</a>
+                <a class="capacite" href="../classement-perso/premier-odre.html" id="first-order">First Order</a>
+                <a class="capacite" href="../classement-perso/commandant-de-la-flotte.html" id="fleet-commander">Fleet Commander</a>
+                <a class="ere" href="#" style="background-color: #6a1b9a; color: white !important; display: none;" id="unit-era"></a>
+                <span id="raids-container" style="display: flex; gap: 10px; flex-wrap: wrap;"></span>
+            </nav>
+
+            <!-- lien vers le vaisseaux -->
+            <section class="header-ship">
+                <a href="../html/finalizer.html" class="ship-link">
+                    <img class="ship-image main-image" src="../image-vaisseaux/" alt="Finalizer">
+                </a>
+                <h2 class="vaisseaux" id="ship-title">
+                    <u>Ship: Finalizer</u>
+                </h2>
+        </div>
+    </header>
+    <br>
+
+    <img class="first" src="../image-perso/" alt=""><br>
+
+    <!-- Capacités -->
+
+    <h2 class="titre" id="basic-attack-title"><u>Basic Attack: Commanding Shot</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="General Hux basic" src="../image-perso/hux/hux-basic.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="basic-attack">
+                Deal Special damage to target enemy and gain 25% Turn Meter. If this attack is a critical hit, General Hux gains Advantage for 2 turns if he didn't already have it.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack1-title"><u>Special Attack : Oppressive Fire (cooldown: 3)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="General Hux special 1" src="../image-perso/hux/hux-spe1.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack1">
+                General Hux gains 10% Turn Meter. If General Hux has Advantage, he loses it and dispels all buffs from all enemies, which can't be evaded. Then, call all other First Order allies to assist, dealing 25% more damage.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack2-title"><u>Special Attack : Devious Scheme (cooldown: 3)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="General Hux special 2" src="../image-perso/hux/hux-spe2.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack2">
+                Dispel all debuffs on General Hux and target other First Order ally and grant that ally a bonus turn. If General Hux has Advantage, he loses it and resets all ability cooldowns on target ally.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="lead-ability-title">Leader Ability: Bow to the First Order</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="General Hux lead" src="../image-perso/hux/hux-lead.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="lead-ability">
+                Basic attacks of First Order allies deal 50% more damage.
+                <br><br>
+                If all allies are First Order at the start of battle (excluding summoned allies), General Hux gains <u class="speciale">Dominance</u> at the start of each encounter and at the start of each of his turns if he didn't already have it.
+                <br><br>
+                Dominance can't be dispelled or prevented and expires at the end of the turn whenever General Hux is critically hit.
+                <br><br>
+                <u class="speciale">Dominance:</u> Enemies can't counterattack; First Order allies have +100% counter chance and +50% Critical Damage
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability1-title">Unique Ability : Boundless Ambition</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="General Hux unique" src="../image-perso/hux/hux-unique.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability1">
+                General Hux gains Advantage for 2 turns at the start of each encounter. If the allied leader is First Order, all other First Order allies also gain Advantage for 2 turns at the start of each encounter.
+                <br><br>
+                If all allies are First Order at the start of battle, enemies can't gain bonus Turn Meter while General Hux has Advantage.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <button onclick="scrollToTop()" id="scrollBtn" title="Go to top">Top</button>
+        <script src="../javascript/bouton.js"></script>
+
+        <!-- SCRIPT DE TRADUCTION -->
+        <script>
+            // Dictionnaire français
+            const translationsFr = {
+                "big-title": "Général Hux",
+                "title": "<u>Général Hux</u>",
+                "description": "Soutien impitoyable du Premier Ordre qui peut empêcher les ennemis de contre-attaquer.",
+
+                "darkside": "Coté Obscur",
+                "support": "Soutien",
+                "leader": "Chef",
+                "first-order": "Premier Ordre",
+                "fleet-commander": "Commandant de la Flotte",
+
+                "basic-attack-title": "<u>Attaque Basique: Tir impétieux</u>",
+                "basic-attack": "Inflige des dégâts spéciaux à une cible ennemie et remplit la jauge de tour de 25 %. Si cette attaque inflige un coup critique, le Général Hux obtient l'Avantage pendant 2 tours s'il n'en disposait pas déjà.",
+
+                "special-attack1-title": "<u>Attaque Spéciale : tir accablant (délai : 3)</u>",
+                "special-attack1": "La jauge de tour du Général Hux se remplit de 10 %. Si le Général Hux dispose de l'avantage, il le perd et dissipe toutes les améliorations en cours sur les ennemis (ne peut pas être esquivé). Ensuite, invoque tous les autres alliés du Premier Ordre, qui infligent 25 % de dégâts supplémentaires.",
+
+                "special-attack2-title": "<u>Attaque Spéciale : Plan perfide (délai : 3)</u>",
+                "special-attack2": "Dissipe tous les affaiblissements en cours sur le Général Hux et une autre cible alliée du Premier Ordre, et confère un tour bonus à cet allié. Si le Général Hux dispose de l'avantage, il le perd et réinitialise le délai de toutes les capacités de la cible alliée.",
+
+                "lead-ability-title": "<u>Capacité de Chef: Soumeetez-vous au premier Ordre</u>",
+                "lead-ability": "Les attaques de base des alliés du Premier Ordre infligent 50 % de dégâts supplémentaires.\n\nSi au début de la bataille, tous les alliés appartenaient au Premier Ordre (à l'exception des alliés invoqués), le Général Hux obtient la <u class='speciale'>Domination</u> au début de l'affrontement et au début de chacun de ses tours s'il n'en disposait pas déjà.\n\nLa domination ne peut pas être dissipée ou empêchée, et expire à la fin du tour lorsque le Général Hux subit des dégâts critiques.\n\n<u class='speciale'>Domination :</u> Les ennemis ne peuvent pas contre-attaquer, les alliés du Premier Ordre ont +100 % de chances de contre-attaque et +50 % de dégâts critiques.",
+
+                "unique-ability1-title": "<u>Capacité Unique : Ambition infinie</u>",
+                "unique-ability1": "Au début de chaque affrontement, le Général Hux obtient l'Avantage pendant 2 tours. Si le chef allié appartient au Premier Ordre, tous les autres alliés du Premier Ordre obtiennent également l'avantage pendant 2 tours au début de chaque affrontement.\n\nSi au début de la bataille, tous les alliés appartiennent au Premier Ordre, les ennemis ne peuvent pas obtenir de bonus de jauge de tour tant que le Général Hux dispose de l'avantage.",
+
+                "ship-title": "<u>Vaisseau : Finalizer</u>",
+            };
+
+            const originalTexts = {};
+            let eraDataGlobal = null;
+            let raidsDataGlobal = [];
+
+            function saveOriginalTexts() {
+                for (const id in translationsFr) {
+                    const el = document.getElementById(id);
+                    if (el) originalTexts[id] = el.innerHTML;
+                }
+            }
+
+            function replaceNewLinesWithBr(text) {
+                return text.replace(/\n\s*\n/g, '<br><br>').replace(/([^\n])\n([^\n])/g, '$1<br>$2');
+            }
+
+            function switchLanguageTo(lang) {
+                sessionStorage.setItem("selectedLanguage", lang);
+
+                if (lang === "fr") {
+                    for (const [id, text] of Object.entries(translationsFr)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = replaceNewLinesWithBr(text);
+                    }
+                } else {
+                    for (const [id, text] of Object.entries(originalTexts)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = text;
+                    }
+                }
+
+                // Traduction en direct du bouton de l'Ère
+                const eraLink = document.getElementById('unit-era');
+                if (eraLink && eraDataGlobal) {
+                    eraLink.innerText = lang === "fr" ? eraDataGlobal.fr : eraDataGlobal.en;
+                }
+
+                // Traduction en direct de TOUS les boutons de raids générés
+                raidsDataGlobal.forEach((raid, index) => {
+                    const raidLink = document.getElementById(`unit-raid-${index}`);
+                    if (raidLink) {
+                        raidLink.innerText = lang === "fr" ? raid.fr : raid.en;
+                    }
+                });
+
+                updateFlagActive();
+            }
+
+            function updateFlagActive() {
+                const lang = sessionStorage.getItem("selectedLanguage") || "en";
+                if (document.getElementById("lang-en")) document.getElementById("lang-en").style.borderColor = lang === "en" ? "#007bff" : "transparent";
+                if (document.getElementById("lang-fr")) document.getElementById("lang-fr").style.borderColor = lang === "fr" ? "#007bff" : "transparent";
+            }
+
+            function loadUnitEraData() {
+                const params = new URLSearchParams(window.location.search);
+                const unitId = params.get('id') || "general hux"; //filtre unité ici
+
+                // On retourne le fetch pour pouvoir utiliser un .then() dans l'écouteur d'événement principal
+                return fetch('https://e-rimbault.github.io/swgoh-kit/filtre-recherche/units.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const currentUnit = data.find(u => u.id === unitId);
+                        const eraLink = document.getElementById('unit-era');
+                        const raidsContainer = document.getElementById('raids-container');
+
+                        if (currentUnit) {
+                            // Gestion de l'ère
+                            if (currentUnit.era) {
+                                eraDataGlobal = currentUnit.era;
+                                eraLink.href = `../classement-perso/era.html?name=${encodeURIComponent(currentUnit.era.en)}`;
+                                eraLink.style.display = 'inline-block';
+                            }
+
+                            // Gestion dynamique des Raids multiples
+                            if (currentUnit.raids && currentUnit.raids.length > 0) {
+                                raidsDataGlobal = currentUnit.raids;
+                                raidsContainer.innerHTML = ""; 
+
+                                currentUnit.raids.forEach((raid, index) => {
+                                    const newRaidLink = document.createElement('a');
+                                    newRaidLink.id = `unit-raid-${index}`;
+                                    newRaidLink.className = 'raid';
+                                    newRaidLink.href = `../classement-perso/raid.html?name=${encodeURIComponent(raid.en)}`;
+                                    
+                                    newRaidLink.style.backgroundColor = 'orange';
+                                    newRaidLink.style.color = 'white';
+                                    newRaidLink.style.textDecoration = 'none';
+                                    newRaidLink.style.padding = '2px 8px';
+                                    newRaidLink.style.borderRadius = '4px';
+
+                                    raidsContainer.appendChild(newRaidLink);
+                                });
+                            }
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Erreur lors du chargement des données JSON :", err);
+                    });
+            }
+
+            // ✨ Modification de l'ordre d'exécution ici
+            window.addEventListener("load", () => {
+                saveOriginalTexts(); // 1. Sauvegarde l'anglais de base
+                
+                loadUnitEraData().then(() => { 
+                    // 2. ATTEND que le JSON soit chargé et que les boutons soient créés
+                    // 3. Applique enfin la langue (Français ou Anglais) sur TOUS les éléments d'un coup
+                    switchLanguageTo(sessionStorage.getItem("selectedLanguage") || "en");
+                });
+
+                document.getElementById("lang-fr").onclick = () => switchLanguageTo("fr");
+                document.getElementById("lang-en").onclick = () => switchLanguageTo("en");
+            });
+            </script>
+    </footer>
+</body>
+</html>
