@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title id="big-title">Bib Fortuna</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="author" content="Rimbault Enzo">
+    <link rel="icon" type="image/png" href="../image-perso/bib-fortuna/bib-fortuna-image.png">
+    <link rel="stylesheet" href="../style/unit-style.css">
+</head>
+
+<body class="simple">
+    <header class="perso" style="display: flex; align-items: center;">
+        <div style="flex: 0 0 20%; display: flex; justify-content: center; align-items: center;">
+            <img src="../image-perso/bib-fortuna/bib-fortuna-image.png" alt="Bib Fortuna" style="max-width: 100%; max-height: 100%;">
+        </div>
+        <div style="flex: 1; padding-left: 20px;">
+            <!-- Sélecteur de langue -->
+            <div class="language-switcher">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_France.svg" alt="Français"
+                    id="lang-fr"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="English"
+                    id="lang-en"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+            </div>
+
+            <h1 id="title"><u>Bib Fortuna</u></h1>
+            <p id="description">
+                Jabba's majordomo, outwardly loyal, inwardly scheming, turning information and favors into an edge for those at his master's side
+            </p>
+            <br>
+
+            <nav class="perso" style="font-size: 20px;">
+                <a class="capacite" style="color:red !important" href="../classement-perso/coté-obscur.html" id="darkside">Dark Side</a>
+                <a class="class" href="../classement-perso/soutien.html" id="support">Support</a>
+                <a class="capacite" href="../classement-perso/cartell-des-hutt.html" id="hutt">Hutt Cartel</a>
+                <a class="ere" href="#" style="background-color: #6a1b9a; color: white !important; display: none;" id="unit-era"></a>
+                <span id="raids-container" style="display: flex; gap: 10px; flex-wrap: wrap;"></span>
+            </nav>
+        </div>
+    </header>
+    <br>
+
+    <img class="first" src="../image-perso/" alt=""><br>
+
+    <!-- Capacités -->
+
+    <h2 class="titre" id="basic-attack-title"><u>Basic Attack: Day Wanna Wanga!</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Bib Fortuna basic" src="../image-perso/bib-fortuna/bib-fortuna-basic.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="basic-attack">
+                Deal Physical damage to target enemy and inflict Tenacity Down for 2 turns. If the target enemy is inflicted with a Thermal Detonator, Ability Block them for 1 turn.
+                <br><br>
+                If it is Bib Fortuna's turn, call Hutt Cartel Attacker allies to assist.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack1-title"><u>Special Attack : Jabba Demands It (cooldown: 4)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Bib Fortuna special 1" src="../image-perso/bib-fortuna/bib-fortuna-spe1.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack1">
+                Dispel all buffs on all enemies.
+                <br><br>
+                If the ally in the Leader slot is Dark Side Hutt Cartel:
+                <br><br>
+                - All enemies are inflicted with Healing Immunity and 2 stacks of Thermal Detonators for 2 turns<br>
+                - Inflict Fear on target enemy and on the enemy in the Leader slot for 1 turn, which can't be dispelled, and when Fear expires, they lose 100% Critical Chance for 2 turns<br>
+                - Enemy Attackers are Marked for 2 turns, and enemy Attackers without Deadly Bluff gain it for 2 turns
+                <br><br>
+                This ability can't be evaded or resisted.
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Grand Arenas and if the ally in the Leader slot is Dark Side Hutt Cartel:</u> Bib Fortuna and allied Tanks gain Protection Up (stacking, 15%) for 2 turns and resets all other Hutt Cartel allies' cooldowns. Remove all Turn Meter from target enemy and all Hutt Cartel allies gain Turn Meter equal to the amount removed.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack2-title"><u>Special Attack : The Benefits of Loyalty (cooldown: 3)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Bib Fortuna special 2" src="../image-perso/bib-fortuna/bib-fortuna-spe2.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack2">
+                Gain a stack of My Kind of Scum until the end of battle, which can't be copied, dispelled, or prevented. Call allies with Hired Muscle to assist (once per turn), dealing 20% more damage.
+                <br><br>
+                If the ally in the Leader slot is Jabba:
+                <br><br>
+                - Revive a random defeated Hutt Cartel Attacker ally with 50% Health, and if no ally is revived this way, a random Hutt Cartel ally gains a bonus turn<br>
+                - All Hutt Cartel allies gain 100% Critical Damage for 2 turns, recover 50% Health and Protection, and gain the following benefits based on their role:<br>
+                <strong>- Attacker:</strong> Advantage and 2 stacks of Deep Cover (max 5) for 2 turns, and 50% Offense (stacking, max 200%) until the end of the encounter<br>
+                <strong>- Healers and Supports:</strong> Tenacity Up for 2 turns and reduce cooldowns by 1<br>
+                <strong>- Tank:</strong> 5 stacks of Retaliate for 2 turns and 10% Max Health (stacking) until the end of the encounter
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability1-title">Unique Ability : Better Them Than Me</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Bib Fortuna unique 1" src="../image-perso/bib-fortuna/bib-fortuna-unique1.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability1">
+                At the start of battle, Bib Fortuna gains 30 Speed for each Dark Side Hutt Cartel ally. Whenever Bib uses a Special ability, allies with Trusted Agent assist.
+                <br><br>
+                If the ally in the Leader slot is Jabba: At the start of battle, Bib gains Instant Defeat Immunity until the end of battle, which can't be dispelled, and the first time Bib falls below 50% Health, he recovers 50% Protection.
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Grand Arenas:</u> Whenever Hutt Cartel Tank allies gain Protection Up, they gain 25% Defense and Protection Up (15%) for 2 turns. If there are no Galactic Legend enemies: Enemies can't be revived, and Bib is immune to Ability Block and Fear.
+                <br><br>
+                If the ally in the Leader slot is Jabba: Bib is immune to Healing Immunity, and whenever Bib inflicts a debuff during his turn, he deals True damage on target enemy (limit once per turn and this damage can't defeat enemies).
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability2-title">Unique Ability : Majordomo</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Bib Fortuna unique 2" src="../image-perso/bib-fortuna/bib-fortuna-unique2.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability2">
+                At the start of battle, Bib Fortuna and Attacker Hutt Cartel allies gain 25% Max Protection. Whenever a Hutt Cartel ally has a buff dispelled on them, they gain 25% Turn Meter (limit once per turn).
+                <br><br>
+                Whenever a Hutt Cartel ally damages an enemy with Deadly Bluff, Jabba gains an additional 2% Ultimate Charge and 5% Turn Meter. Enemies with Marked are immune to Protection Up and bonus Protection.
+                <br><br>
+                While Jabba is active, when he completes his Contract, Bib gains the granted ability <u class="speciale">Eye On the Throne</u> for the rest of the battle.
+                <br><br>
+                <u class="speciale">Eye On the Throne:</u> Inflict <u class="speciale">Treacherous Ambition</u> on Jabba for 2 turns, which can't be dispelled, evaded, or resisted, and other Hutt Cartel allies gain Riposte, 40% Defense and 20 Speed until the end of the encounter. Detonate all Thermal Detonators on all enemies and they are inflicted with 3 stacks of Thermal Detonators for 2 turns.
+                <br><br>
+                Whenever other Hutt Cartel allies attack while Jabba has Treacherous Ambition, they deal additional True Damage equal to 5% of their Max Protection. Whenever Treacherous Ambition expires, Jabba gains 15% Ultimate Charge, recovers 50% Protection, and removes all Turn Meter from all allies and gains that much
+                <br><br>
+                <u class="speciale">Treacherous Ambition:</u> -40% Defense, -20 Speed; whenever other allies take damage, this unit takes damage equal to 5% of that damage (can't be defeated by this damage), and other allies recover twice that amount as Protection
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Grand Arenas:</u> At the start of Bib's first turn all enemies are inflicted with 2 stacks of Thermal Detonators for 2 turns.
+                <br><br>
+                If the ally in the Leader slot is Jabba, whenever enemies with Deadly Bluff deal a critical hit, they lose 5% Max Health and Max Protection (stacking), for the rest of the encounter.
+            </p>
+        </div>
+    </div>
+
+    <!-- Section pour les capacités accordées -->
+    <h2 class="invocation" id="granted-title">Granted Ability : Eye On the Throne (cooldown : 10)</h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Bib Fortuna granted" src="../image-perso/bib-fortuna/bib-fortuna-spe3.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="granted">
+                Inflict <u class="speciale">Treacherous Ambition</u> on Jabba for 2 turns, which can't be dispelled, evaded, or resisted, and other Hutt Cartel allies gain Riposte, 40% Defense and 20 Speed until the end of the encounter. Detonate all Thermal Detonators on all enemies and they are inflicted with 3 stacks of Thermal Detonators for 2 turns.
+                <br><br>
+                Whenever other Hutt Cartel allies attack while Jabba has Treacherous Ambition, they deal additional True Damage equal to 5% of their Max Protection. Whenever Treacherous Ambition expires, Jabba gains 15% Ultimate Charge, recovers 50% Protection, and removes all Turn Meter from all allies and gains that much
+                <br><br>
+                <u class="speciale">Treacherous Ambition:</u> -40% Defense, -20 Speed; whenever other allies take damage, this unit takes damage equal to 5% of that damage (can't be defeated by this damage), and other allies recover twice that amount as Protection
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <button onclick="scrollToTop()" id="scrollBtn" title="Go to top">Top</button>
+        <script src="../javascript/bouton.js"></script>
+
+        <!-- SCRIPT DE TRADUCTION -->
+        <script>
+            // Dictionnaire français
+            const translationsFr = {
+                "big-title": "Bib Fortuna",
+                "title": "<u>Bib Fortuna</u>",
+                "description": "Marjordome de Jabba, loyal en apparence, comploteur en secret, transformant les informations et les faveurs en un avantage pour ceux aux côtés de son maître.",
+
+                "darkside": "Coté Obscur",
+                "support": "Soutien",
+                "hutt": "Cartel des Hutt",
+
+                "basic-attack-title": "<u>Attaque Basique: Day Wanna Wanga !</u>",
+                "basic-attack": "Inflige des dégâts physiques et un malus de ténacité à la cible ennemie pendant 2 tours. Si la cible ennemie subit un détonateur thermique, lui inflige Entrave des capacités pendant 1 tour.\n\nSi c'est le tour de Bib Fortuna, invoque les attaquants alliés du Cartel des Hutt.",
+
+                "special-attack1-title": "<u>Attaque Spéciale : Jabba l'exige (délai : 4)</u>",
+                "special-attack1": "Dissipe toutes les améliorations dont disposent les ennemis.\n\nSi l'allié dans l'emplacement de chef appartient au Cartel des Hutt du Côté Obscur :\n- Tous les ennemis subissent Immunité aux soins et 2 cumuls de détonateurs thermiques pendant 2 tours.\n- Inflige Peur à la cible ennemie et à l'ennemi dans l'emplacement de chef pendant 1 tour (ne peut pas être dissipé), et quand Peur expire, ils perdent 100 % de chances de coup critique pendant 2 tours.\n- Les attaquants ennemis subissent Marque pendant 2 tours, et les attaquants ennemis sans Bluff mortel l'obtiennent pendant 2 tours.\n\n<u class='omicron'>Amélioration Omicron : Dans les Grandes arènes :</u> si l'allié dans l'emplacement de chef appartient au Cartel des Hutt du Côté Obscur; Bib Fortuna et les tanks alliés obtiennent un bonus de protection (cumulatif, 15 %) pendant 2 tours et réinitialise les délais de tous les autres alliés du Cartel des Hutt. Supprime toute la jauge de tour de la cible ennemie et tous les alliés du Cartel des Hutt obtiennent de la jauge de tour à hauteur du montant retiré.",
+
+                "special-attack2-title": "<u>Attaque Spéciale : Les avantages de la loyauté (délai : 3)</u>",
+                "special-attack2": "Obtient un cumul de Mon genre de Vaurien jusqu'à la fin de la bataille (ne peut pas être copié, dissipé ou empêché). Invoque les alliés avec Muscles à gages (une fois par tour), qui infligent 20 % de dégâts supplémentaires.\n\nSi l'allié dans l'emplacement de chef est Jabba :\n- Ranime un attaquant allié du Cartel des Hutt aléatoire avec 50 % de santé, et si aucun allié n'est ranimé de cette façon, un allié aléatoire du Cartel des Hutt gagne un tour bonus.\n- Tous les alliés du Cartel des Hutt obtiennent 100 % de dégâts critiques pendant 2 tours, récupèrent 50 % de santé et de protection, et obtiennent les avantages suivants en fonction de leur rôle :\n<strong>- Les attaquants :</strong> l'avantage et 2 cumuls d'infiltration (5 max.) pendant 2 tours, et 50 % d'attaque (cumulatif, 200 % max.) jusqu'à la fin de l'affrontement.\n<strong>- Les soigneurs et soutiens :</strong> un bonus de ténacité pendant 2 tours et réduisent leurs délais de 1.\n<strong>- Les tanks :</strong> 5 cumuls de Représailles pendant 2 tours et 10 % de santé maximale (cumulatif) jusqu'à la fin de l'affrontement.", 
+
+                "unique-ability1-title": "<u>Capacité Unique : Plutôt eux que moi</u>",
+                "unique-ability1": "Au début de la bataille, Bib Fortuna gagne 30 de vitesse pour chaque allié du Cartel des Hutt du Côté Obscur. Chaque fois que Bib Fortuna utilise une capacité spéciale, les alliés avec Agent de confiance assistent.\n\nSi l'allié dans l'emplacement de chef est Jabba le Hutt : au début de la bataille, Bib obtient Immunité aux défaites instantanées jusqu'à la fin de la bataille (ne peut pas être dissipé), et la première fois que la santé de Bib passe en dessous de 50 %, il récupère 50 % de protection.\n\n<u class='omicron'>Amélioration Omicron : Dans les grandes arènes :</u> Chaque fois que les alliés tanks du Cartel des Hutt reçoivent un bonus de protection, ils obtiennent 25 % de défense et un bonus de protection (15 %) pendant 2 tours. Si aucune Légende galactique ennemie n'est présente, les ennemis ne peuvent pas être ranimés et Bib est immunisé contre Entrave des capacités et Peur.\n\nSi l'allié dans l'emplacement de chef est Jabba : Bib est immunisé contre l'Immunité aux soins et chaque fois qu'il inflige un affaiblissement pendant son tour, il inflige des dégâts réels à la cible ennemie (limité à une fois par tour et ces dégâts ne peuvent pas éliminer les ennemis).",
+
+                "unique-ability2-title": "<u>Capacité Unique : Majordome</u>",
+                "unique-ability2": "Au début de la bataille,  Bib Fortuna et les attaquants alliés du Cartel des Hutt obtiennent 25 % de protection maximale. Chaque fois qu'une amélioration est dissipée sur un allié du Cartel des Hutt, sa jauge de tour augmente de 25 % (limité à une fois par tour).\n\nChaque fois qu'un allié du Cartel des Hutt inflige des dégâts à un ennemi ayant Bluff mortel, Jabba le Hutt gagne 2 % de charge ultime supplémentaire et sa jauge de tour se remplit de 5 %. Les ennemi subissant Marque sont immunisés contre le bonus de protection et protection augmentée.\n\nTant que Jabba est actif, lorsqu'il remplit son contrat, Bib Fortuna obtient la capacité octroyée <u class='speciale'>Les yeux rivés sur le trône</u> pour le reste de la bataille.\n\n<u class='speciale'>Les yeux rivés sur le trône :</u> inflige <u class='speciale'>Ambition traitresse</u> à Jabba pendant 2 tours (ne peut pas être dissipé, esquivé ou résisté), et les autres alliés du Cartel des Hutt obtiennent Riposte, 40 % de défense et 20 de vitesse jusqu'à la fin de l'affrontement. Fait détoner tous les détonateurs thermiques sur tous les ennemis et ils subissent 3 cumuls de détonateurs thermiques pendant 2 tours.\n\nChaque fois que d'autres alliés du Cartel des Hutt attaquent pendant que Jabba dispose d'Ambition traîtresse, ils infligent des dégâts réels supplémentaires à hauteur de 5 % de leur protection maximale. Lorsque Ambition traîtresse expire, Jabba gagne 15 % de charge ultime, récupère 50 % de protection, supprime toute la jauge de tour de tous les alliés et gagne ce même montant.\n\n<u class='speciale'>Ambition traîtresse :</u> -40 % de défense, -20 de vitesse. Chaque fois que d'autres alliés subissent des dégâts, cette unité subit des dégâtsà hauteur de 5 % de ces dégâts (ne peut pas être vaincu par ces dégâts), et les autres alliés récupèrent deux fois ce montant en protection.\n\n<u class='omicron'>Amélioration Omicron : Dans les Grandes arènes :</u> au début du premier tour de Bib, tous les ennemis subissent 2 cumuls de détonateurs thermiques pendant 2 tours.\n\nSi l'allié dans l'emplacement de chef est Jabba, chaque fois que des ennemis disposant de bluff mortel infligent un coup critique, ils perdent 5 % de santé maximale et de protection maximale (cumulatif), pour le reste de la bataille.",
+
+                "granted-title": "Capacité Accordée : Les yeux rivés sur le trône :",
+                "granted": "Inflige <u class='speciale'>Ambition traitresse</u> à Jabba pendant 2 tours (ne peut pas être dissipé, esquivé ou résisté), et les autres alliés du Cartel des Hutt obtiennent Riposte, 40 % de défense et 20 de vitesse jusqu'à la fin de l'affrontement. Fait détoner tous les détonateurs thermiques sur tous les ennemis et ils subissent 3 cumuls de détonateurs thermiques pendant 2 tours.\n\nChaque fois que d'autres alliés du Cartel des Hutt attaquent pendant que Jabba dispose d'Ambition traîtresse, ils infligent des dégâts réels supplémentaires à hauteur de 5 % de leur protection maximale. Lorsque Ambition traîtresse expire, Jabba gagne 15 % de charge ultime, récupère 50 % de protection, supprime toute la jauge de tour de tous les alliés et gagne ce même montant.\n\n<u class='speciale'>Ambition traîtresse :</u> -40 % de défense, -20 de vitesse. Chaque fois que d'autres alliés subissent des dégâts, cette unité subit des dégâtsà hauteur de 5 % de ces dégâts (ne peut pas être vaincu par ces dégâts), et les autres alliés récupèrent deux fois ce montant en protection."
+
+            };
+
+            const originalTexts = {};
+            let eraDataGlobal = null;
+            let raidsDataGlobal = [];
+
+            function saveOriginalTexts() {
+                for (const id in translationsFr) {
+                    const el = document.getElementById(id);
+                    if (el) originalTexts[id] = el.innerHTML;
+                }
+            }
+
+            function replaceNewLinesWithBr(text) {
+                return text.replace(/\n\s*\n/g, '<br><br>').replace(/([^\n])\n([^\n])/g, '$1<br>$2');
+            }
+
+            function switchLanguageTo(lang) {
+                sessionStorage.setItem("selectedLanguage", lang);
+
+                if (lang === "fr") {
+                    for (const [id, text] of Object.entries(translationsFr)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = replaceNewLinesWithBr(text);
+                    }
+                } else {
+                    for (const [id, text] of Object.entries(originalTexts)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = text;
+                    }
+                }
+
+                // Traduction en direct du bouton de l'Ère
+                const eraLink = document.getElementById('unit-era');
+                if (eraLink && eraDataGlobal) {
+                    eraLink.innerText = lang === "fr" ? eraDataGlobal.fr : eraDataGlobal.en;
+                }
+
+                // Traduction en direct de TOUS les boutons de raids générés
+                raidsDataGlobal.forEach((raid, index) => {
+                    const raidLink = document.getElementById(`unit-raid-${index}`);
+                    if (raidLink) {
+                        raidLink.innerText = lang === "fr" ? raid.fr : raid.en;
+                    }
+                });
+
+                updateFlagActive();
+            }
+
+            function updateFlagActive() {
+                const lang = sessionStorage.getItem("selectedLanguage") || "en";
+                if (document.getElementById("lang-en")) document.getElementById("lang-en").style.borderColor = lang === "en" ? "#007bff" : "transparent";
+                if (document.getElementById("lang-fr")) document.getElementById("lang-fr").style.borderColor = lang === "fr" ? "#007bff" : "transparent";
+            }
+
+            function loadUnitEraData() {
+                const params = new URLSearchParams(window.location.search);
+                const unitId = params.get('id') || "BIBFORTUNA"; //filtre unité ici
+
+                // On retourne le fetch pour pouvoir utiliser un .then() dans l'écouteur d'événement principal
+                return fetch('https://e-rimbault.github.io/swgoh-kit/filtre-recherche/units.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const currentUnit = data.find(u => u.id === unitId);
+                        const eraLink = document.getElementById('unit-era');
+                        const raidsContainer = document.getElementById('raids-container');
+
+                        if (currentUnit) {
+                            // Gestion de l'ère
+                            if (currentUnit.era) {
+                                eraDataGlobal = currentUnit.era;
+                                eraLink.href = `../classement-perso/era.html?name=${encodeURIComponent(currentUnit.era.en)}`;
+                                eraLink.style.display = 'inline-block';
+                            }
+
+                            // Gestion dynamique des Raids multiples
+                            if (currentUnit.raids && currentUnit.raids.length > 0) {
+                                raidsDataGlobal = currentUnit.raids;
+                                raidsContainer.innerHTML = ""; 
+
+                                currentUnit.raids.forEach((raid, index) => {
+                                    const newRaidLink = document.createElement('a');
+                                    newRaidLink.id = `unit-raid-${index}`;
+                                    newRaidLink.className = 'raid';
+                                    newRaidLink.href = `../classement-perso/raid.html?name=${encodeURIComponent(raid.en)}`;
+                                    
+                                    newRaidLink.style.backgroundColor = 'orange';
+                                    newRaidLink.style.color = 'white';
+                                    newRaidLink.style.textDecoration = 'none';
+                                    newRaidLink.style.padding = '2px 8px';
+                                    newRaidLink.style.borderRadius = '4px';
+
+                                    raidsContainer.appendChild(newRaidLink);
+                                });
+                            }
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Erreur lors du chargement des données JSON :", err);
+                    });
+            }
+
+            // ✨ Modification de l'ordre d'exécution ici
+            window.addEventListener("load", () => {
+                saveOriginalTexts(); // 1. Sauvegarde l'anglais de base
+                
+                loadUnitEraData().then(() => { 
+                    // 2. ATTEND que le JSON soit chargé et que les boutons soient créés
+                    // 3. Applique enfin la langue (Français ou Anglais) sur TOUS les éléments d'un coup
+                    switchLanguageTo(sessionStorage.getItem("selectedLanguage") || "en");
+                });
+
+                document.getElementById("lang-fr").onclick = () => switchLanguageTo("fr");
+                document.getElementById("lang-en").onclick = () => switchLanguageTo("en");
+            });
+            </script>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title id="big-title">Baylan Skoll</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="author" content="Rimbault Enzo">
+    <link rel="icon" type="image/png" href="../image-perso/baylan/baylan-image.png">
+    <link rel="stylesheet" href="../style/unit-style.css">
+</head>
+
+<body class="simple">
+    <header class="perso" style="display: flex; align-items: center;">
+        <div style="flex: 0 0 20%; display: flex; justify-content: center; align-items: center;">
+            <img src="../image-perso/baylan/baylan-image.png" alt="Baylan Skoll" style="max-width: 100%; max-height: 100%;">
+        </div>
+        <div style="flex: 1; padding-left: 20px;">
+            <!-- Sélecteur de langue -->
+            <div class="language-switcher">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_France.svg" alt="Français"
+                    id="lang-fr"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="English"
+                    id="lang-en"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+            </div>
+
+            <h1 id="title"><u>Baylan Skoll</u></h1>
+            <p id="description">
+                A formidable former Jedi whose commitment to ending the cycle of strife between Jedi and Empire pushed him to seek a power greater than them all
+            </p>
+            <br>
+
+            <nav class="perso" style="font-size: 20px;">
+                <a class="capacite" style="color: red !important" href="../classement-perso/coté-obscur.html" id="darkside">Dark Side</a>
+                <a class="class" href="../classement-perso/tank.html" id="tank">Tank</a>
+                <a class="capacite" href="../classement-perso/chef.html" id="leader">Leader</a>
+                <a class="capacite" href="../classement-perso/mercenaire.html" id="mercenary">Mercenary</a>
+                <a class="capacite" href="../classement-perso/utilisateur-de-la-force-non-aligné.html" id="force-user">Unaligned Force User</a>
+                <a class="ere" href="#" style="background-color: #6a1b9a; color: white !important; display: none;" id="unit-era"></a>
+                <span id="raids-container" style="display: flex; gap: 10px; flex-wrap: wrap;"></span>
+            </nav>
+        </div>
+    </header>
+    <br>
+
+    <img class="first" src="../image-perso/" alt=""><br>
+
+    <!-- Capacités -->
+
+    <h2 class="titre" id="basic-attack-title"><u>Basic Attack: That Was a Mistake</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Baylan Skoll basic" src="../image-perso/baylan/baylan-basic.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="basic-attack">
+                Deal Physical damage to target enemy. If it is Baylan Skoll's turn, he recovers 5% Health and Protection, and all Mercenary allies gain 5% Turn Meter and Tenacity Up for 1 turn. Otherwise, this attack deals 30% less damage and he Taunts for 1 turn.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack1-title"><u>Special Attack : One Must Destroy (cooldown: 3)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Baylan Skoll special 1" src="../image-perso/baylan/baylan-spe1.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack1">
+                Dispel all debuffs on all Mercenary allies and deal Physical damage to target enemy three times, Stagger them, and inflict Defense Down and Offense Down for 2 turns. Baylan Skoll Taunts for 2 turns and all Mercenary allies gain Offense Up and Potency Up for 2 turns.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack2-title"><u>Special Attack : Power. Such as You've Never Dreamed (cooldown: 4)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Baylan Skoll special 2" src="../image-perso/baylan/baylan-spe2.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack2">
+                Deal Physical damage to all enemies, dispel all buffs on them, and Stun them for 1 turn. Enemies who resist this Stun lose 50% Turn Meter instead, which can't be evaded or resisted. Whenever this ability is used, Baylan gains 5% Tenacity and, if he has more than 40 stacks of Soldier of Fortune, all Mercenary allies gain 20% Offense (stacking) for the rest of battle, these effects persist through defeat.
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Grand Arenas:</u> Enemies who resist Stun from this ability, lose 100% Turn Meter instead, which can't be evaded or resisted. Inflict Armor Shred on all enemies until the end of battle. Whenever this ability is used, all Mercenary allies gain 10 Speed (stacking, max 100) until the end of battle, this effect persists through defeat.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="lead-ability-title">Leader Ability: It's All Inevitable</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Baylan Skoll lead" src="../image-perso/baylan/baylan-lead.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="lead-ability">
+                At the start of battle, Baylan Skoll gains 30% Offense and all Mercenary allies gain 20% Tenacity, and 1 stack of Soldier of Fortune for each active Mercenary ally. Then, Mercenary allies double their current stacks of Soldier of Fortune.
+                <br><br>
+                Whenever a Mercenary ally gains a stack of Ransom, all Mercenary allies gain 1% Defense (stacking) until the end of encounter and recover 5% Health and Protection.
+                <br><br>
+                Whenever a Mercenary ally has Health Steal Up, they gain 25% Critical Damage and Protection Up (50%) until Health Steal Up expires.
+                <br><br>
+                Whenever a Mercenary ally is Dazed or Stunned, they dispel it and all Mercenary allies recover 25% Health and Protection.
+                <br><br>
+                If there are no enemy Galactic Legends, whenever a Mercenary ally is inflicted with Fear:<br>
+                - All Mercenary allies gain 50% bonus Max Protection and Offense (stacking), until the end of encounter<br>
+                - Dispel all debuffs on all Mercenary allies and they recover 50% Health and Protection<br>
+                - Deal True damage to all enemies, which can't be evaded or defeat them, Blind them for 1 turn, which can't be evaded or resisted, and inflict them with Healing Immunity for 1 turn, which can't be dispelled, evaded, or resisted
+                <br><br>
+                Whenever a Mercenary ally assists or attacks out of turn, they gain 2 stacks of Soldier of Fortune. The first time each other Mercenary ally falls below 50% Health, Baylan Skoll Taunts for 2 turns, which can't be dispelled or prevented.
+                <br><br>
+                While Taunting, Baylan has +50% Defense, +30% Tenacity and Retribution until Taunt expires.
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Grand Arenas:</u> At the start of battle, Baylan Taunts for 2 turns.
+                <br><br>
+                If there is a non-Galactic Legend Ahsoka enemy, Mercenary allies ignore Protection, are immune to critical hits and Healing Immunity, and they Expose all enemies and inflict them with Healing Immunity for 1 turn, which can't be evaded or resisted at the start of each of their turns.
+                <br><br>
+                If there are no Galactic Legend enemies, whenever Baylan Taunts, he inflicts all enemies with Doubt for 1 turn.
+                <br><br>
+                If Baylan is not Taunting, whenever an enemy takes a bonus turn they are inflicted with Healing Immunity for 3 turns, which can't be dispelled.
+                <br><br>
+                Whenever an enemy gains Foresight, they dispel it and are inflicted with Buff Immunity for 2 turns instead.
+                <br><br>
+                Whenever an enemy gains Inspire, reduce all enemy's Evasion by 50% (stacking) until the end of encounter, and all Mercenary allies gain 80% Defense (stacking) and 50% bonus Protection (stacking) until the end of encounter.
+                <br><br>
+                Defeated enemies can't be revived and Mercenary allies can't be instantly defeated.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability1-title">Unique Ability : Master and Apprentice</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Baylan Skoll unique" src="../image-perso/baylan/baylan-unique1.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability1">
+                If Shin Hati is an ally at the start of battle, Baylan gains 5 stacks of Soldier of Fortune. If Marrok is an ally at the start of battle, Baylan gains another 5 stacks of Soldier of Fortune. While Baylan is active, he, Marrok, and Shin gain 10% Critical Avoidance and 20% Evasion. Whenever an enemy evades Baylan's attack, he gains 2% Offense (stacking) for the rest of encounter.
+                <br><br>
+                At the start of his turn, Baylan recovers 3% Health and Protection and he gains the following effects depending on his stacks of Soldier of Fortune:
+                <br><br>
+                <u class="speciale">45+ Stacks:</u> While Baylan is Taunting, he reflects 45% of the damage dealt to him (this damage can't defeat enemies)<br>
+                <u class="speciale">50+ Stacks:</u> Whenever Baylan attacks an enemy inflicted with Purge, he also Exposes them for 1 turn<br>
+                <u class="speciale">55+ Stacks:</u> Whenever Baylan Stuns an enemy, he reduces their Speed by 10 (stacking, max 100) until the end of battle
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Grand Arenas:</u> At the start of his turn, Baylan gains the following additional effects depending on how many stacks of Soldier of Fortune he has:
+                <br><br>
+                <u class="speciale">45+ Stacks:</u> Whenever Baylan is damaged while Taunting, he grants a random other Mercenary ally Speed Up for 1 turn if they didn't already have it<br>
+                <u class="speciale">50+ Stacks:</u> Whenever Baylan attacks an enemy inflicted with Purge, he reduces their Tenacity by 20% (stacking, max 100%) until the end of battle<br>
+                <u class="speciale">55+ Stacks:</u> Whenever Baylan Stuns an enemy, he also increases their cooldowns by 1
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability2-title">Unique Ability : Soldier of Fortune</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Baylan Skoll unique 2" src="../image-perso/baylan/baylan-unique2.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability2">
+                At the start of battle, Baylan Skoll gains 1 stack of Soldier of Fortune for each Relic Amplifier level he has.
+                <br><br>
+                Whenever Baylan Skoll Taunts, a random Mercenary ally gains 1 stack of Soldier of Fortune, and if Baylan has more than 3 stacks, he loses 3 stacks of Soldier of Fortune. Whenever Baylan is damaged while Taunting, he gains 1 stack of Soldier of Fortune.
+                <br><br>
+                At the start of their turn, all Mercenary allies gain 5% Health Steal (stacking) and 2% Defense (stacking) for each stack of Soldier of Fortune they have until the start of their next turn.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <button onclick="scrollToTop()" id="scrollBtn" title="Go to top">Top</button>
+        <script src="../javascript/bouton.js"></script>
+
+        <!-- SCRIPT DE TRADUCTION -->
+        <script>
+            // Dictionnaire français
+            const translationsFr = {
+                "big-title": "Baylan Skoll",
+                "title": "<u>Baylan Skoll</u>",
+                "description": "Un ancien Jedi redoutable dont l'engagement à mettre fin au cycle de conflits entre les Jedis et l'Empire l'à poussé à rechercher supérieur à tous.",
+
+                "darkside": "Coté Obscur",
+                "tank": "Tank",
+                "leader": "Chef",
+                "mercenary": "Mercenaire",
+                "force-user": "utilisateur de la Force non aligné.",
+
+                "basic-attack-title": "<u>Attaque Basique: C'était une erreur</u>",
+                "basic-attack": "Inflige des dégâts physiques à une cible ennemie. Si c'est le tour de Baylan Skoll, il récupère 5 % de santé et de protection, et tous les alliés mercenaires gagnent 5 % de jauge de tour et un bonus de ténacité pendant 1 tour. Sinon, cette attaque inflige 30 % de dégâts en moins et il utilise Raillerie pendant 1 tour.",
+
+                "special-attack1-title": "<u>Attaque Spéciale : Il faut parfois détruire (délai : 3)</u>",
+                "special-attack1": "Dissipe tous les affaiblissements affectant des alliés mercenaires et inflige des dégâts physiques à une cible ennemie trois fois, lui inflige Faux pas, et lui inflige un malus d'attaque pendant 2 tours. Baylan Skoll utilise Raillerie pendant 2 tours et tous les alliés Mercenaires obtiennent un bonus d'attaque et un bonus de pouvoir pendant 2 tours.",
+
+                "special-attack2-title": "<u>Attaque Spéciale : Le pouvoir. Plus que tu n'en as jamais révé (délai : 4)</u>",
+                "special-attack2": "Inflige des dégâts physiques à tous les ennemis, dissipe toutes leurs améliorations et leur inflige Étourdissement pendant 1 tour. Les ennemis qui résistent au Étourdissement perdent 50 % de jauge de tour à la place (ne peut pas être esquivé ou résisté). Chaque fois que cette capacité est utilisée, Baylan obtient 5 % de ténacité, et s'il a plus de 40 cumuls de Soldats de fortune, tous les alliés Mercenaires obtiennent 20 % d'attaque (cumulatif) pour le reste de la bataille. Ces effets persistent après la défaite.\n\n<u class='omicron'>Amélioration Omicron : Dans les Grandes arènes :</u> Les ennemis qui résistent au Étourdissement de cette capacité perdent 100 % de jauge de tour à la place (ne peut pas être esquivé ou résisté). Inflige Destruction d'armure à tous les ennemis jusqu'à la fin de la bataille. Chaque fois que cette capacité est utilisée, tous les alliés mercenaires obtiennent 10 de vitesse (cumulatif, max 100) jusqu'à la fin de la bataille. Cet effet persiste après la défaite.",
+
+                "lead-ability-title": "<u>Capacité de Chef: Tout est inévitable</u>",
+                "lead-ability": "Au début de la bataille, Baylan Skoll obtient 30 % d'attaque et tous les alliés mercenaires obtiennent 20 % de ténacité et 1 cumul de Soldat de fortune pour chaque allié mercenaire actif. Ensuite, les alliés mercenaires doublent leurs cumuls actuels de Soldat de fortune.\n\nLorsqu'un allié mercenaire obtient un cumul de Rançon, tous les alliés mercenaires gagnent 1 % de défense (cumulatif) jusqu'à la fin de l'affrontement et récupèrent 5 % de santé et de protection.\n\nLorsqu'un allié mercenaire a un bonus de vol de santé, il obtient 25 % de dégâts critiques et un bonus de protection (50 %) jusqu'à ce que le bonus de vol de santé expire.\n\nLorsqu'un allié mercenaire subit Confusion ou Étourdissement, il le dissipe et tous les alliés mercenaires récupèrent 25 % de santé et de protection.\n\nSi aucun des ennemis ne fait partie des Légendes galactiques, lorsqu'un allié mercenaire subit Peur :\n- Tous les alliés mercenaires gagnent un bonus de protection maximale et d'attaque (cumulatif) jusqu'à la fin du combat.\n- Dissipe tous les affaiblissements sur les alliés Mercenaires et récupère 50 % de santé et de protection.\n- Inflige des dégâts réels à tous les ennemis (ne peut pas être esquivé ou les vaincre), leur inflige Cécité pendant 1 tour (ne peut pas être esquivé ou résisté), et leur inflige Immunité aux soins pendant 1 tour (ne peut pas être dissipé, esquivé ou résisté).\n\nLorsqu'un allié Mercenaire assiste ou attaque en dehors de son tour, il gagne 2 cumuls de Soldat de fortune. La première fois que chaque autre allié mercenaire tombe en dessous de 50 % de santé, Baylan Skoll utilise Raillerie pendant 2 tours (ne peut pas être dissipé ou empêché).\n\nPendant qu'il utilise Raillerie, Baylan a +50 % en défense, +30 % en ténacité et Rétribution jusqu'à ce que Raillerie expire.\n\n<u class='omicron'>Amélioration Omicron : Dans les Grandes arènes :</u> Au début de la bataille, Baylan utilise Raillerie pendant 2 tours.\n\nS'il y a une Ahsoka ennemie non Légende galactique, les alliés mercenaires ignorent la protection, sont immunisés aux coups critiques et à Immunité aux soins. Ils exposent tous les ennemis et leur infligent Immunité aux soins pendant 1 tour (ne peut pas être esquivé ou résisté) au début de chacun de leur tour.\n\nS'il n'y a pas de Légendes galactiques, chaque fois que Baylan utilise Raillerie, il inflige Doute à tous les ennemis pendant 1 tour.\n\nSi Baylan n'utilise pas Raillerie, chaque fois qu'un ennemi obtient un tour bonus, il subit Immunité aux soins pendant 3 tours (ne peut pas être dissipé).\n\nChaque fois qu'un ennemi obtient Prévoyance, il le dissipe et subit Immunité aux améliorations pendant 2 tours à la place.\n\nChaque fois qu'un ennemi est inspiré, réduit l'esquive de tous les ennemis de 50 % (cumulatif) jusqu'à la fin du combat, et tous les alliés mercenaires obtiennent 80 % de défense (cumulatif) et 50 % de protection (cumulatif) jusqu'à la fin du combat.\n\nLes ennemis vaincus ne peuvent pas être ranimés et les alliés mercenaires ne peuvent pas être immédiatement vaincus.",
+
+                "unique-ability1-title": "<u>Capacité Unique : Mâitre et apprentie</u>",
+                "unique-ability1": "Si Shin Hati est une alliée au début de la bataille, Baylan gagne 5 cumuls de Soldat de fortune. Si Marrok est un allié au début de la bataille, Baylan gagne 5 cumuls supplémentaires de Soldat de fortune. Tant que Baylan est actif, lui, Marrok er Shin gagnent 10 % d'esquive des critiques et 20 % de d'esquive. Chaque fois qu'un ennemi esquive une attaque de Baylan, ce dernier gagne 2 % d'attaque (cumulatif) pour le reste de l'affrontement.\n\nAu début de son tour, Baylan récupère 3 % de santé et de protection et obtient les effets suivants en fonction de ses cumuls de Soldat de fortune :\n\n<u class='speciale'>45 cumuls ou + :</u> tant que Baylan utilise Raillerie, il renvoie 45 % des dégâts subis (ces dégâts ne peuvent pas éliminer les ennemis).\n<u class='speciale'>50 cumuls ou + :</u> Lorsque Baylan attaque un ennemi affaibli par Purge, il lui inflige également Exposition pendant 1 tour.\n<u class='speciale'>55 cumuls ou + :</u> Lorsque Baylan étourdit un ennemi, réduit sa vitesse de 10 (cumulatif, maximum 100) jusqu'à la fin de la bataille.\n\n<u class='omicron'>Amélioration Omicron : Dans les grandes arènes :</u> au début de son tour, Baylan obtient les effets supplémentaires suivants en fonction du nombre de cumuls de Soldat de fortune qu'il possède :\n\n<u class='speciale'>45 cumuls ou + :</u> Lorsque Baylan subit des dégâts alors qu'il utilise Raillerie, il confère à un autre allié mercenaire aléatoire un bonus de vitesse pendant 1 tour s'il n'en possède pas déjà.\n<u class='speciale'>50 cumuls ou + :</u> Lorsque Baylan attaque un ennemi affaibli par Purge, il réduit sa ténacité de 20 % (cumulatif, maximum 100 %) jusqu'à la fin de la bataille.\n\n<u class='speciale'>55 cumuls ou + :</u> lorsque Baylan étourdit un ennemi, il augmente également ses délais de 1.",
+
+                "unique-ability2-title": "<u>Capacité Unique : Soldat de fortune</u>",
+                "unique-ability2": "Au début de la bataille, Baylan Skoll obtient 1 cumul de Soldat de fortune pour chaque niveau d'amplificateur de relique qu'il possède.\n\nLorsque Baylan Skoll utilise Raillerie, un allié mercenaire aléatoire obtient 1 cumul de Soldat de fortune, et si Baylan a 3 cumuls ou plus, il perd 3 cumuls de Soldat de fortune. Lorsque Baylan subit des dégâts quand il utilise Raillerie, il obtient 1 cumul de Soldat de fortune.\n\nAu début de leur tour, tous les alliés mercenaires gagnent 5 % de vol de santé (cumulatif) et 2 % de défense (cumulatif) pour chaque cumul de Soldat de fortune dont ils disposent jusqu'au début de leur prochain tour.",
+            };
+
+            const originalTexts = {};
+            let eraDataGlobal = null;
+            let raidsDataGlobal = [];
+
+            function saveOriginalTexts() {
+                for (const id in translationsFr) {
+                    const el = document.getElementById(id);
+                    if (el) originalTexts[id] = el.innerHTML;
+                }
+            }
+
+            function replaceNewLinesWithBr(text) {
+                return text.replace(/\n\s*\n/g, '<br><br>').replace(/([^\n])\n([^\n])/g, '$1<br>$2');
+            }
+
+            function switchLanguageTo(lang) {
+                sessionStorage.setItem("selectedLanguage", lang);
+
+                if (lang === "fr") {
+                    for (const [id, text] of Object.entries(translationsFr)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = replaceNewLinesWithBr(text);
+                    }
+                } else {
+                    for (const [id, text] of Object.entries(originalTexts)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = text;
+                    }
+                }
+
+                // Traduction en direct du bouton de l'Ère
+                const eraLink = document.getElementById('unit-era');
+                if (eraLink && eraDataGlobal) {
+                    eraLink.innerText = lang === "fr" ? eraDataGlobal.fr : eraDataGlobal.en;
+                }
+
+                // Traduction en direct de TOUS les boutons de raids générés
+                raidsDataGlobal.forEach((raid, index) => {
+                    const raidLink = document.getElementById(`unit-raid-${index}`);
+                    if (raidLink) {
+                        raidLink.innerText = lang === "fr" ? raid.fr : raid.en;
+                    }
+                });
+
+                updateFlagActive();
+            }
+
+            function updateFlagActive() {
+                const lang = sessionStorage.getItem("selectedLanguage") || "en";
+                if (document.getElementById("lang-en")) document.getElementById("lang-en").style.borderColor = lang === "en" ? "#007bff" : "transparent";
+                if (document.getElementById("lang-fr")) document.getElementById("lang-fr").style.borderColor = lang === "fr" ? "#007bff" : "transparent";
+            }
+
+            function loadUnitEraData() {
+                const params = new URLSearchParams(window.location.search);
+                const unitId = params.get('id') || "baylan skoll"; //filtre unité ici
+
+                // On retourne le fetch pour pouvoir utiliser un .then() dans l'écouteur d'événement principal
+                return fetch('https://e-rimbault.github.io/swgoh-kit/filtre-recherche/units.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const currentUnit = data.find(u => u.id === unitId);
+                        const eraLink = document.getElementById('unit-era');
+                        const raidsContainer = document.getElementById('raids-container');
+
+                        if (currentUnit) {
+                            // Gestion de l'ère
+                            if (currentUnit.era) {
+                                eraDataGlobal = currentUnit.era;
+                                eraLink.href = `../classement-perso/era.html?name=${encodeURIComponent(currentUnit.era.en)}`;
+                                eraLink.style.display = 'inline-block';
+                            }
+
+                            // Gestion dynamique des Raids multiples
+                            if (currentUnit.raids && currentUnit.raids.length > 0) {
+                                raidsDataGlobal = currentUnit.raids;
+                                raidsContainer.innerHTML = ""; 
+
+                                currentUnit.raids.forEach((raid, index) => {
+                                    const newRaidLink = document.createElement('a');
+                                    newRaidLink.id = `unit-raid-${index}`;
+                                    newRaidLink.className = 'raid';
+                                    newRaidLink.href = `../classement-perso/raid.html?name=${encodeURIComponent(raid.en)}`;
+                                    
+                                    newRaidLink.style.backgroundColor = 'orange';
+                                    newRaidLink.style.color = 'white';
+                                    newRaidLink.style.textDecoration = 'none';
+                                    newRaidLink.style.padding = '2px 8px';
+                                    newRaidLink.style.borderRadius = '4px';
+
+                                    raidsContainer.appendChild(newRaidLink);
+                                });
+                            }
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Erreur lors du chargement des données JSON :", err);
+                    });
+            }
+
+            // ✨ Modification de l'ordre d'exécution ici
+            window.addEventListener("load", () => {
+                saveOriginalTexts(); // 1. Sauvegarde l'anglais de base
+                
+                loadUnitEraData().then(() => { 
+                    // 2. ATTEND que le JSON soit chargé et que les boutons soient créés
+                    // 3. Applique enfin la langue (Français ou Anglais) sur TOUS les éléments d'un coup
+                    switchLanguageTo(sessionStorage.getItem("selectedLanguage") || "en");
+                });
+
+                document.getElementById("lang-fr").onclick = () => switchLanguageTo("fr");
+                document.getElementById("lang-en").onclick = () => switchLanguageTo("en");
+            });
+            </script>
+    </footer>
+</body>
+</html>

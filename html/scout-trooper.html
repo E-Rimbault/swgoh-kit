@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title id="big-title">Scout Trooper</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="author" content="Rimbault Enzo">
+    <link rel="icon" type="image/png" href="../image-perso/scout-trooper/scout-trooper-image.png">
+    <link rel="stylesheet" href="../style/unit-style.css">
+</head>
+
+<body class="simple">
+    <header class="perso" style="display: flex; align-items: center;">
+        <div style="flex: 0 0 20%; display: flex; justify-content: center; align-items: center;">
+            <img src="../image-perso/scout-trooper/scout-trooper-image.png" alt="Scout Trooper" style="max-width: 100%; max-height: 100%;">
+        </div>
+        <div style="flex: 1; padding-left: 20px;">
+            <!-- Sélecteur de langue -->
+            <div class="language-switcher">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_France.svg" alt="Français"
+                    id="lang-fr"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="English"
+                    id="lang-en"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+            </div>
+
+            <h1 id="title"><u>Scout Trooper</u></h1>
+            <p id="description">
+                A stealthy soldier from the Galactic Empire that supports her teammates from the shadows
+            </p>
+            <br>
+
+            <nav class="perso" style="font-size: 20px;">
+                <a class="capacite" style="color:red !important" href="../classement-perso/coté-obscur.html" id="darkside">Dark Side</a>
+                <a class="class" href="../classement-perso/soutien.html" id="support">Support</a>
+                <a class="capacite" href="../classement-perso/empire.html" id="empire">Empire</a>
+                <a class="capacite" href="../classement-perso/vestige-de-l'empire.html" id="remnant">Imperial Remnant</a>
+                <a class="capacite" href="../classement-perso/soldat-de-lempire.html" id="trooper">Imperial Trooper</a>
+                <a class="ere" href="#" style="background-color: #6a1b9a; color: white !important; display: none;" id="unit-era"></a>
+                <span id="raids-container" style="display: flex; gap: 10px; flex-wrap: wrap;"></span>
+            </nav>
+        </div>
+    </header>
+    <br>
+
+    <img class="first" src="../image-perso/" alt=""><br>
+
+    <!-- Capacités -->
+
+    <h2 class="titre" id="basic-attack-title"><u>Basic Attack: Prepared Shot</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Scout Trooper basic" src="../image-perso/scout-trooper/scout-trooper-basic.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="basic-attack">
+                Deal Physical damage to target enemy and inflict Accuracy Down for 2 turns. If Scout Trooper is Stealthed, this attack scores a critical hit if possible.
+                <br><br>
+                During Scout Trooper's turn, Imperial Trooper allies gain Potency Up for 1 turn. Imperial Remnant allies gain Offense Up for 1 turn.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack1-title"><u>Special Attack : Imperial Precision (cooldown: 3)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Scout Trooper special 1" src="../image-perso/scout-trooper/scout-trooper-spe1.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack1">
+                Deal Physical damage to target enemy, dispel all buffs on them, and inflict Speed Down for 2 turns. If Scout Trooper had Accuracy Up, this Speed Down can't be resisted. If Scout Trooper is Stealthed, this attack can't be evaded.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack2-title"><u>Special Attack : Strategic Assessment (cooldown: 4)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Scout Trooper special 2" src="../image-perso/scout-trooper/scout-trooper-spe2.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack2">
+                Dispel all debuffs on all allies if the allied Leader is Imperial Remnant. Imperial Trooper allies gain Critical Damage Up for 2 turns. Imperial Remnant allies gain Speed Up for 2 turns. Scout Trooper Stealths for 2 turns. Call target other ally to assist, dealing 75% less damage.
+                <br><br>
+                Inflict Expose and Stagger on all enemies for 2 turns. Daze target enemy for 2 turns, which can't be resisted.
+                <br><br>
+                If the ally in the Leader slot is Imperial Remnant, allies gain Advantage for 2 turns, Scout Trooper's Imperial Precision ability gains 40% bonus damage (stacking) until the end of the battle, and the assisting ally is not affected by the damage penalty.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability1-title">Unique Ability : Imperial Vanguard</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Scout Trooper unique" src="../image-perso/scout-trooper/scout-trooper-unique.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability1">
+                Whenever Scout Trooper is critically hit, Stealth for 2 turns, and recover 5% Health and Protection. If the ally in the Leader slot is Imperial Remnant, whenever an enemy begins their turn, Scout Trooper gains 10% Turn Meter, and whenever Scout Trooper has her Turn Meter removed, she gains 25% Turn Meter (stacking, max twice) at the end of the turn.
+                <br><br>
+                If the ally in the Leader slot is Imperial Remnant and no other allies that use Emperor's Trap: The allied leader gains 20% Max Health and 20 Speed. Whenever an Imperial Trooper ally begins a turn or attacks out of turn, all Imperial Trooper allies gain a stack of The Emperor's Trap until the start of the next enemy turn, non-Imperial Trooper ally's turn, or the end of battle
+                <br><br>
+                While Scout Trooper is active, Imperial Trooper allies have +10% Critical Chance and Imperial Remnant allies have +10 Speed.
+                <br><br>
+                <u class="omicron">Omicron Boost : While in the Speeder Bike Pursuit Raid:</u> Scout Trooper no longer consumes Evade stacks when using her Basic ability.
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Raids:</u> Imperial Precision's cooldown is reduced by 1. Whenever Scout Trooper grants an ally a buff, Scout Trooper's Imperial Precision ability gains 1% bonus damage (stacking) until the end of the battle.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <button onclick="scrollToTop()" id="scrollBtn" title="Go to top">Top</button>
+        <script src="../javascript/bouton.js"></script>
+
+        <!-- SCRIPT DE TRADUCTION -->
+        <script>
+            // Dictionnaire français
+            const translationsFr = {
+                "big-title": "Scout Trooper",
+                "title": "<u>Scout Trooper</u>",
+                "description": "Un soldat furtif de l'Empire galactique qui soutient ses coéquipiers en restant tapi dans l'ombre.",
+
+                "darkside": "Coté Obscur",
+                "support": "Soutien",
+                "empire": "Empire",
+                "remnant": "Vestige de l'Empire",
+                "trooper": "Soldat de l'Empire",
+
+                "basic-attack-title": "<u>Attaque Basique: Tir préparé</u>",
+                "basic-attack": "Inflige des dégâts physiques à la cible ennemie et lui inflige un malus de précision pendant 2 tours. Si la Scout Trooper utilise Camouflage, cette attaque inflige un coup critique si possible.",
+
+                "special-attack1-title": "<u>Attaque Spéciale : Précision impériale (délai : 3)</u>",
+                "special-attack1": "Inflige des dégâts physiques à une cible ennemie, dissipe toutes ses améliorations et inflige un malus de vitesse pendant 2 tours. Si la Scout Trooper disposait d'un bonus de précision, ce malus ne peut pas être résisté. Si la Scout Trooper utilise Camouflage, cette attaque ne peut pas être esquivée.",
+
+                "special-attack2-title": "<u>Attaque Spéciale : Évaluation stratégique (délai : 4)</u>",
+                "special-attack2": "Dissipe tous les affaiblissements sur tous les alliés. Si le chef allié est du Vestige de l'Empire. Les soldats de l'Empire alliés obtiennent un bonus de dégâts critiques pendant 2 tours. Les alliés du Vestige de l'Empire obtiennent un bonus de vitesse pendant 2 tours. La Scout Trooper utilise Camouflage pendant 2 tours. Invoque la cible alliée, qui inflige 75 % de dégâts en moins.\n\nInflige Exposition et Faux pas à tous les ennemis pendant 2 tours. Inflige Confusion pendant 2 tours à la cible ennemie (ne peut pas être résisté).\n\nSi l'allié dans l'emplacement de chef appartient au Vestige de l'Empire, les alliés obtiennent Avantage pendant 2 tours, la capacité Précision impériale de la Scout Trooper gagne 40 % de dégâts bonus (cumulatif) jusqu'à la fin de la bataille et l'allié invoqué n'est pas infecté par la pénalité sur les dégâts.",
+
+                "unique-ability1-title": "<u>Capacité Unique : Avant-garde impériale</u>",
+                "unique-ability1": "Lorsque la Scout Trooper est touchée par un tir critique, utilise Camouflage pendant 2 tours et récupère 5 % de santé et de protection. Si l'allié dans l'emplacement de chef appartient au Vestige de l'Empire, à chaque fois qu'un ennemi commence son tour, la Scout Trooper un bonus de jauge de tour de 10 % et à chaque fois que sa jauge de tour est supprimée, elle obtient un bonus de jauge de tour de 25 % (cumulatif, deux fois maximum) à la fin du tour.\n\nSi l'allié dans l'emplacement de chef appartient au Vestige de l'Empire et qu'aucun autre allié n'utilise le Piège de l'Empereur : le chef allié gagne 20 % de santé maximale et 20 de vitesse. Lorsqu'un soldat de l'Empire allié commence un tour ou attaque en dehors de son tour, tous les soldats de l'empire obtiennent un cumul du Piège de l'Empereur jusqu'au début du prochain tour ennemi, celui des soldats non impériaux alliés ou jusqu'à la fin de la bataille.\n\nTant que la Scout Trooper est active, les soldats de l'Empire alliés ont +10 % de chances de coup critique et les alliés du Vestige de l'Empire reçoivent +10 de vitesse.\n\n<u class='omicron'>Amélioration Omicron : Dans le raid \"Course-poursuite en motojets\" :</u> la Scout Trooper ne consomme plus de cumul d'Esquive lorsqu'elle utilise sa capacité de base.\n\n<u class='omicron'>Amélioration Omicron : Dans les Raids :</u> le délai de précision impériale diminue de 1. A chaque fois que la Scout Trooper confère une amélioration à un allié, la capacité de Précision impériale de la Scout Trooper obtient 1 % de dégâts bonus (cumulatif) jusqu'à la fin de la bataille.",
+            };
+
+            const originalTexts = {};
+            let eraDataGlobal = null;
+            let raidsDataGlobal = [];
+
+            function saveOriginalTexts() {
+                for (const id in translationsFr) {
+                    const el = document.getElementById(id);
+                    if (el) originalTexts[id] = el.innerHTML;
+                }
+            }
+
+            function replaceNewLinesWithBr(text) {
+                return text.replace(/\n\s*\n/g, '<br><br>').replace(/([^\n])\n([^\n])/g, '$1<br>$2');
+            }
+
+            function switchLanguageTo(lang) {
+                sessionStorage.setItem("selectedLanguage", lang);
+
+                if (lang === "fr") {
+                    for (const [id, text] of Object.entries(translationsFr)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = replaceNewLinesWithBr(text);
+                    }
+                } else {
+                    for (const [id, text] of Object.entries(originalTexts)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = text;
+                    }
+                }
+
+                // Traduction en direct du bouton de l'Ère
+                const eraLink = document.getElementById('unit-era');
+                if (eraLink && eraDataGlobal) {
+                    eraLink.innerText = lang === "fr" ? eraDataGlobal.fr : eraDataGlobal.en;
+                }
+
+                // Traduction en direct de TOUS les boutons de raids générés
+                raidsDataGlobal.forEach((raid, index) => {
+                    const raidLink = document.getElementById(`unit-raid-${index}`);
+                    if (raidLink) {
+                        raidLink.innerText = lang === "fr" ? raid.fr : raid.en;
+                    }
+                });
+
+                updateFlagActive();
+            }
+
+            function updateFlagActive() {
+                const lang = sessionStorage.getItem("selectedLanguage") || "en";
+                if (document.getElementById("lang-en")) document.getElementById("lang-en").style.borderColor = lang === "en" ? "#007bff" : "transparent";
+                if (document.getElementById("lang-fr")) document.getElementById("lang-fr").style.borderColor = lang === "fr" ? "#007bff" : "transparent";
+            }
+
+            function loadUnitEraData() {
+                const params = new URLSearchParams(window.location.search);
+                const unitId = params.get('id') || "scout trooper"; //filtre unité ici
+
+                // On retourne le fetch pour pouvoir utiliser un .then() dans l'écouteur d'événement principal
+                return fetch('https://e-rimbault.github.io/swgoh-kit/filtre-recherche/units.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const currentUnit = data.find(u => u.id === unitId);
+                        const eraLink = document.getElementById('unit-era');
+                        const raidsContainer = document.getElementById('raids-container');
+
+                        if (currentUnit) {
+                            // Gestion de l'ère
+                            if (currentUnit.era) {
+                                eraDataGlobal = currentUnit.era;
+                                eraLink.href = `../classement-perso/era.html?name=${encodeURIComponent(currentUnit.era.en)}`;
+                                eraLink.style.display = 'inline-block';
+                            }
+
+                            // Gestion dynamique des Raids multiples
+                            if (currentUnit.raids && currentUnit.raids.length > 0) {
+                                raidsDataGlobal = currentUnit.raids;
+                                raidsContainer.innerHTML = ""; 
+
+                                currentUnit.raids.forEach((raid, index) => {
+                                    const newRaidLink = document.createElement('a');
+                                    newRaidLink.id = `unit-raid-${index}`;
+                                    newRaidLink.className = 'raid';
+                                    newRaidLink.href = `../classement-perso/raid.html?name=${encodeURIComponent(raid.en)}`;
+                                    
+                                    newRaidLink.style.backgroundColor = 'orange';
+                                    newRaidLink.style.color = 'white';
+                                    newRaidLink.style.textDecoration = 'none';
+                                    newRaidLink.style.padding = '2px 8px';
+                                    newRaidLink.style.borderRadius = '4px';
+
+                                    raidsContainer.appendChild(newRaidLink);
+                                });
+                            }
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Erreur lors du chargement des données JSON :", err);
+                    });
+            }
+
+            // ✨ Modification de l'ordre d'exécution ici
+            window.addEventListener("load", () => {
+                saveOriginalTexts(); // 1. Sauvegarde l'anglais de base
+                
+                loadUnitEraData().then(() => { 
+                    // 2. ATTEND que le JSON soit chargé et que les boutons soient créés
+                    // 3. Applique enfin la langue (Français ou Anglais) sur TOUS les éléments d'un coup
+                    switchLanguageTo(sessionStorage.getItem("selectedLanguage") || "en");
+                });
+
+                document.getElementById("lang-fr").onclick = () => switchLanguageTo("fr");
+                document.getElementById("lang-en").onclick = () => switchLanguageTo("en");
+            });
+            </script>
+    </footer>
+</body>
+</html>

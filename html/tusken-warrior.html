@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title id="big-title">Tusken Warrior</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="author" content="Rimbault Enzo">
+    <link rel="icon" type="image/png" href="../image-perso/tusken-warrior/tusken-warrior-image.png">
+    <link rel="stylesheet" href="../style/unit-style.css">
+</head>
+
+<body class="simple">
+    <header class="perso" style="display: flex; align-items: center;">
+        <div style="flex: 0 0 20%; display: flex; justify-content: center; align-items: center;">
+            <img src="../image-perso/tusken-warrior/tusken-warrior-image.png" alt="Tusken Warrior" style="max-width: 100%; max-height: 100%;">
+        </div>
+        <div style="flex: 1; padding-left: 20px;">
+            <!-- Sélecteur de langue -->
+            <div class="language-switcher">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_France.svg" alt="Français"
+                    id="lang-fr"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="English"
+                    id="lang-en"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+            </div>
+
+            <h1 id="title"><u>Tusken Warrior</u></h1>
+            <p id="description">
+                Brave and fearless Tusken warrior whose attacks become stronger with Momentum
+            </p>
+            <br>
+
+            <nav class="perso" style="font-size: 20px;">
+                <a class="capacite" style="color:red !important" href="../classement-perso/coté-obscur.html" id="darkside">Dark Side</a>
+                <a class="class" href="../classement-perso/attaquant.html" id="attacker">Attacker</a>
+                <a class="capacite" href="../classement-perso/tusken.html" id="tusken">Tusken</a>
+                <a class="ere" href="#" style="background-color: #6a1b9a; color: white !important; display: none;" id="unit-era"></a>
+                <span id="raids-container" style="display: flex; gap: 10px; flex-wrap: wrap;"></span>
+            </nav>
+        </div>
+    </header>
+    <br>
+
+    <img class="first" src="../image-perso/" alt=""><br>
+
+    <!-- Capacités -->
+
+    <h2 class="titre" id="basic-attack-title"><u>Basic Attack: Gaderffii Smack</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Tusken Warrior basic" src="../image-perso/tusken-warrior/tusken-warrior-basic.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="basic-attack">
+                Deal Physical damage to target enemy and inflict Damage Over Time for 2 turns. Attack again and gain 3 Momentum for 3 turns if Tusken Warrior has Momentum.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack1-title"><u>Special Attack : Tusken Charge (cooldown: 2)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Tusken Warrior special 1" src="../image-perso/tusken-warrior/tusken-warrior-spe1.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack1">
+                Grant all Tusken allies Critical Damage Up for 2 turns and 5 stacks of Momentum for 3 turns. Then, deal Physical damage to target enemy, inflict Defense Down for 2 turns, and dispel all buffs on all enemies.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack2-title"><u>Special Attack : Finishing Strikes (cooldown: 4)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Tusken Warrior special 2" src="../image-perso/tusken-warrior/tusken-warrior-spe2.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack2">
+                Remove all stacks of Momentum from Tusken Warrior. Deal Physical damage to target enemy and inflict Damage Over Time for 2 turns. Deal damage an additional time (up to 5 times, 50% less damage, and can't be countered) for each stack of Momentum removed from Tusken Warrior. This ability has additional effects based on the number of stacks of Momentum Tusken Warrior has.
+                <br><br>
+                - <u class="speciale">10+ Stacks:</u> This ability does 50% more damage.<br>
+                - <u class="speciale">15+ Stacks:</u> Attack an additional time, dealing massive damage to target enemy, which can't be countered or evaded.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability1-title">Unique Ability : Centuries of Tradition</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Tusken Warrior unique" src="../image-perso/tusken-warrior/tusken-warrior-unique.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability1">
+                Tusken Warrior gains 30% Offense and Potency. Tusken Warrior's abilities deal 5% more damage for each Damage Over Time effect on all enemies (stacking, max 50%). Whenever Momentum is removed during an enemy's turn, gain 10 stacks of Momentum for 3 turns (limit once per turn). Whenever Damage Over Time expires on an enemy, all enemies lose 3% Tenacity (stacking) for the rest of the battle.
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Territory Wars:</u> Whenever Tusken Warrior reaches 15 stacks of Momentum, she dispels all debuffs on herself, the cooldown of Finishing Strikes is reset, and she gains a bonus turn (limit once per turn). Tusken Warrior removes all stacks of Momentum at the end of her bonus turn. If all allies are Tuskens, gain 10 Momentum at the end of the turn.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <button onclick="scrollToTop()" id="scrollBtn" title="Go to top">Top</button>
+        <script src="../javascript/bouton.js"></script>
+
+        <!-- SCRIPT DE TRADUCTION -->
+        <script>
+            // Dictionnaire français
+            const translationsFr = {
+                "big-title": "Guerrière Tusken",
+                "title": "<u>Guerrière Tusken</u>",
+                "description": "Guerrière Tusken courageuse et intrépide dont les attaques deviennent plus puissantes avec Élan.",
+
+                "darkside": "Coté Obscur",
+                "attacker": "Attaquant",
+                "tusken": "Tusken",
+
+                "basic-attack-title": "<u>Attaque Basique: Frappe de Gaderffii</u>",
+                "basic-attack": "Inflige des dégâts physiques à une cible ennemie et des dégâts sur la durée pendant 2 tours. Attaque à nouveau et gagne 3 cumuls d'Élan pendant 3 tours si la Guerrière Tusken dispose d'Élan.",
+
+                "special-attack1-title": "<u>Attaque Spéciale : Charge Tusken (délai : 2)</u>",
+                "special-attack1": "Confère un bonus de dégâts critiques à tous les alliés Tusken pendant 2 tours et 5 cumuls d'Élan pendant 3 tours. Ensuite, inflige des dégâts physiques à une cible ennemie, lui inflige un malus de défense pendant 2 tours et dissipe toutes les améliorations sur tous les ennemis.",
+
+                "special-attack2-title": "<u>Attaque Spéciale : Coups fatals (délai : 4)</u>",
+                "special-attack2": "Retire tous les cumuls d'Élan sur la Guerrière Tusken. Inflige des dégâts physiques à une cible ennemie, ainsi que des dégâts sur la durée pendant 2 tours. Inflige des dégâts une nouvelle fois (jusqu'à 5 fois, 50 % de dégâts en moins et ne peut pas être contrée) pour chaque cumul d'Élan supprimé sur la Guerrière Tusken. Cette capacité obtient des effets supplémentaires en fonction du nombre de cumuls d'Élan possédés par la Guerrière Tusken.\n\n- <u class='speciale'>> 10 cumuls :</u> cette capacité inflige 50 % de dégâts supplémentaires.\n- <u class='speciale'>> 15 cumuls :</u> attaque une nouvelle fois, inflige des dégâts énormes à la cible ennemie (ne peut pas être contré ou esquivé).",
+
+                "unique-ability1-title": "<u>Capacité Unique : Siècles de tradition</u>",
+                "unique-ability1": "La Guerrière Tusken gagne 30 % d'attaque et de pouvoir. Les capacités de la Guerrière Tusken infligent 5 % de dégâts en plus pour chaque effet de dégâts sur la durée subis par tous les ennemis (cumulatif, 50 % maximum). Lorsqu'Élan est retiré pendant le tour d'un ennemi, elle obtient 10 cumuls d'Élan pendant 3 tours (limité à 1 fois par tour). Lorsque les dégâts sur la durée prennent fin sur un ennemi, tous les ennemis perdent 3 % de ténacité (cumulatif) pendant le reste de l'affrontement.\n\n<u class='omicron'>Amélioration Omicron : Dans les Guerres de territoire :</u> Lorsque la Guerrière Tusken atteint 15 cumuls d'Élan, elle dissipe tous les affaiblissements l'affectant, le délai de Coups fatals est réinitialisé et elle obtient un tour bonus (limité à une fois par tour). La Guerrière Tusken supprime tous les cumuls d'Élan à la fin de son tour bonus. Si tous les alliés sont des Tusken, elle obtient 10 cumuls d'Élan à la fin du tour.",
+            };
+
+            const originalTexts = {};
+            let eraDataGlobal = null;
+            let raidsDataGlobal = [];
+
+            function saveOriginalTexts() {
+                for (const id in translationsFr) {
+                    const el = document.getElementById(id);
+                    if (el) originalTexts[id] = el.innerHTML;
+                }
+            }
+
+            function replaceNewLinesWithBr(text) {
+                return text.replace(/\n\s*\n/g, '<br><br>').replace(/([^\n])\n([^\n])/g, '$1<br>$2');
+            }
+
+            function switchLanguageTo(lang) {
+                sessionStorage.setItem("selectedLanguage", lang);
+
+                if (lang === "fr") {
+                    for (const [id, text] of Object.entries(translationsFr)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = replaceNewLinesWithBr(text);
+                    }
+                } else {
+                    for (const [id, text] of Object.entries(originalTexts)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = text;
+                    }
+                }
+
+                // Traduction en direct du bouton de l'Ère
+                const eraLink = document.getElementById('unit-era');
+                if (eraLink && eraDataGlobal) {
+                    eraLink.innerText = lang === "fr" ? eraDataGlobal.fr : eraDataGlobal.en;
+                }
+
+                // Traduction en direct de TOUS les boutons de raids générés
+                raidsDataGlobal.forEach((raid, index) => {
+                    const raidLink = document.getElementById(`unit-raid-${index}`);
+                    if (raidLink) {
+                        raidLink.innerText = lang === "fr" ? raid.fr : raid.en;
+                    }
+                });
+
+                updateFlagActive();
+            }
+
+            function updateFlagActive() {
+                const lang = sessionStorage.getItem("selectedLanguage") || "en";
+                if (document.getElementById("lang-en")) document.getElementById("lang-en").style.borderColor = lang === "en" ? "#007bff" : "transparent";
+                if (document.getElementById("lang-fr")) document.getElementById("lang-fr").style.borderColor = lang === "fr" ? "#007bff" : "transparent";
+            }
+
+            function loadUnitEraData() {
+                const params = new URLSearchParams(window.location.search);
+                const unitId = params.get('id') || "tusken warrior"; //filtre unité ici
+
+                // On retourne le fetch pour pouvoir utiliser un .then() dans l'écouteur d'événement principal
+                return fetch('https://e-rimbault.github.io/swgoh-kit/filtre-recherche/units.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const currentUnit = data.find(u => u.id === unitId);
+                        const eraLink = document.getElementById('unit-era');
+                        const raidsContainer = document.getElementById('raids-container');
+
+                        if (currentUnit) {
+                            // Gestion de l'ère
+                            if (currentUnit.era) {
+                                eraDataGlobal = currentUnit.era;
+                                eraLink.href = `../classement-perso/era.html?name=${encodeURIComponent(currentUnit.era.en)}`;
+                                eraLink.style.display = 'inline-block';
+                            }
+
+                            // Gestion dynamique des Raids multiples
+                            if (currentUnit.raids && currentUnit.raids.length > 0) {
+                                raidsDataGlobal = currentUnit.raids;
+                                raidsContainer.innerHTML = ""; 
+
+                                currentUnit.raids.forEach((raid, index) => {
+                                    const newRaidLink = document.createElement('a');
+                                    newRaidLink.id = `unit-raid-${index}`;
+                                    newRaidLink.className = 'raid';
+                                    newRaidLink.href = `../classement-perso/raid.html?name=${encodeURIComponent(raid.en)}`;
+                                    
+                                    newRaidLink.style.backgroundColor = 'orange';
+                                    newRaidLink.style.color = 'white';
+                                    newRaidLink.style.textDecoration = 'none';
+                                    newRaidLink.style.padding = '2px 8px';
+                                    newRaidLink.style.borderRadius = '4px';
+
+                                    raidsContainer.appendChild(newRaidLink);
+                                });
+                            }
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Erreur lors du chargement des données JSON :", err);
+                    });
+            }
+
+            // ✨ Modification de l'ordre d'exécution ici
+            window.addEventListener("load", () => {
+                saveOriginalTexts(); // 1. Sauvegarde l'anglais de base
+                
+                loadUnitEraData().then(() => { 
+                    // 2. ATTEND que le JSON soit chargé et que les boutons soient créés
+                    // 3. Applique enfin la langue (Français ou Anglais) sur TOUS les éléments d'un coup
+                    switchLanguageTo(sessionStorage.getItem("selectedLanguage") || "en");
+                });
+
+                document.getElementById("lang-fr").onclick = () => switchLanguageTo("fr");
+                document.getElementById("lang-en").onclick = () => switchLanguageTo("en");
+            });
+            </script>
+    </footer>
+</body>
+</html>

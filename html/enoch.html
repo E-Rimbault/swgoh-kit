@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title id="big-title">Captain Enoch</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="author" content="Rimbault Enzo">
+    <link rel="icon" type="image/png" href="../image-perso/enoch/enoch-image.png">
+    <link rel="stylesheet" href="../style/unit-style.css">
+</head>
+
+<body class="simple">
+    <header class="perso" style="display: flex; align-items: center;">
+        <div style="flex: 0 0 20%; display: flex; justify-content: center; align-items: center;">
+            <img src="../image-perso/enoch/enoch-image.png" alt="Captain Enoch" style="max-width: 100%; max-height: 100%;">
+        </div>
+        <div style="flex: 1; padding-left: 20px;">
+            <!-- Sélecteur de langue -->
+            <div class="language-switcher">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_France.svg" alt="Français"
+                    id="lang-fr"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="English"
+                    id="lang-en"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+            </div>
+
+            <h1 id="title"><u>Captain Enoch</u></h1>
+            <p id="description"></p>
+            <br>
+
+            <nav class="perso" style="font-size: 20px;">
+                <a class="capacite" style="color:red !important" href="../classement-perso/coté-obscur.html" id="darkside">Dark Side</a>
+                <a class="class" href="../classement-perso/soutien.html" id="support">Support</a>
+                <a class="capacite" href="../classement-perso/chef.html" id="leader">Leader</a>
+                <a class="capacite" href="../classement-perso/vestige-de-l'empire.html" id="remnant">Imperial Remnant</a>
+                <a class="ere" href="#" style="background-color: #6a1b9a; color: white !important; display: none;" id="unit-era"></a>
+                <span id="raids-container" style="display: flex; gap: 10px; flex-wrap: wrap;"></span>
+            </nav>
+            </section>
+        </div>
+    </header>
+    <br>
+
+    <img class="first" src="../image-perso/" alt=""><br>
+
+    <!-- Capacités -->
+
+    <h2 class="titre" id="basic-attack-title"><u>Basic Attack: Die Well</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Captain Enoch basic" src="../image-perso/enoch/enoch-basic.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="basic-attack">
+                Deal Physical damage to target enemy and remove 5% of their Turn Meter. If the target has Blight, deal damage again.
+                <br><br>
+                During Captain Enoch's turn if target enemy has Blight, Imperial Remnant allies gain Critical Damage Up for 1 turn and reduce the cooldown of Last Command by 1.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack1-title"><u>Special Attack : Last Command (cooldown: 3)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Captain Enoch special 1" src="../image-perso/enoch/enoch-spe1.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack1">
+                Dispel all debuffs on all Imperial Remnant allies and they gain Protection Up (60%) for 2 turns and 20% Turn Meter, and all enemies with Blight lose 5% Turn Meter. Allies with Decay gain Critical Avoidance Up for 2 turns. Call another random ally with Decay to assist, dealing 40% less damage.
+                <br><br>
+                If all allies were Imperial Remnant at the start of battle, Attackers gain Advantage for 1 turn.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="lead-ability-title">Leader Ability: Arbiter of Decay</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Captain Enoch lead" src="../image-perso/enoch/enoch-lead.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="lead-ability">
+                Imperial Remnant allies have +50% Critical Avoidance, +75% Potency, and +15 Speed.
+                <br><br>
+                At the start of battle, if all allies are Imperial Remnant and no other allies are Empire with the Leader tag, whenever another non-Droid Imperial Remnant ally would be reduced to 1% Health from a non-critical hit, if they have less than 9 stacks of <u class="speciale">Decay</u>, they recover 100% of their Health and Protection and gain a stack of Decay (max: 9) until the end of battle which can't be copied, dispelled, or prevented. Other non-Droid Imperial Remnant allies are immune to Healing Immunity.
+                <br><br>
+                During his turn, whenever he uses Die Well, if an Imperial Remnant ally has less than 3 stacks of Decay and less than 50% Health, he deals True damage to them equal to 100% of their Max Health, which can't be evaded.
+                <br><br>
+                Allies with Decay have +50% Critical Avoidance and Tenacity and +150% Max Health.
+                <br><br>
+                Whenever an Imperial Remnant ally gains a stack of Decay, they Taunt for 1 turn, and Imperial Remnant Tank allies Taunt for 1 turn.
+                <br><br>
+                <u class="speciale">Decay:</u> -10% Health limit per stack; can't Health Steal
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability1-title">Unique Ability : Ominous Sentinel</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Captain Enoch unique 1" src="../image-perso/enoch/enoch-unique.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability1">
+                Captain Enoch gains 75% Defense for each other active Imperial Remnant ally.
+                <br><br>
+                Whenever an Imperial Remnant ally gains a stack of Decay, they inflict Blight on all enemies which can't be copied, dispelled, or evaded until the end of the encounter.
+                <br><br>
+                Enemies (excluding Galactic Legends) have -450% Critical Chance. At the start of each Imperial Remnant ally's turn, dispel Advantage from all enemies and those enemies lose 25% Offense for 2 turns.
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Territory Battles:</u> Imperial Remnant allies gain 150% Max Health. Whenever an Imperial Remnant ally is damaged by an enemy, other Imperial Remnant allies gain 5% Turn Meter.
+                <br><br>
+                At the start of each encounter, Imperial Remnant allies gain Protection Up (200%) for 3 turns, which can't be dispelled.
+                <br><br>
+                Whenever an Imperial Remnant ally is defeated, they deal True damage to all enemies equal to 30% of their Max Health, plus an additional 30% of their Max Health per their Relic Amplifier level. This damage can't defeat enemies and can't be evaded.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <button onclick="scrollToTop()" id="scrollBtn" title="Go to top">Top</button>
+        <script src="../javascript/bouton.js"></script>
+
+        <!-- SCRIPT DE TRADUCTION -->
+        <script>
+            // Dictionnaire français
+            const translationsFr = {
+                "big-title": "Capitaine Enoch",
+                "title": "<u>Capitaine Enoch</u>",
+                "description": "Capitaine menaçant de la garde qui maintient ses forces au combat même au bord de la défaite.",
+
+                "darkside": "Coté Obscur",
+                "support": "Soutien",
+                "leader": "Chef",
+                "remnant": "Vestige de l'Empire",
+
+                "basic-attack-title": "<u>Attaque Basique: Meurs en beauté</u>",
+                "basic-attack": "Inflige des dégâts physiques à la cible ennemie et supprime 5 % de sa jauge de tour. Si cette dernière dispose de Plaie, lui inflige de nouveau des dégâts.\n\nPendant le tour du Capitaine Enoch, si la cible ennemie subit Plaie, les alliés du Vestige de l'Empire obtiennent un bonus de dégâts critiques pendant 1 tour et le délai de Dernier commandement est réduit de 1.",
+
+                "special-attack1-title": "<u>Attaque Spéciale : Dernier Commandement (délai : 3)</u>",
+                "special-attack1": "Dissipe tous les affaiblissements affectant les alliés du Vestige de l'Empire, qui gagnent un bonus de protection (60 %) pendant 2 tours et 20 % de jauge de tour. Tous les ennemis subissant Plaie perdent 5 % de jauge de tour. Les alliés qui disposent de Décomposition obtiennent un bonus d'esquive des critiques pendant 2 tours. Invoque un allié aléatoire disposant de Décomposition, qui inflige 40 % de dégâts en moins.\n\nSi tous les alliés font partie du Vestige de l'Empire au début de la bataille, les attaquants obtiennent Avantage pendant 1 tour.",
+
+                "lead-ability-title": "<u>Capacité de Chef: Arbitre de la décomposition</u>",
+                "lead-ability": "Les alliés du Vestige de l'Empire gagnent +50 % d'esquive des critiques, +75 % de pouvoir et +15 de vitesse.\n\nAu début de la bataille, si tous les alliés sont du Vestige de l'Empire et qu'aucun autre allié n'a l'identifiant de chef et n'est de l'Empire, lorsque la santé d'un autre allié du Vestige de l'Empire non-droïde doit être réduite à 1 % à cause d'un coup qui n'est pas critique, s'il dipose de moins de 9 cumuls de <u class='speciale'>Décomposition</u>, il récupère 100 % de sa santé et de sa protection et obtient un cumul de Décomposition (maximum 9) jusqu'à la fin de la bataille (ne peut pas être copié, dissipé ou empêché). Les autres alliés du Vestige de l'Empire qui ne sont pas des droïdes ne peuvent pas subir Immunité aux soins.\n\nPendant son tour, à chaque fois qu'il utilise Meurs en silence, si un allié du Vestige de l'Empire dispose de moins de 3 cumuls de Décomposition et de moins de 50 % de sa santé, il lui inflige des dégâts réels à hauteur de 100 % de sa santé maximale (ne peut pas être esquivé).\n\nLes alliés disposant de Décomposition reçoivent +50 % d'esquive des critiques et de ténacité, ainsi que +150 % de santé maximale.\n\nChaque fois qu'un allié du Vestige de l'Empire obtient un cumul de Décomposition, il utilise Raillerie pendant 1 tour et les tanks alliés du Vestige de l'Empire utilise Raillerie pendant 1 tour.\n\n<u class='speciale'>Décomposition :</u> -10 % de santé maximale par cumul. Ne peut pas utiliser le vol de santé.",
+
+                "unique-ability1-title": "<u>Capacité Unique : Sentinelle menaçante</u>",
+                "unique-ability1": "Le Capitaine Enoch obtient 75 % de défense pour chaque autre allié du Vestige de l'Empire actif.\n\nLorsqu'un allié du Vestige de l'Empire obtient un cumul de Décomposition, il inflige Plaie à tous les ennemis (ne peut pas être copié, dissipé ou esquivé jusqu'à la fin de l'affrontement).\n\nLes ennemis (à l'exception des Légendes galactiques) ont -450 % de chances de coup critique. Au début du tour de chaque allié du Vestige de l'Empire, dissipe Avantage sur tous les ennemis et ces ennemis perdent 25 % d'attaque pendant 2 tours.\n\n<u class='omicron'>Amélioration Omicron : Dans les Batailles de territoire :</u> les alliés du Vestige de l'Empire obtiennt 150 % de santé maximale. Lorsqu'un allié du Vestige de l'Empire est blessé par un ennemi, les autres alliés du Vestige de l'Empire obtiennent 5 % de jauge de tour.\n\nAu début de chaque affrontement, les alliés du Vestige de l'Empire obtiennent un bonus de protection (200 %) pendant 3 tours (ne peut pas être dissipé).\n\nLorsqu'un allié du Vestige de l'Empire est vaincu, il inflige des dégâts réels à tous les ennemis à hauteur de 30 % de sa santé maximale, ainsi qu'une tranche de 30 % supplémentaire à hauteur de sa santé maximale par niveau d'amplificateur de relique. Ces dégâts ne peuvent pas éliminer les ennemis et ne peuvent pas être esquivés.",
+            };
+
+            const originalTexts = {};
+            let eraDataGlobal = null;
+            let raidsDataGlobal = [];
+
+            function saveOriginalTexts() {
+                for (const id in translationsFr) {
+                    const el = document.getElementById(id);
+                    if (el) originalTexts[id] = el.innerHTML;
+                }
+            }
+
+            function replaceNewLinesWithBr(text) {
+                return text.replace(/\n\s*\n/g, '<br><br>').replace(/([^\n])\n([^\n])/g, '$1<br>$2');
+            }
+
+            function switchLanguageTo(lang) {
+                sessionStorage.setItem("selectedLanguage", lang);
+
+                if (lang === "fr") {
+                    for (const [id, text] of Object.entries(translationsFr)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = replaceNewLinesWithBr(text);
+                    }
+                } else {
+                    for (const [id, text] of Object.entries(originalTexts)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = text;
+                    }
+                }
+
+                // Traduction en direct du bouton de l'Ère
+                const eraLink = document.getElementById('unit-era');
+                if (eraLink && eraDataGlobal) {
+                    eraLink.innerText = lang === "fr" ? eraDataGlobal.fr : eraDataGlobal.en;
+                }
+
+                // Traduction en direct de TOUS les boutons de raids générés
+                raidsDataGlobal.forEach((raid, index) => {
+                    const raidLink = document.getElementById(`unit-raid-${index}`);
+                    if (raidLink) {
+                        raidLink.innerText = lang === "fr" ? raid.fr : raid.en;
+                    }
+                });
+
+                updateFlagActive();
+            }
+
+            function updateFlagActive() {
+                const lang = sessionStorage.getItem("selectedLanguage") || "en";
+                if (document.getElementById("lang-en")) document.getElementById("lang-en").style.borderColor = lang === "en" ? "#007bff" : "transparent";
+                if (document.getElementById("lang-fr")) document.getElementById("lang-fr").style.borderColor = lang === "fr" ? "#007bff" : "transparent";
+            }
+
+            function loadUnitEraData() {
+                const params = new URLSearchParams(window.location.search);
+                const unitId = params.get('id') || "captain enoch"; //filtre unité ici
+
+                // On retourne le fetch pour pouvoir utiliser un .then() dans l'écouteur d'événement principal
+                return fetch('https://e-rimbault.github.io/swgoh-kit/filtre-recherche/units.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const currentUnit = data.find(u => u.id === unitId);
+                        const eraLink = document.getElementById('unit-era');
+                        const raidsContainer = document.getElementById('raids-container');
+
+                        if (currentUnit) {
+                            // Gestion de l'ère
+                            if (currentUnit.era) {
+                                eraDataGlobal = currentUnit.era;
+                                eraLink.href = `../classement-perso/era.html?name=${encodeURIComponent(currentUnit.era.en)}`;
+                                eraLink.style.display = 'inline-block';
+                            }
+
+                            // Gestion dynamique des Raids multiples
+                            if (currentUnit.raids && currentUnit.raids.length > 0) {
+                                raidsDataGlobal = currentUnit.raids;
+                                raidsContainer.innerHTML = ""; 
+
+                                currentUnit.raids.forEach((raid, index) => {
+                                    const newRaidLink = document.createElement('a');
+                                    newRaidLink.id = `unit-raid-${index}`;
+                                    newRaidLink.className = 'raid';
+                                    newRaidLink.href = `../classement-perso/raid.html?name=${encodeURIComponent(raid.en)}`;
+                                    
+                                    newRaidLink.style.backgroundColor = 'orange';
+                                    newRaidLink.style.color = 'white';
+                                    newRaidLink.style.textDecoration = 'none';
+                                    newRaidLink.style.padding = '2px 8px';
+                                    newRaidLink.style.borderRadius = '4px';
+
+                                    raidsContainer.appendChild(newRaidLink);
+                                });
+                            }
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Erreur lors du chargement des données JSON :", err);
+                    });
+            }
+
+            // ✨ Modification de l'ordre d'exécution ici
+            window.addEventListener("load", () => {
+                saveOriginalTexts(); // 1. Sauvegarde l'anglais de base
+                
+                loadUnitEraData().then(() => { 
+                    // 2. ATTEND que le JSON soit chargé et que les boutons soient créés
+                    // 3. Applique enfin la langue (Français ou Anglais) sur TOUS les éléments d'un coup
+                    switchLanguageTo(sessionStorage.getItem("selectedLanguage") || "en");
+                });
+
+                document.getElementById("lang-fr").onclick = () => switchLanguageTo("fr");
+                document.getElementById("lang-en").onclick = () => switchLanguageTo("en");
+            });
+            </script>
+    </footer>
+</body>
+</html>

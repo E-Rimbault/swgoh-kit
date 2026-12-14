@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title id="big-title">Jedi Master Mace Windu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="author" content="Rimbault Enzo">
+    <link rel="icon" type="image/png" href="../image-perso/jedi-windu/jedi-windu-image.png">
+    <link rel="stylesheet" href="../style/unit-style.css">
+</head>
+
+<body class="simple">
+    <header class="perso" style="display: flex; align-items: center;">
+        <div style="flex: 0 0 20%; display: flex; justify-content: center; align-items: center;">
+            <img src="../image-perso/jedi-windu/jedi-windu-image.png" alt="Jedi Master Mace Windu" style="max-width: 100%; max-height: 100%;">
+        </div>
+        <div style="flex: 1; padding-left: 20px;">
+            <!-- Sélecteur de langue -->
+            <div class="language-switcher">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_France.svg" alt="Français"
+                    id="lang-fr"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="English"
+                    id="lang-en"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+            </div>
+
+            <h1 id="title"><u>Jedi Master Mace Windu</u></h1>
+            <p id="description">
+                Powerful Attacker Jedi, bringing justice to the Republic by revealing his foes
+            </p>
+            <br>
+
+            <nav class="perso" style="font-size: 20px;">
+                <a class="capacite" style="color:blue !important" href="../classement-perso/coté-lumineux.html" id="lightside">Light Side</a>
+                <a class="class" href="../classement-perso/attaquant.html" id="attacker">Attacker</a>
+                <a class="capacite" href="../classement-perso/chef.html" id="leader">Leader</a>
+                <a class="capacite" href="../classement-perso/république-galactique.html" id="galactic-republic">Galactic Republic</a>
+                <a class="capacite" href="../classement-perso/jedi" id="jedi">Jedi</a>
+                <a class="capacite" href="../classement-perso/vanguard.html" id="vanguard">Jedi Vanguard</a>
+                <a class="ere" href="#" style="background-color: #6a1b9a; color: white !important; display: none;" id="unit-era"></a>
+                <span id="raids-container" style="display: flex; gap: 10px; flex-wrap: wrap;"></span>
+            </nav>
+        </div>
+    </header>
+    <br>
+
+    <img class="first" src="../image-perso/" alt=""><br>
+
+    <!-- Capacités -->
+
+    <h2 class="titre" id="basic-attack-title"><u>Basic Attack: Shatterpoint</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Jedi Master Mace Windu basic" src="../image-perso/jedi-windu/jedi-windu-basic.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="basic-attack">
+                Deal Physical damage to target enemy and if all allies were Jedi Vanguard at the start of battle, inflict them with Shatterpoint (excluding raid bosses and Galactic Legends), until end of encounter, which can't be copied, dispelled, evaded, or resisted. If they already had Shatterpoint, reduce the cooldowns of all Jedi Vanguard allies by 1.
+                <br><br>
+                If they had at least 1 stack of Investigation, Mace gains Speed Up for 1 turn.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack1-title"><u>Special Attack : Decapitation Strike (cooldown: 4)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Jedi Master Mace Windu special 1" src="../image-perso/jedi-windu/jedi-windu-spe1.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack1">
+                Deal Physical damage to target enemy and all Jedi Vanguard allies gain Tenacity Up for 2 turns.
+                <br><br>
+                If target enemy was in the Leader slot, this damage is doubled, all enemies are inflicted with Doubt for 2 turns, and all enemies who already had a stack of Investigation gain another stack (max 5) for 2 turns.
+                <br><br>
+                If the enemy in the Leader slot was already defeated, Doubt can't be dispelled, evaded, or resisted.
+                <br><br>
+                If the target enemy was Revealed, this damage is tripled.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack2-title"><u>Special Attack : The Hammer of Ryloth (cooldown: 4)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Jedi Master Mace Windu special 2" src="../image-perso/jedi-windu/jedi-windu-spe2.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack2">
+                Dispel all debuffs on all Jedi Vanguard allies and deal Physical damage to all enemies. All Jedi Vanguard allies gain Offense Up for 2 turns.
+                <br><br>
+                If target enemy had at least 1 stack of Investigation, call Depa Billaba to assist.
+                <br><br>
+                If target enemy was Revealed, call all Jedi Vanguard allies to assist, and if Depa Billaba is an ally, she assists again.
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Territory Wars:</u> Reduce the Defense of all Enemies by 20% (stacking) until the end of encounter and inflict all Revealed enemies with Healing Immunity and Protection Disruption for 2 turns, which can't be dispelled, evaded, or resisted, and all enemies who already had a stack of Investigation, gain 2 stacks (max 5) for 2 turns.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="lead-ability-title">Leader Ability: Solver</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Jedi Master Mace Windu lead" src="../image-perso/jedi-windu/jedi-windu-lead.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="lead-ability">
+                At the start of battle, Jedi Vanguard allies gain 20% Critical Chance, Critical Damage, and Offense, and 10 Speed. If there is active ally Depa Billaba, she and Mace gain double these stats.
+                <br><br>
+                If all allies were Jedi Vanguard at the start of battle, defeated enemies can't be revived, and whenever a Jedi Vanguard ally uses an ability on their turn while no enemy has a stack of <u class="speciale">Investigation</u>, target enemy gains a stack of Investigation (max 5) for 2 turns.
+                <br><br>
+                Whenever an enemy attacks out of turn with at least 1 stack of Investigation, Blind them for 1 turn, which can't be evaded or resisted and they gain another stack of Investigation (max 5) for 2 turns.
+                <br><br>
+                Whenever an enemy gains 5 stacks of Investigation, they lose all stacks of Investigation, dispel all buffs on themselves, and they become <u class="speciale">Revealed</u>, which can't be copied, dispelled, evaded, or resisted, until the end of encounter.
+                <br><br>
+                If an enemy defeats a Jedi Vanguard ally with at least 1 stack of Investigation, they instantly become Revealed. Galactic Legends and Sith enemies can't be Revealed. Enemies lose 15% Critical Damage per stack of Investigation.
+                <br><br>
+                <u class="speciale">Revealed:</u> Immune to Investigation stacks; -75% Critical Damage; can't Stealth; can't attack out of turn, and are Exposed for 1 turn, which can't be evaded or resisted, at the start of each unit's turn if they didn't already have it; enemies can ignore Taunt effects to target this unit
+                <br><br>
+                <u class="speciale">Investigation:</u> Increased effects from abilities; only one enemy can gain stacks of Investigation at a time
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Territory Wars:</u> Jedi Vanguard allies can't be instantly defeated.
+                <br><br>
+                Whenever a Jedi Vanguard ally gains Deflective Ward, all other Jedi Vanguard allies gain Deflective Ward until they receive damage.
+                <br><br>
+                If there is an ally Jocasta Nu, she gains 100% Defense, Max Health, and Max Protection and she can't be targeted until Jedi Master Mace Windu is defeated.
+                <br><br>
+                Jedi allies gain 10% Mastery per Revealed enemy, 20% if they are Jedi Vanguard, until the end of encounter. If there is an ally Jedi Knight Anakin, he does not gain the Mastery increase. Whenever an enemy gains a stack of investigation, Jedi Vanguard allies gain 1% Mastery (stacking), until the end of each encounter.
+                <br><br>
+                Jedi Vanguard allies take 5% reduced damage from enemies with a stack of Investigation, 15% if they are Revealed.
+                <br><br>
+                Galactic Legends can now be Revealed.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability1-title">Unique Ability : Arrest Warrant</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Jedi Master Mace Windu unique" src="../image-perso/jedi-windu/jedi-windu-unique.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability1">
+                At the start of battle, Jedi Vanguard allies gain Foresight for 1 turn, Mace ignores Taunt effects for 1 turn, and if Depa Billaba is an ally, Mace gains 30% Max Health and 15 Speed.
+                <br><br>
+                If all allies were Jedi Vanguard at the start of battle, whenever the enemy in the Leader slot is defeated, inflict all enemies with <u class="speciale">Low Morale</u> for the rest of encounter, which can't be dispelled, evaded, or resisted.
+                <br><br>
+                If all allies were Jedi Vanguard at the start of battle, whenever an enemy dispels any debuffs, Mace dispels all debuffs on himself and inflicts all enemies with Buff Immunity for 1 turn.
+                <br><br>
+                Whenever an enemy becomes Revealed, all Jedi Vanguard Tanks Taunt for 1 turn, which can't be dispelled, and Mace gains a bonus turn. During this bonus turn, he ignores Taunt effects.
+                <br><br>
+                Whenever Mace deals damage to an enemy with at least 1 stack of Investigation, inflict them with Provoke for 1 turn.
+                <br><br>
+                Mace deals bonus True damage against Revealed enemies. This damage can't defeat enemies.
+                <br><br>
+                <u class="speciale">Low Morale:</u> -25% Defense, Health, Offense, and Speed
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Territory Wars:</u> At the start of battle, Jedi Vanguard allies ignore Taunt effects for 1 turn.
+                <br><br>
+                During Mace's bonus turn whenever an enemy becomes Revealed, reset the cooldowns of Mace's abilities
+                <br><br>
+                Mace gains 30% Offense (stacking) and 10 Speed (stacking) whenever Revealed enemies are defeated, until the end of encounter.
+                <br><br>
+                Whenever Mace is damaged by a Revealed enemy or by an enemy with at least 1 stack of Investigation, he recovers 5% Health and Protection (once per turn), gains 5% Turn Meter (once per turn), and he inflicts them with Speed Down for 1 turn, which can't be evaded or resisted.
+                <br><br>
+                Whenever an enemy is inflicted with Shatterpoint, all Jedi Vanguard allies gain Riposte for 1 turn.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <button onclick="scrollToTop()" id="scrollBtn" title="Go to top">Top</button>
+        <script src="../javascript/bouton.js"></script>
+
+        <!-- SCRIPT DE TRADUCTION -->
+        <script>
+            // Dictionnaire français
+            const translationsFr = {
+                "big-title": "Maître Jedi Mace Windu",
+                "title": "<u>Maître Jedi Mace Windu</u>",
+                "description": "Un attaquant Jedi puissant qui apporte la justice à la République en révélant ses ennemis.",
+
+                "lightside": "Coté Lumineux",
+                "attacker": "Attaquant",
+                "leader": "Chef",
+                "galactic-republic": "République Galactique",
+                "jedi": "Jedi",
+                "vanguard": "Avant-garde Jedi",
+
+                "basic-attack-title": "<u>Attaque Basique: Point de rupture</u>",
+                "basic-attack": "Inflige des dégâts physiques à la cible ennemie. Si tous les alliés étaient de l'Avant-garde Jedi au début de la bataille, lui inflige Point de rupture (à l'exception des Boss de raid et des Légendes galactiques) jusqu'à la fin de l'affrontement (ne peut pas être copié, dissipé, esquivé ou résisté). Si elle subissait déjà Point de rupture, réduit les délais de tous les alliés de l'Avant-garde Jedi de 1.\n\nSi la cible ennemie avait au moins 1 cumul d'Investigation, Mace reçoit un bonus de vitesse pendant 1 tour",
+
+                "special-attack1-title": "<u>Attaque Spéciale : Frappe de décapitation (délai : 4)</u>",
+                "special-attack1": "Inflige des dégâts physiques à une cible ennemie, et tous les alliés de l'Avant-garde Jedi obtiennent un bonus de ténacité pendant 2 tours.\n\nSi la cible était dans l'emplacement de chef, ses dégâts sont doublés, et tous les ennemis souffrent de Doute pendant 2 tours. Tous les ennemis qui avaient déjà un cumul d'Investigation obtiennent un autre cumul (5 maximum) pendant 2 tours.\n\nSi l'ennemi dans l'emplacement de chef a déjà été vaincu, Doute ne peut pas être dissipé, esquivé ou résisté.\n\nSi la cible ennemie a été Révélée, ces dégâts sont triplés.",
+
+                "special-attack2-title": "<u>Attaque Spéciale : Le marteau de Ryloth (délai : 4)</u>",
+                "special-attack2": "Dissipe tous les affaiblissements sur tous les alliés de l'Avant-garde Jedi et inflige des dégâts physiques à tous les ennemis. Tous les alliés de l'Avant-garde Jedi obtiennent un bonus d'attaque pendant 2 tours.\n\nSi la cible ennemie avait au moins 1 cumul d'Investigation, invoque Depa Billaba.\n\nSi la cible a été Révélée, invoque tous les alliés de l'avant-garde Jedin et si Depa Billaba est une alliée, elle est de nouveau invoquée.\n\n<u class='omicron'>Amélioration Omicron : Dans les Guerres de territoire :</u> réduit la défense de tous les ennemis de 20 % (cumulatif) jusqu'à la fin de l'affrontement et inflige Immunité aux soins et Protection perturbée à tous les ennemis Révélés pendant 2 tours (ne peut pas être dissipé, esquivé ou résisté) et tous les ennemis qui avaient déjà un cumul d'Investigation obtiennent 2 cumuls (5 maximum) pendant 2 tours.",
+
+                "lead-ability-title": "<u>Capacité de Chef: Résolution de problème</u>",
+                "lead-ability": "Au début de la bataille, tous les alliés de l'Avant-garde Jedi obtiennent 20 % de chances de coup critique, de dégâts critiques et d'attaque et 10 de vitesse. S'il y a une Depa Billaba alliée active, elle et Mace obtiennent le double de ces valeurs.\n\nSi tous les alliés étaient de l'Avant-garde Jedi au début de la bataille, les ennemis vaincus ne peuvent pas être ranimés, et lorsqu'un Avant-garde Jedi allié utilise une capacité pendant son tour alors qu'aucun ennemi ne dispose d'un cumul d'<u class='speciale'>Investigation</u>, la cible ennemie obtient un cumul d'Investigation (5 maximum) pendant 2 tours.\n\nLorsqu'un ennemi attaque en dehors de son tour avec au moins un cumul d'Investigation, lui inflige Cécité pendant 1 tour (ne peut pas être esquivé ou résisté), il obtient un autre cumil d'Investigation (5 maximum) pendant 2 tours.\n\nLorsqu'un ennemi obtient 5 cumuls d'Investigation, il perd tous les cumuls d'Investigation, dissipe toutes ses améliorations et devient <u class='speciale'>Révélé</u> (ne peut pas être copié, dissipé, esquivé ou résisté) jusqu'à la fin de l'affrontement. Si un ennemi élimine un Avant-garde Jedi allié avec au moins un cumul d'Investigation, il devient instantanément Révélé. Les Légendes galactiques et les ennemis Sith ne peuvent pas être Révélés. Les ennemis perdent 15 % de dégâts critiques par cumul d'Investigation.\n\n<u class='speciale'>Révélé :</u> immunité contre les cumuls d'Investigation, -75 % de dégâts critiques ; ne peut pas utiliser le camouflage ; ne peut pas attaquer en dehors de son tour et subit Exposition pendant 1 tour (ne peut pas être esquivé ou résisté) au début du tour de chaque unité si elle ne le subissait pas déjà. Les ennemis peuvent ignorer les effets de Raillerie pour cibler cette unité.\n\n<u class='speciale'>Investigation :</u> augmentation des effets des capacités ; un seul ennemi peut subit Investigation à la fois.\n\n<u class='omicron'>Amélioration Omicron : Dans les Guerres de territoire :</u> les alliés de L'avant-garde Jedi ne peuvent pas être vaincus immédiatement.\n\nChaque fois qu'un Avant-garde Jedi obtient Parade déroutante, tous les alliés de l'Avant-garde Jedi obtiennent également Parade déroutantejusqu'à ce qu'ils subissent des dégâts.\n\nS'il y a une Jocasta Nu alliée, elle gagne 100 % de défense, de santé maximale et de protection maximale et elle ne peut pas être ciblée tant que le Maître Jedi Mace Windu n'est pas vaincu.\n\nLes Jedis alliés obtiennent 10 % de maîtrise par ennemi Révélé, 20 % s'ils sont de l'Avant-garde Jedi, jusqu'à la fin de l'affrontement. S'il y a un Chevalier Jedi Anakin allié, il ne gagne pas l'augmentation de maîtrise. Chaque fois qu'un ennemi gagne un cumul d'Investigation, les alliés de l'Avant-garde Jedi gagnent 1 % de maîtrise (cumulatif) jusqu'à la fin de chaque affrontement.\n\nLes alliés de l'Avant-garde Jedi subissent 5 % de dégâts en moins des ennemis possédant un cumul d'Investigation, 15 % s'ils sont Révélés.\n\nLes Légendes galactiques peuvent désormais être Révélées.",
+
+                "unique-ability1-title": "<u>Capacité Unique : Mandat d'arrêt</u>",
+                "unique-ability1": "Au début de la bataille, les alliés de L'avant-garde Jedi obtiennent Prévoyance pendant 1 tour, Mace ignore les effets de Raillerie pendant 1 tour, et si Depa Billaba est une alliée, Mace obtient 30 % de santé maximale et 15 de vitesse.\n\nSi tous les alliés étaient de l'Avant-garde Jedi au début de la bataille, chaque fois que l'ennemi dans l'emplacement de chef est vaincu, inflige <u class='speciale'>Moral bas</u> à tous les ennemis pour le reste de l'affrontement (ne peut pas être dissipé, esquivé ou résisté).\n\nSi tous les alliés sont de l'Avant-garde Jedi ai début de la bataille, chaque fois qu'un ennemi dissipe un affaiblissement, Mace dissipe tous les affaiblissements sur lui et inflige Immunité aux améliorations à tous les ennemis pednant 1 tour.\n\nLorsqu'un ennemi est Révélé, tous les tanks de l'Avant-garde Jedi utilisent Raillerie pendant 1 tour (ne peut pas être dissipé), et Mace obtient un tour bonus. Pendant ce tour, il ignore les effets de Raillerie.\n\nLorsque Mace inflige des dégâts à un ennemi avec au moins 1 cumul d'Investigation, il lui inflige Provocation pendant 1 tour.\n\nMace inflige des dégâts réels supplémentaires aux ennemis Révélés. Ces dégâts ne peuvent pas vaincre d'ennemi.\n\n<u class='speciale'>Moral bas :</u> -25 % de défense, de santé, d'attaque et de vitesse.\n\n<u class=omicron>Amélioration Omicron : Dans les Guerres de territoire :</u> Au début de la bataille, les alliés de l'Avant-garde Jedi ignorent les effets de Raillerie pendant 1 tour.\n\nPendant le tour de Mace, chaque fois qu'un ennemi est Révélé, les délais des capacités de Mace sont Réinitialisés.\n\nMace gagne 30 % d'attaque (cumulatif) chaque fois que des ennemis Révélés sont vaincus, jusqu'à la fin de l'affrontement.\n\nLorsque Mace subit des dégâts infligés par un ennemi Révélé ou un ennemi ayant au moins un cumul d'Investigation, il récupère 5 % de santé et de protection (une fois par tour), sa jauge de tour se remplit de 5 % (une fois par tour) et lui inflige un malus de vitesse pendant 1 tour (ne peut pas êtee esquivé ou résisté).\n\nLorsqu'un ennemi subit Point de rupture, tous les alliés de l'Avant-garde Jedi obtiennent Riposte pendant 1 tour.",        
+            };
+
+            const originalTexts = {};
+            let eraDataGlobal = null;
+            let raidsDataGlobal = [];
+
+            function saveOriginalTexts() {
+                for (const id in translationsFr) {
+                    const el = document.getElementById(id);
+                    if (el) originalTexts[id] = el.innerHTML;
+                }
+            }
+
+            function replaceNewLinesWithBr(text) {
+                return text.replace(/\n\s*\n/g, '<br><br>').replace(/([^\n])\n([^\n])/g, '$1<br>$2');
+            }
+
+            function switchLanguageTo(lang) {
+                sessionStorage.setItem("selectedLanguage", lang);
+
+                if (lang === "fr") {
+                    for (const [id, text] of Object.entries(translationsFr)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = replaceNewLinesWithBr(text);
+                    }
+                } else {
+                    for (const [id, text] of Object.entries(originalTexts)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = text;
+                    }
+                }
+
+                // Traduction en direct du bouton de l'Ère
+                const eraLink = document.getElementById('unit-era');
+                if (eraLink && eraDataGlobal) {
+                    eraLink.innerText = lang === "fr" ? eraDataGlobal.fr : eraDataGlobal.en;
+                }
+
+                // Traduction en direct de TOUS les boutons de raids générés
+                raidsDataGlobal.forEach((raid, index) => {
+                    const raidLink = document.getElementById(`unit-raid-${index}`);
+                    if (raidLink) {
+                        raidLink.innerText = lang === "fr" ? raid.fr : raid.en;
+                    }
+                });
+
+                updateFlagActive();
+            }
+
+            function updateFlagActive() {
+                const lang = sessionStorage.getItem("selectedLanguage") || "en";
+                if (document.getElementById("lang-en")) document.getElementById("lang-en").style.borderColor = lang === "en" ? "#007bff" : "transparent";
+                if (document.getElementById("lang-fr")) document.getElementById("lang-fr").style.borderColor = lang === "fr" ? "#007bff" : "transparent";
+            }
+
+            function loadUnitEraData() {
+                const params = new URLSearchParams(window.location.search);
+                const unitId = params.get('id') || "jedi master mace windu"; //filtre unité ici
+
+                // On retourne le fetch pour pouvoir utiliser un .then() dans l'écouteur d'événement principal
+                return fetch('https://e-rimbault.github.io/swgoh-kit/filtre-recherche/units.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const currentUnit = data.find(u => u.id === unitId);
+                        const eraLink = document.getElementById('unit-era');
+                        const raidsContainer = document.getElementById('raids-container');
+
+                        if (currentUnit) {
+                            // Gestion de l'ère
+                            if (currentUnit.era) {
+                                eraDataGlobal = currentUnit.era;
+                                eraLink.href = `../classement-perso/era.html?name=${encodeURIComponent(currentUnit.era.en)}`;
+                                eraLink.style.display = 'inline-block';
+                            }
+
+                            // Gestion dynamique des Raids multiples
+                            if (currentUnit.raids && currentUnit.raids.length > 0) {
+                                raidsDataGlobal = currentUnit.raids;
+                                raidsContainer.innerHTML = ""; 
+
+                                currentUnit.raids.forEach((raid, index) => {
+                                    const newRaidLink = document.createElement('a');
+                                    newRaidLink.id = `unit-raid-${index}`;
+                                    newRaidLink.className = 'raid';
+                                    newRaidLink.href = `../classement-perso/raid.html?name=${encodeURIComponent(raid.en)}`;
+                                    
+                                    newRaidLink.style.backgroundColor = 'orange';
+                                    newRaidLink.style.color = 'white';
+                                    newRaidLink.style.textDecoration = 'none';
+                                    newRaidLink.style.padding = '2px 8px';
+                                    newRaidLink.style.borderRadius = '4px';
+
+                                    raidsContainer.appendChild(newRaidLink);
+                                });
+                            }
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Erreur lors du chargement des données JSON :", err);
+                    });
+            }
+
+            // ✨ Modification de l'ordre d'exécution ici
+            window.addEventListener("load", () => {
+                saveOriginalTexts(); // 1. Sauvegarde l'anglais de base
+                
+                loadUnitEraData().then(() => { 
+                    // 2. ATTEND que le JSON soit chargé et que les boutons soient créés
+                    // 3. Applique enfin la langue (Français ou Anglais) sur TOUS les éléments d'un coup
+                    switchLanguageTo(sessionStorage.getItem("selectedLanguage") || "en");
+                });
+
+                document.getElementById("lang-fr").onclick = () => switchLanguageTo("fr");
+                document.getElementById("lang-en").onclick = () => switchLanguageTo("en");
+            });
+            </script>
+    </footer>
+</body>
+</html>
