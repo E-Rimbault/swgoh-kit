@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title id="big-title">Captain Tarpals</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="author" content="Rimbault Enzo">
+    <link rel="icon" type="image/png" href="../image-perso/tarpals/tarpals-image.png">
+    <link rel="stylesheet" href="../style/unit-style.css">
+</head>
+
+<body class="simple">
+    <header class="perso" style="display: flex; align-items: center;">
+        <div style="flex: 0 0 20%; display: flex; justify-content: center; align-items: center;">
+            <img src="../image-perso/tarpals/tarpals-image.png" alt="Captain Tarpals" style="max-width: 100%; max-height: 100%;">
+        </div>
+        <div style="flex: 1; padding-left: 20px;">
+            <!-- Sélecteur de langue -->
+            <div class="language-switcher">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_France.svg" alt="Français"
+                    id="lang-fr"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="English"
+                    id="lang-en"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+            </div>
+
+            <h1 id="title"><u>Captain Tarpals</u></h1>
+            <p id="description">
+                A powerful Gungan Attacker who crushes his foes with area damage and wrecks debuffed enemies
+            </p>
+            <br>
+
+            <nav class="perso" style="font-size: 20px;">
+                <a class="capacite" style="color:blue !important" href="../classement-perso/coté-lumineux.html" id="lightside">Light Side</a>
+                <a class="class" href="../classement-perso/attaquant.html" id="attacker">Attacker</a>
+                <a class="capacite" href="../classement-perso/gungan.html" id="gungna">Gungan</a>
+                <a class="ere" href="#" style="background-color: #6a1b9a; color: white !important; display: none;" id="unit-era"></a>
+                <span id="raids-container" style="display: flex; gap: 10px; flex-wrap: wrap;"></span>
+            </nav>
+        </div>
+    </header>
+    <br>
+
+    <img class="first" src="../image-perso/" alt=""><br>
+
+    <!-- Capacités -->
+
+    <h2 class="titre" id="basic-attack-title"><u>Basic Attack: Hey, Yousa!</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Captain Tarpals basic" src="../image-perso/tarpals/tarpals-basic.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="basic-attack">
+                Deal Physical damage to target enemy and Shock them for 1 turn. If the target enemy had any buffs, dispel them and deal damage an additional time. Gungan allies gain Advantage for 2 turns.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack1-title"><u>Special Attack : Ouch Time (cooldown: 4)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Captain Tarpals special 1" src="../image-perso/tarpals/tarpals-spe1.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack1">
+                Deal True damage to all enemies, dealing 10% more damage per debuffed enemy. Remove 10% Turn Meter from all enemies. Enemies without debuffs are Staggered for 1 turn. Separatist enemies without debuffs are Stunned for 1 turn, which can't be resisted. Remove 2 stacks of Recharge from allied Shield Generator. This ability can't be evaded.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack2-title"><u>Special Attack : No Giben Up (cooldown: 4)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Captain Tarpals special 2" src="../image-perso/tarpals/tarpals-spe2.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack2">
+                Deal Physical damage to target enemy, dealing 10% more damage per debuff on them, and call target other ally to assist. Gungan allies gain Critical Damage Up for 1 turn and recover 25% Protection. Inflict Marked on the target enemy for 1 turn, if they don't already have it. If the target enemy is a Separatist, also inflict the enemy Leader with Marked for 2 turns, which can't be dispelled, evaded, or resisted.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability1-title">Unique Ability : Mesa Tink Of Something</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Captain Tarpals unique 1" src="../image-perso/tarpals/tarpals-unique.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability1">
+                At the start of battle, Captain Tarpals loses 75% Max Health and gains that much Max Protection. Whenever Captain Tarpals attacks out of turn, deal bonus True damage equal to 5% of his Max Protection, which can't be evaded, and he and the weakest other Gungan ally recover 10% Protection.
+                <br><br>
+                Whenever Captain Tarpals scores a critical hit, remove 1 stack of Recharge from allied Shield Generator. Gungan allies gain 5% Defense Penetration for 1 turn (stacking) for each stack of Recharge removed from allied Shield Generator.
+                <br><br>
+                Captain Tarpals gains 1% Turn Meter whenever an enemy is inflicted with a debuff. Whenever a debuffed enemy attacks Captain Tarpals, he counter attacks.
+                <br><br>
+                If there is an active allied Shield Generator: At the start of Captain Tarpals' turn dispel all debuffs on himself, ignore Taunt, and whenever he attacks out of turn, inflict Buff Immunity for 1 turn.
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Territory Battles:</u> At the start of each encounter Captain Tarpals gains 20% Offense for each active Gungan ally, and all Gungan allies gain Critical Damage Up for 2 turns and 100% Max Protection until the end of the encounter.
+                <br><br>
+                At the start of each Gungan ally's turn, they remove 1 stack of Recharge from the allied Shield Generator.
+                <br><br>
+                The first time each Gungan ally falls below 50% Health, they recover 100% Health and Protection. At the start of Captain Tarpals' turn, if he has more than 50% Max Protection all Gungans gain Offense Up for 2 turns, otherwise they gain Defense Up for 2 turns.
+                <br><br>
+                Whenever a Gungan ally is Dazed or Stunned they dispel it, reset their cooldowns, and gain a bonus turn. Whenever Captain Tarpals scores a critical hit add a stack of Plasma Shielding to the allied Shield Generator.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <button onclick="scrollToTop()" id="scrollBtn" title="Go to top">Top</button>
+        <script src="../javascript/bouton.js"></script>
+
+        <!-- SCRIPT DE TRADUCTION -->
+        <script>
+            // Dictionnaire français
+            const translationsFr = {
+                "big-title": "Capitaine Tarpals",
+                "title": "<u>Capitaine Tarpals</u>",
+                "description": "Un puissant attaquant Gungan qui écrase ses ennemis avec des dégâts de zone et détruit les ennemis subissant un affaiblissement.",
+
+                "lightside": "Coté Lumineux",
+                "attacker": "Attaquant",
+                "gungan": "Gungan",
+
+                "basic-attack-title": "<u>Attaque Basique: Hé, youssa !</u>",
+                "basic-attack": "Inflige des dégâts physiques à la cible ennemie et lui inflige Choc pendant 1 tour. Si la cible ennemie disposait d'améliorations, elles sont dissipées et elle subits de dégâts une fois de plus. Les alliés Gungans gagnent Avantage pendant 2 tours.",
+
+                "special-attack1-title": "<u>Attaque Spéciale : Garalakass (délai : 4)</u>",
+                "special-attack1": "Inflige des dégâts réels à tous les ennemis et 10 % de dégâts supplémentaires par ennemi subissant un affaiblissement. Supprime 10 % de jauge de tour pour tous les ennemis. Les ennemis ne subissant pas d'affaiblissement subissent Faux pas pendant 1 tour. Les ennemis séparatistes ne subissant pas d'affaiblissement subissent Étourdissement pendant 1 tour (ne peut pas être résisté). Supprime 2 cumuls de Recharge du générateur de bouclier. Cette capacité ne peut pas être esquivée.",
+
+                "special-attack2-title": "<u>Attaque Spéciale : Noussa rend pas (délai : 4)</u>",
+                "special-attack2": "Inflige des dégâts physiques à une cible ennemie et 10 % de dégâts supplémentaires par affaiblissement dont elle dispose, et invoque la cible alliée. Les alliés Gungans obtiennent un bonus de dégâts critiques pendant 1 tour et récupèrent 25 % de protection. Inflige Marque à la cible ennemie pendant 1 tour, si elle ne l'a pas déjà. Si la cible ennemie est Séparatiste, inflige également Marque au chef ennemi pendant 2 tours (ne peut pas être dissipé, esquivé ou résisté).",
+
+                "unique-ability1-title": "<u>Capacité Unique : Missa nous sortir de là</u>",
+                "unique-ability1": "Au début de la btaille, le Capitaine Tarpals perd 75 % de sa santé maximale et obtient la même quantité en protection maximale. Lorsque le Capitaine Tarpals attaque en dehors de son tour, il inflige des dégâts réels à hauteur de 5 % de sa protection maximale (ne peut pas être esquivé) et lui et l'allié Gungan le plus faible récupèrent 10 % de protection.\n\nLorsque le Capitaine Tarpals inflige un coup critique, supprime 1 cumul de Recharge du générateur de boucluer. Les alliés gungans gagnent 5 % de pénétration de défense pendant 1 tour (cumulatif) pour chaque cumul de Recharge du générateur de bouclier allié.\n\nLe Capitaine Tarpals gagne 1 % de jauge de tour lorsqu'un ennemi reçoit un affaiblisssement. lorsqu'un ennemi subissant un affaiblissement attaque le Capitaine Tarpals, celui-ci contre-attaque.\n\nSi un générateur de bouclier allié est actif : au début du tour du Capitaine Tarpals, dissipe les affaiblissement dont il dispose, ignore Raillerie, et lorsqu'il attaque en dehors de son tour, inflige Immunité aux améliorations pendant 1 tour.\n\n<u class='omicron'>Amélioration Omicron : Dans les Batailles de territoire :</u> au début de chaque affrontement, le Capitaine Tarpals obtient un bonus d'attaque de 20 % pour chaque allié Gungan actif et tous les alliés Gungans obtiennent un bonus de dégâts critiques pendant 2 tours, ainsi que 100 % de protection maximale jusqu'à la fin de l'affrontement.\n\nAu début du tour de chaque allié Gugnan, ils suppriment 1 cumul de Recharge du générateur de bouclier.\n\nLa première fois que la santé de chaque allié Gungan est réduite à moins de 50 %, ils récupèrent 100 % de santé et de protection. Au début du tour du Capitaine Tarpals, s'il dispose de plus de 50 % de protection maximale, tous les Gungans obtiennent un bonus d'attaque pendant 2 tours, sinon, ils obtiennent un bonus de défense pendant 2 tours.\n\nLorsqu'un allié Gungan subit Confusion ou Étourdissement, il le dissipe, réinitialise ses délais et obtient un tour bonus. Lorsque le Capitaine Tarpals inflige un coup critique, ajoute un cumul de Bouclier plasma au générateur de bouclier allié.",
+            };
+
+            const originalTexts = {};
+            let eraDataGlobal = null;
+            let raidsDataGlobal = [];
+
+            function saveOriginalTexts() {
+                for (const id in translationsFr) {
+                    const el = document.getElementById(id);
+                    if (el) originalTexts[id] = el.innerHTML;
+                }
+            }
+
+            function replaceNewLinesWithBr(text) {
+                return text.replace(/\n\s*\n/g, '<br><br>').replace(/([^\n])\n([^\n])/g, '$1<br>$2');
+            }
+
+            function switchLanguageTo(lang) {
+                sessionStorage.setItem("selectedLanguage", lang);
+
+                if (lang === "fr") {
+                    for (const [id, text] of Object.entries(translationsFr)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = replaceNewLinesWithBr(text);
+                    }
+                } else {
+                    for (const [id, text] of Object.entries(originalTexts)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = text;
+                    }
+                }
+
+                // Traduction en direct du bouton de l'Ère
+                const eraLink = document.getElementById('unit-era');
+                if (eraLink && eraDataGlobal) {
+                    eraLink.innerText = lang === "fr" ? eraDataGlobal.fr : eraDataGlobal.en;
+                }
+
+                // Traduction en direct de TOUS les boutons de raids générés
+                raidsDataGlobal.forEach((raid, index) => {
+                    const raidLink = document.getElementById(`unit-raid-${index}`);
+                    if (raidLink) {
+                        raidLink.innerText = lang === "fr" ? raid.fr : raid.en;
+                    }
+                });
+
+                updateFlagActive();
+            }
+
+            function updateFlagActive() {
+                const lang = sessionStorage.getItem("selectedLanguage") || "en";
+                if (document.getElementById("lang-en")) document.getElementById("lang-en").style.borderColor = lang === "en" ? "#007bff" : "transparent";
+                if (document.getElementById("lang-fr")) document.getElementById("lang-fr").style.borderColor = lang === "fr" ? "#007bff" : "transparent";
+            }
+
+            function loadUnitEraData() {
+                const params = new URLSearchParams(window.location.search);
+                const unitId = params.get('id') || "captain tarpals"; //filtre unité ici
+
+                // On retourne le fetch pour pouvoir utiliser un .then() dans l'écouteur d'événement principal
+                return fetch('https://e-rimbault.github.io/swgoh-kit/filtre-recherche/units.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const currentUnit = data.find(u => u.id === unitId);
+                        const eraLink = document.getElementById('unit-era');
+                        const raidsContainer = document.getElementById('raids-container');
+
+                        if (currentUnit) {
+                            // Gestion de l'ère
+                            if (currentUnit.era) {
+                                eraDataGlobal = currentUnit.era;
+                                eraLink.href = `../classement-perso/era.html?name=${encodeURIComponent(currentUnit.era.en)}`;
+                                eraLink.style.display = 'inline-block';
+                            }
+
+                            // Gestion dynamique des Raids multiples
+                            if (currentUnit.raids && currentUnit.raids.length > 0) {
+                                raidsDataGlobal = currentUnit.raids;
+                                raidsContainer.innerHTML = ""; 
+
+                                currentUnit.raids.forEach((raid, index) => {
+                                    const newRaidLink = document.createElement('a');
+                                    newRaidLink.id = `unit-raid-${index}`;
+                                    newRaidLink.className = 'raid';
+                                    newRaidLink.href = `../classement-perso/raid.html?name=${encodeURIComponent(raid.en)}`;
+                                    
+                                    newRaidLink.style.backgroundColor = 'orange';
+                                    newRaidLink.style.color = 'white';
+                                    newRaidLink.style.textDecoration = 'none';
+                                    newRaidLink.style.padding = '2px 8px';
+                                    newRaidLink.style.borderRadius = '4px';
+
+                                    raidsContainer.appendChild(newRaidLink);
+                                });
+                            }
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Erreur lors du chargement des données JSON :", err);
+                    });
+            }
+
+            // ✨ Modification de l'ordre d'exécution ici
+            window.addEventListener("load", () => {
+                saveOriginalTexts(); // 1. Sauvegarde l'anglais de base
+                
+                loadUnitEraData().then(() => { 
+                    // 2. ATTEND que le JSON soit chargé et que les boutons soient créés
+                    // 3. Applique enfin la langue (Français ou Anglais) sur TOUS les éléments d'un coup
+                    switchLanguageTo(sessionStorage.getItem("selectedLanguage") || "en");
+                });
+
+                document.getElementById("lang-fr").onclick = () => switchLanguageTo("fr");
+                document.getElementById("lang-en").onclick = () => switchLanguageTo("en");
+            });
+            </script>
+    </footer>
+</body>
+</html>

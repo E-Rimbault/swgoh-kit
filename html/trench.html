@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title id="big-title">Admiral Trench</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="author" content="Rimbault Enzo">
+    <link rel="icon" type="image/png" href="../image-perso/trench/trench-image.png">
+    <link rel="stylesheet" href="../style/unit-style.css">
+</head>
+
+<body class="simple">
+    <header class="perso" style="display: flex; align-items: center;">
+        <div style="flex: 0 0 20%; display: flex; justify-content: center; align-items: center;">
+            <img src="../image-perso/trench/trench-image.png" alt="Admiral Trench" style="max-width: 100%; max-height: 100%;">
+        </div>
+        <div style="flex: 1; padding-left: 20px;">
+            <!-- Sélecteur de langue -->
+            <div class="language-switcher">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_France.svg" alt="Français"
+                    id="lang-fr"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="English"
+                    id="lang-en"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+            </div>
+
+            <h1 id="title"><u>Admiral Trench</u></h1>
+            <p id="description">
+                A cunning Separatist admiral who supports his allies with potent buffs and ruins his foes with debilitating debuffs
+            </p>
+            <br>
+
+            <nav class="perso" style="font-size: 20px;">
+                <a class="capacite" style="color: red !important" href="../classement-perso/coté-obscur.html" id="darkside">Dark Side</a>
+                <a class="class" href="../classement-perso/soutien.html" id="support">Support</a>
+                <a class="capacite" href="../classement-perso/chef.html" id="leader">Leader</a>
+                <a class="capacite" href="../classement-perso/séparatiste.html" id="separatist">Separatist</a>
+                <a class="ere" href="#" style="background-color: #6a1b9a; color: white !important; display: none;" id="unit-era"></a>
+                <span id="raids-container" style="display: flex; gap: 10px; flex-wrap: wrap;"></span>
+            </nav>
+        </div>
+    </header>
+    <br>
+
+    <img class="first" src="../image-perso/" alt=""><br>
+
+    <!-- Capacités -->
+
+    <h2 class="titre" id="basic-attack-title"><u>Basic Attack: Unfinished Business</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Admiral Trench basic" src="../image-perso/trench/trench-basic.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="basic-attack">
+                Deal Special damage to target enemy and Shock them for 2 turns. If the target was already Shocked, Stun them for 1 turn.
+                <br><br>
+                During Trench's turn, allies with Tactical Supremacy gain a Heal Over Time and a Protection Over Time (10%) for 2 turns.
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Territory Wars:</u> During Trench's turn: Inflict Ability Block on target enemy for 1 turn which can't be dispelled or resisted and reduce their Critical Damage by 20% (stacking) until the end of the encounter. If target enemy was already debuffed, remove 50% Turn Meter from them. Non-Droid Separatist allies recover 30% Health and Protection.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack1-title"><u>Special Attack : Net Positive (cooldown: 3)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Admiral Trench special 1" src="../image-perso/trench/trench-spe1.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack1">
+                Dispel buffs, deal Special damage to target enemy, inflict Stagger for 2 turns and call all other non-Droid Separatist allies to assist.
+                <br><br>
+                Non-Droid Separatist allies gain <u class="speciale">Tactical Supremacy</u> for 2 turns, which can't be copied. Trench gains Protection Up (40%) for 2 turns and other Separatist allies gain Protection Up (20%) for 2 turns.
+                <br><br>
+                <u class="speciale">Tactical Supremacy:</u> +30% Critical Damage and Potency; recover 10% Protection at the start of turn; if dispelled, recover 40% Health then gain Advantage and Foresight for 2 turns at the end of that turn
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="lead-ability-title">Leader Ability: Feared Tactician</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Admiral Trench lead" src="../image-perso/trench/trench-lead.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="lead-ability">
+                Separatist allies have +30% Max Health, Max Protection, and Potency and they have +10% Speed (excludes Galactic Legend allies) for each ally with Tech and each enemy with Extortion.
+                <br><br>
+                Whenever a Separatist ally inflicts a debuff on an enemy, they gain 20% Offense for 3 turns (stacking, limit once per turn). While a Separatist ally has a Tech, they have +100% Potency. When a non-Geonosian Separatist ally gains Baktoid Shield Generator Tech, they dispel Stealth from themselves and while they have Baktoid Shield Generator Tech, they are immune to Stealth and gain 100% Critical Avoidance and Defense.
+                <br><br>
+                While a Separatist ally has a Heal Over Time, they have +30% Counter Chance, and while they have a Protection Over Time, they have +30% Defense Penetration. While an enemy has Burning, they can't assist, counter attack, or gain bonus Turn Meter.
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Territory Wars:</u> Non-Droid Separatist allies have +50% Mastery, and +75% Max Health and Max Protection. Separatist allies with Tech can't have their turn meter reduced. Enemies with Extortion will be critically hit if able.
+                <br><br>
+                Whenever an enemy dispels a debuff, Separatist allies gain 10% turn meter (limit once per turn). The first time each enemy is reduced below 100% Health (excluding summons), Separatist allies gain 20% Offense (stacking) and +5 Speed (stacking) until the end of the battle.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability1-title">Unique Ability : I Smell Fear, and It Smells Good</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Admiral Trench unique 1" src="../image-perso/trench/trench-unique.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability1">
+                At the start of battle, Admiral Trench loses 50% Max Health and gains that much Max Protection. While Trench is active, Separatist allies have +50% Potency. At the start of his turn, he gains a Protection Over Time (10%) for 2 turns. While Trench has Protection Up, he is immune to Buff Immunity and Healing Immunity.
+                <br><br>
+                The first time each enemy loses all Protection, at the end of that turn they are Feared for 1 turn which can't be dispelled, evaded, or resisted.
+                <br><br>
+                Whenever another non-Droid Separatist ally is damaged by an attack, defeated, or evades, Trench has a 50% chance to gain 100% Turn Meter (limit once per turn). Whenever an enemy dispels Protection Up from Trench, they are inflicted with Shock for 2 turns which can't be evaded or resisted.
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Territory Wars:</u> Whenever an enemy resists a debuff from a Separatist ally, they lose 10% Critical Damage (stacking) and 10% Tenacity (stacking) for 3 turns. The first time Trench's Health is reduced below 75%, he recovers 100% Health and gains Foresight, Protection Up (50%), and Tenacity Up for 2 turns. While a Separatist ally has a Heal Over Time, Health recovery on them is increased by 15%. While a Separatist ally has a Protection Over Time, Protection recovery on them is increased by 15%.
+                <br><br>
+                Allies with Tactical Supremacy have +25 Speed.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <button onclick="scrollToTop()" id="scrollBtn" title="Go to top">Top</button>
+        <script src="../javascript/bouton.js"></script>
+
+        <!-- SCRIPT DE TRADUCTION -->
+        <script>
+            // Dictionnaire français
+            const translationsFr = {
+                "big-title": "Amiral Trench",
+                "title": "<u>Amiral Trench</u>",
+                "description": "Un amiral séparatiste rusé qui soutient ses alliés avec de puisantes améliorations et écrase ses adversaires avec des affaiblissements incapacitants.",
+
+                "darkside": "Coté Obscur",
+                "support": "Soutien",
+                "leader": "Chef",
+                "separatist": "Séparatiste",
+
+                "basic-attack-title": "<u>Attaque Basique: Comptes à rendre</u>",
+                "basic-attack": "Inflige des dégâts spéciaux à une cible ennemie et lui inflige Choc pendant 2 tours. Si la cible souffre déjà de choc, elle est étourdit pendant 1 tour.\n\nPendant le tour de Trench, les alliés qui utilisent Suprématie tactique obtiennent de la protection (10 %) et des soins sur la durée pendant 2 tours.\n\n<u class='omicron'>Amélioration Omicron : Dans les Guerres de territoire :</u> Pendant le tour de Trench, il inflige Entrave des capacités aux cibles ennemies pendant 1 tour (ne peut pas être dissipé ou résisté) et réduit leur dégâts critiques de 20 % (cumulatif) jusqu'à la fin de l'affrontement. Si la cible ennemie subit déjà un affaiblissement, diminue sa jauge de tour de 50 %. Les alliés séparatistes non-droïdes récupèrent 30 % de santé et de protection.",
+
+                "special-attack1-title": "<u>Attaque Spéciale : Net positif (délai : 3)</u>",
+                "special-attack1": "Dissipe les améliorations, inflige des dégâts spéciaux à la cible ennemie, inflige Faux pas pendant 2 tours et invoque tous les autres alliés séparatistes non-droïdes.\n\nLes alliés séparatistes non-droïdes obtiennent <u class='speciale'>Suprématie tactique</u> pendant 2 tours (ne peut pas être copié). Trench et les autres alliés Séparatistes gagnent un bonus de protection (20 %) pendant 2 tours.\n\n<u class='speciale'>Suprématie tactique :</u> +30 % de dégâts critiques et de pouvoir, régenère 10 % de protection au début du tour. Si elle est dissipée, récupère 40 % de santé, puis confère Avantage et prévoyance pendant 2 tours à la fin de ce tour.",
+
+                "lead-ability-title": "<u>Capacité de Chef: Tacticien redouté</u>",
+                "lead-ability": "Les alliés séparatistes reçoivent +30 % de santé maximale, de protection maximale et de pouvoir, et ils obtiennent +10 % de vitesse (à l'exception des Légendes galactiques alliées) pour chaque allié avec Tech et chaque ennemi possédant Extorsion.\n\nLorsqu'un allié séparatiste inflige un affaiblissement à un ennemi, il obtient 20 % d'attaque pendant 3 tours (cumulatif, limité à une fois par tour). QUand un allié a Tech, il reçoit +100 % de pouvoir. Lorsqu'un allié séparatistes non Géonosien obtient la technologie Générateur de bouclier Baktoid, il dissipe le Camouflage qu'il possède et, lorsqu'il dispose de la technologie Générateur de bouclier Baktoid, il est immunisé contre le camouflage et gagne 100 % d'esquive des critiques et de défense.\n\nLorsqu'un allié séparatiste dispose d'un bonus de soins sur la durée, il gagne +30 % de chances de contre-attaque tant qu'il possède la protection sur la durée, il reçoit +30 % de pénétration de défense. Lorsqu'un ennemi subit Brûlure, il ne peut pas être invoquée, contre-attaquer ou obtenir des bonus de jauge de tour.\n\n<u class='omicron'>Amélioration Omicron : Dans les Guerres de territoire :</u> les alliés séparatistes non-droïdes reçoivent +50 % de maîtrise et +75 % de santé maximale et de protection maximale. Les alliés séparatistes disposant de Tech ne peuvent subir de réduction de jauge de tour. Les ennemis qui disposent d'Extorsion subissent un coup critique si possible.\n\nLorsqu'un ennemi dissipe un affaiblissement, la jauge de tour des alliés séparatistes se remplit de 10 % (limité à une fois par tour). La première fois que la santé de chaque ennemi est réduit à moins de 100 % (à l'exception des invocations), les alliés séparatistes obtiennent 20 % d'attaque (cumulatif) et +5 de vitesse (cumulatif) jusqu'à la fin de la bataille.",
+
+                "unique-ability1-title": "<u>Capacité Unique : Je sens la peur et elle sent bon</u>",
+                "unique-ability1": "Au début de la bataille, l'Amiral Trench perd 50 % de sa santé maximale et obtient la même quantité de protection maximale. Tant que Trench est actif, les alliés séparatistes ont +50 % de pouvoir. Au début de son tour, il obtient de la protection sur la durée (10 %) pendant 2 tours. Tant que Trench possède le bonus de protection, il est immunisé contre immunité aux améliorations et immunité aux soins.\n\nLa première fois que toute la protection de chaque ennemi est réduite à zéro, il subit Peur pendant 1 tour à la fin de ce tour (ne peut pas être dissipé, esquivé ou résisté).\n\nLorsqu'un allié séparatistes non-droïdes est blessé par une attaque, vaincu ou esquive, Trench a 50 % de chances de gagner 100 % de jauge de tour(limité à une fois par tour). Lorsqu'un ennemi dissipe le bonus de protection de Trench, il subit Choc pendant 2 tours (ne peut pas être esquivé ou résisté).\n\n<u class='omicron'>Amélioration Omicron : Dans les Guerres de territoire :</u> Lorsqu'un ennemi résiste à un affaiblissement d'un allié séparatiste, il perd 10 % de dégâts critiques (cumulatif) et 10 % de ténacité (cumulatif) pendant 3 tours. La première fois que la santé de Trench est réduite à moins de 75 %, il récupère 100 % de santé et obtient Prévoyance, un bonus de protection (50 %) et un bonus de ténacité pendant 2 tours. Lorsqu'un allié séparatiste dispose de soins sur la durée, sa régénération de santé est augmentée de 15 %.\n\nLes alliés qui disposent de Suprématie tactique reçoivent +25 de vitesse.",
+            };
+
+            const originalTexts = {};
+            let eraDataGlobal = null;
+            let raidsDataGlobal = [];
+
+            function saveOriginalTexts() {
+                for (const id in translationsFr) {
+                    const el = document.getElementById(id);
+                    if (el) originalTexts[id] = el.innerHTML;
+                }
+            }
+
+            function replaceNewLinesWithBr(text) {
+                return text.replace(/\n\s*\n/g, '<br><br>').replace(/([^\n])\n([^\n])/g, '$1<br>$2');
+            }
+
+            function switchLanguageTo(lang) {
+                sessionStorage.setItem("selectedLanguage", lang);
+
+                if (lang === "fr") {
+                    for (const [id, text] of Object.entries(translationsFr)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = replaceNewLinesWithBr(text);
+                    }
+                } else {
+                    for (const [id, text] of Object.entries(originalTexts)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = text;
+                    }
+                }
+
+                // Traduction en direct du bouton de l'Ère
+                const eraLink = document.getElementById('unit-era');
+                if (eraLink && eraDataGlobal) {
+                    eraLink.innerText = lang === "fr" ? eraDataGlobal.fr : eraDataGlobal.en;
+                }
+
+                // Traduction en direct de TOUS les boutons de raids générés
+                raidsDataGlobal.forEach((raid, index) => {
+                    const raidLink = document.getElementById(`unit-raid-${index}`);
+                    if (raidLink) {
+                        raidLink.innerText = lang === "fr" ? raid.fr : raid.en;
+                    }
+                });
+
+                updateFlagActive();
+            }
+
+            function updateFlagActive() {
+                const lang = sessionStorage.getItem("selectedLanguage") || "en";
+                if (document.getElementById("lang-en")) document.getElementById("lang-en").style.borderColor = lang === "en" ? "#007bff" : "transparent";
+                if (document.getElementById("lang-fr")) document.getElementById("lang-fr").style.borderColor = lang === "fr" ? "#007bff" : "transparent";
+            }
+
+            function loadUnitEraData() {
+                const params = new URLSearchParams(window.location.search);
+                const unitId = params.get('id') || "admiral trench"; //filtre unité ici
+
+                // On retourne le fetch pour pouvoir utiliser un .then() dans l'écouteur d'événement principal
+                return fetch('https://e-rimbault.github.io/swgoh-kit/filtre-recherche/units.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const currentUnit = data.find(u => u.id === unitId);
+                        const eraLink = document.getElementById('unit-era');
+                        const raidsContainer = document.getElementById('raids-container');
+
+                        if (currentUnit) {
+                            // Gestion de l'ère
+                            if (currentUnit.era) {
+                                eraDataGlobal = currentUnit.era;
+                                eraLink.href = `../classement-perso/era.html?name=${encodeURIComponent(currentUnit.era.en)}`;
+                                eraLink.style.display = 'inline-block';
+                            }
+
+                            // Gestion dynamique des Raids multiples
+                            if (currentUnit.raids && currentUnit.raids.length > 0) {
+                                raidsDataGlobal = currentUnit.raids;
+                                raidsContainer.innerHTML = ""; 
+
+                                currentUnit.raids.forEach((raid, index) => {
+                                    const newRaidLink = document.createElement('a');
+                                    newRaidLink.id = `unit-raid-${index}`;
+                                    newRaidLink.className = 'raid';
+                                    newRaidLink.href = `../classement-perso/raid.html?name=${encodeURIComponent(raid.en)}`;
+                                    
+                                    newRaidLink.style.backgroundColor = 'orange';
+                                    newRaidLink.style.color = 'white';
+                                    newRaidLink.style.textDecoration = 'none';
+                                    newRaidLink.style.padding = '2px 8px';
+                                    newRaidLink.style.borderRadius = '4px';
+
+                                    raidsContainer.appendChild(newRaidLink);
+                                });
+                            }
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Erreur lors du chargement des données JSON :", err);
+                    });
+            }
+
+            // ✨ Modification de l'ordre d'exécution ici
+            window.addEventListener("load", () => {
+                saveOriginalTexts(); // 1. Sauvegarde l'anglais de base
+                
+                loadUnitEraData().then(() => { 
+                    // 2. ATTEND que le JSON soit chargé et que les boutons soient créés
+                    // 3. Applique enfin la langue (Français ou Anglais) sur TOUS les éléments d'un coup
+                    switchLanguageTo(sessionStorage.getItem("selectedLanguage") || "en");
+                });
+
+                document.getElementById("lang-fr").onclick = () => switchLanguageTo("fr");
+                document.getElementById("lang-en").onclick = () => switchLanguageTo("en");
+            });
+            </script>
+    </footer>
+</body>
+</html>

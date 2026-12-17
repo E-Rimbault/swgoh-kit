@@ -2,18 +2,18 @@
 <html lang="en">
 
 <head>
-    <title id="big-title"></title>
+    <title id="big-title">Nute Gunray</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="utf-8">
     <meta name="author" content="Rimbault Enzo">
-    <link rel="icon" type="image/png" href="../image-perso/">
+    <link rel="icon" type="image/png" href="../image-perso/gunray/gunray-image.png">
     <link rel="stylesheet" href="../style/unit-style.css">
 </head>
 
 <body class="simple">
     <header class="perso" style="display: flex; align-items: center;">
         <div style="flex: 0 0 20%; display: flex; justify-content: center; align-items: center;">
-            <img src="../image-perso/" alt="" style="max-width: 100%; max-height: 100%;">
+            <img src="../image-perso/gunray/gunray-image.png" alt="Nute Gunray" style="max-width: 100%; max-height: 100%;">
         </div>
         <div style="flex: 1; padding-left: 20px;">
             <!-- Sélecteur de langue -->
@@ -26,36 +26,21 @@
                     style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
             </div>
 
-            <h1 id="title"><u></u></h1>
-            <p id="description"></p>
+            <h1 id="title"><u>Nute Gunray</u></h1>
+            <p id="description">
+                Separatist Support who specializes in sabotaging enemy strategies
+            </p>
             <br>
 
             <nav class="perso" style="font-size: 20px;">
-                <a class="capacite" style="color:blue or red !important" href="../classement-perso/*" id=""></a>
-                <a class="class" href="../classement-perso/" id=""></a>
-                <a class="capacite" href="../classement-perso/" id=""></a>
-                <a class="ere" href="#" style="background-color: #6a1b9a; color: white !important;" id="unit-era">Loading Era...</a>
+                <a class="capacite" style="color: red !important" href="../classement-perso/coté-obscur.html" id="darkside">Dark Side</a>
+                <a class="class" href="../classement-perso/soutien.html" id="support">Support</a>
+                <a class="capacite" href="../classement-perso/chef.html" id="leader">Leader</a>
+                <a class="capacite" href="../classement-perso/vaurien.html" id="scoundrel">Scoundrel</a>
+                <a class="capacite" href="../classement-perso/séparatiste.html" id="separatist">Separatist</a>
+                <a class="ere" href="#" style="background-color: #6a1b9a; color: white !important; display: none;" id="unit-era"></a>
+                <span id="raids-container" style="display: flex; gap: 10px; flex-wrap: wrap;"></span>
             </nav>
-
-            <!-- lien vers le vaisseaux -->
-            <section class="header-ship">
-                <a href="../html/" class="ship-link">
-                    <img class="ship-image main-image" src="../image-vaisseaux/" alt="">
-                </a>
-                <h2 class="vaisseaux" id="ship-title">
-                    <u>Ship: </u>
-                </h2>
-            </section>
-
-            <!-- Partie pour les invocations -->
-            <h2 class="invocation" id="invocation-title"><u>Invocation :</u> </h2>
-            <div class="capacity-container">
-                <div class="left-column">
-                    <a href="../html/">
-                        <img class="attaque" alt="" style="height: 70%; width: 70%;" src="../image-perso/">
-                    </a>
-                </div>
-            </div>
         </div>
     </header>
     <br>
@@ -64,78 +49,83 @@
 
     <!-- Capacités -->
 
-    <h2 class="titre"><u id="ultime-title">Ultimate: </u></h2>
+    <h2 class="titre" id="basic-attack-title"><u>Basic Attack: Hard Bargain</u></h2>
     <div class="capacity-container">
         <div class="left-column">
-            <img class="attaque" alt="" src="../image-perso/">
-        </div>
-        <div class="right-column">
-            <p class="attaque" id="ulti"></p>
-        </div>
-    </div>
-
-    <h2 class="titre" id="basic-attack-title"><u>Basic Attack: </u></h2>
-    <div class="capacity-container">
-        <div class="left-column">
-            <img class="attaque" alt="" src="../image-perso/">
+            <img class="attaque" alt="Nute Gunray basic" src="../image-perso/gunray/gunray-basic.png">
         </div>
         <div class="right-column">
             <p class="attaque" id="basic-attack">
+                Deal Physical damage to target enemy. If the target had Extortion, reduce the cooldown of Motivate by 1.
             </p>
         </div>
     </div>
 
-    <h2 class="titre" id="special-attack1-title"><u>Special Attack : (cooldown: )</u></h2>
+    <h2 class="titre" id="special-attack1-title"><u>Special Attack : (cooldown: 2)</u></h2>
     <div class="capacity-container">
         <div class="left-column">
-            <img class="attaque" alt="" src="../image-perso/">
+            <img class="attaque" alt="Nute Gunray special 1" src="../image-perso/gunray/gunray-spe1.png">
         </div>
         <div class="right-column">
             <p class="attaque" id="special-attack1">
+                Grant the <u class="speciale">Extortion</u> ability to target enemy. If they already had Extortion, grant it to the weakest enemy that does not have it. Then, inflict Speed Down on all enemies for 2 turns and deal 20% Max Health damage to enemies with Extortion, which can't be evaded. Enemies who use Extortion grant Profit to allied Separatists (stacking, 5 max).
+                <br><br>
+                <u class="speciale">Extortion:</u> Remove Extortion, recover 10% Health, and grant Separatist enemies <u class="speciale">Profit</u>.
+                <br><br>
+                <u class="speciale">Profit:</u> +10% Critical Chance and Critical Damage per stack until the end of battle
             </p>
         </div>
     </div>
 
-    <h2 class="titre" id="special-attack2-title"><u>Special Attack : (cooldown: )</u></h2>
+    <!-- Section pour les capacités accordées -->
+    <h2 class="invocation" id="granted-title">Granted Ability : Extortion</h2>
     <div class="capacity-container">
         <div class="left-column">
-            <img class="attaque" alt="" src="../image-perso/">
+            <img class="attaque" alt="Nute Gunray granted" src="../image-perso/gunray/gunray-granted.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="granted">
+                Remove Extortion, recover 10% Health, and grant Separatist enemies <u class="speciale">Profit</u>.
+                <br><br>
+                <u class="speciale">Profit:</u> +10% Critical Chance and Critical Damage per stack until the end of battle
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack2-title"><u>Special Attack : Motivate (cooldown: 4)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Nute Gunray special 2" src="../image-perso/gunray/gunray-spe2.png">
         </div>
         <div class="right-column">
             <p class="attaque" id="special-attack2">
+                Dispel all buffs on target enemy and increase their cooldowns by 1, which can't be evaded. If the target had Extortion, call all other Separatist allies to assist.
             </p>
         </div>
     </div>
 
-    <h2 class="titre"><u id="lead-ability-title">Leader Ability: </u></h2>
+    <h2 class="titre"><u id="lead-ability-title">Leader Ability: Backroom Subterfuge</u></h2>
     <div class="capacity-container">
         <div class="left-column">
-            <img class="attaque" alt="" src="../image-perso/">
+            <img class="attaque" alt="Nute Gunray lead" src="../image-perso/gunray/gunray-lead.png">
         </div>
         <div class="right-column">
             <p class="attaque" id="lead-ability">
+                Separatist allies have +15% Speed and Potency for each enemy with Extortion. While Nute Gunray is alive, each enemy that ends their turn with Extortion dispels their own buffs and grants Extortion to another random enemy that doesn't have it.
             </p>
         </div>
     </div>
 
-    <h2 class="titre"><u id="unique-ability-title">Unique Ability : </u></h2>
+    <h2 class="titre"><u id="unique-ability1-title">Unique Ability : Viceroy's Reach</u></h2>
     <div class="capacity-container">
         <div class="left-column">
-            <img class="attaque" alt="" src="../image-perso/">
+            <img class="attaque" alt="Nute Gunray unique 1" src="../image-perso/gunray/gunray-unique.png">
         </div>
         <div class="right-column">
-            <p class="attaque" id="unique-ability">
-            </p>
-        </div>
-    </div>
-
-    <h2 class="prime"><u class="prime" id="prime-title"></u></h2>
-    <div class="capacity-container">
-        <div class="left-column">
-            <img class="attaque" alt=" prime" src="../image-perso/">
-        </div>
-        <div class="right-column">
-            <p class="attaque" id="prime">
+            <p class="attaque" id="unique-ability1">
+                Whenever a Separatist ally inflicts a debuff, they also deal 5% Max Health damage to that enemy, which can't be evaded, and enemies with Extortion have -30% Speed and Offense.
+                <br><br>
+                The first time Nute Gunray is defeated, he is revived with 100% Health and Turn Meter. Every time Nute Gunray is revived, he Stealths for 2 turns.
             </p>
         </div>
     </div>
@@ -148,38 +138,38 @@
         <script>
             // Dictionnaire français
             const translationsFr = {
-                "big-title": "",
-                "title": "<u></u>",
-                "description": "",
+                "big-title": "Nute Gunray",
+                "title": "<u>Nute Gunray</u>",
+                "description": "Personnage de soutien séparatiste qui se spécialise dans le sabotage de stratégies ennemies.",
 
-                "ultime-title": "<u>Capacité Ultime: <u>",
-                "ulti": "",
+                "darkside": "Côté Obscur",
+                "support": "Soutien",
+                "leader": "Chef",
+                "scoundrel": "Vaurien",
+                "separatist": "Séparatiste",
 
-                "basic-attack-title": "<u>Attaque Basique: </u>",
-                "basic-attack": "",
+                "basic-attack-title": "<u>Attaque Basique: Négociations difficiles</u>",
+                "basic-attack": "Inflige des dégâts physiques à une cible ennemie. Si la cible disposait d'Extorsion, diminue le délai de motivation de 1.",
 
-                "special-attack1-title": "<u>Attaque Spéciale : (délai : )</u>",
-                "special-attack1": "",
+                "special-attack1-title": "<u>Attaque Spéciale : Transactions douteuses (délai : 2)</u>",
+                "special-attack1": "Confère <u class='speciale'>Extorsion</u> à la cible ennemie. Si elle dispose déjà d'Extorsion, la capacité est conférée à l'ennemi le plus faible qii n'en dispose pas déjà. Inflige ensuite un malus de vitesse à tous les ennemis pendant 2 tours et inflige 20 % de dégâts liés à la santé maximale aux ennemis qui disposent d'Extorsion (ne peut pas être esquivé). Les ennemis qui utilisent Extorsion, confèrent l'effet <u class='speciale'>Profit</u> aux alliés séparatistes (cumulatif, 5 maximum).\n\n<u class='speciale'>Extorsion :</u> Supprime extorsion, récupère 10 % de santé et confère l'effet <u class='speciale'>Profit</u> aux ennemis Séparatistes.\n\n<u class='speciale'>Profit :</u> +10 % de chances de coup critique et de dégâts critiques par cumul jusqu'à la fin de la bataille.",
 
-                "special-attack2-title": "<u>Attaque Spéciale : (délai : )</u>",
-                "special-attack2": "",
+                "granted-title": "Capacité accordée : Extorsion",
+                "granted": "Supprime extorsion, récupère 10 % de santé et confère l'effet <u class='speciale'>Profit</u> aux ennemis Séparatistes.\n\n<u class='speciale'>Profit :</u> +10 % de chances de coup critique et de dégâts critiques par cumul jusqu'à la fin de la bataille.",
 
-                "lead-ability-title": "<u>Capacité de Chef: </u>",
-                "lead-ability": "",
+                "special-attack2-title": "<u>Attaque Spéciale : Motivation (délai : 4)</u>",
+                "special-attack2": "Dissipe toutes les améliorations en cours sur la cible ennemie et augmente ses délais de 1 (ne peut pas être esquivé). Si la cible disposait d'Extorsion, invoque tous les autres alliés séparatistes.",
 
-                "unique-ability-title": "<u>Capacité Unique : </u>",
-                "unique-ability": "",
+                "lead-ability-title": "<u>Capacité de Chef: Subterfuge illégal</u>",
+                "lead-ability": "Les alliés Séparatistes ont +15 % de vitesse et de pouvoir pour chaque ennemi qui dispose de l'Extorsion. Pendant que Nute Gunray est en vie, chaque ennemi qui termine son tour avec l'Extorsion dissipe ses propres améliorations et confère l'Extorsion à un autre ennemi aléatoire qui n'en dispose pas.",
 
-                "prime-title": "",
-                "prime": "",
-
-                "ship-title": "<u>Vaisseau : </u>",
-
-                "invocation-title": "<u>Invocation :</u> "
+                "unique-ability1-title": "<u>Capacité Unique : Pouvoir du Vice-roi</u>",
+                "unique-ability1": "Lorsqu'un allié séparatiste inflige un affaiblissement, il inflige également 5 % de dégâts liés à la santé maximale au même ennemi (ne peut pas être esquivé). Les ennemis qui disposent d'extorsion ont -30 % de vitesse et d'attaque.\n\nLa première fois que Nute Gunray est vaincu, il est ranimé avec 100 % de santé et de jauge de tour. Chaque fois que Nute Gunray est ranimé, il utilise le camouflage pendant 1 tour.",
             };
 
             const originalTexts = {};
-            let eraDataGlobal = null; // ✨ NOUVEAU : Contiendra l'objet de l'ère {en: '...', fr: '...'} reçu du JSON
+            let eraDataGlobal = null;
+            let raidsDataGlobal = [];
 
             function saveOriginalTexts() {
                 for (const id in translationsFr) {
@@ -207,62 +197,90 @@
                     }
                 }
 
-                // ✨ NOUVEAU : Traduction en direct du bouton de l'Ère
+                // Traduction en direct du bouton de l'Ère
                 const eraLink = document.getElementById('unit-era');
                 if (eraLink && eraDataGlobal) {
                     eraLink.innerText = lang === "fr" ? eraDataGlobal.fr : eraDataGlobal.en;
                 }
+
+                // Traduction en direct de TOUS les boutons de raids générés
+                raidsDataGlobal.forEach((raid, index) => {
+                    const raidLink = document.getElementById(`unit-raid-${index}`);
+                    if (raidLink) {
+                        raidLink.innerText = lang === "fr" ? raid.fr : raid.en;
+                    }
+                });
 
                 updateFlagActive();
             }
 
             function updateFlagActive() {
                 const lang = sessionStorage.getItem("selectedLanguage") || "en";
-                document.getElementById("lang-en").style.borderColor = lang === "en" ? "#007bff" : "transparent";
-                document.getElementById("lang-fr").style.borderColor = lang === "fr" ? "#007bff" : "transparent";
+                if (document.getElementById("lang-en")) document.getElementById("lang-en").style.borderColor = lang === "en" ? "#007bff" : "transparent";
+                if (document.getElementById("lang-fr")) document.getElementById("lang-fr").style.borderColor = lang === "fr" ? "#007bff" : "transparent";
             }
 
             function loadUnitEraData() {
                 const params = new URLSearchParams(window.location.search);
-                // Valeur de secours si aucun paramètre ?id= n'est écrit dans l'URL de votre navigateur
-                const unitId = params.get('id') || "";
+                const unitId = params.get('id') || "nute gunray"; //filtre unité ici
 
-                fetch('https://e-rimbault.github.io/swgoh-kit/filtre-recherche/units.json')
+                // On retourne le fetch pour pouvoir utiliser un .then() dans l'écouteur d'événement principal
+                return fetch('https://e-rimbault.github.io/swgoh-kit/filtre-recherche/units.json')
                     .then(response => response.json())
                     .then(data => {
                         const currentUnit = data.find(u => u.id === unitId);
                         const eraLink = document.getElementById('unit-era');
+                        const raidsContainer = document.getElementById('raids-container');
 
-                        if (currentUnit && currentUnit.era) {
-                            // On enregistre les données de l'ère pour le traducteur de langue
-                            eraDataGlobal = currentUnit.era;
+                        if (currentUnit) {
+                            // Gestion de l'ère
+                            if (currentUnit.era) {
+                                eraDataGlobal = currentUnit.era;
+                                eraLink.href = `../classement-perso/era.html?name=${encodeURIComponent(currentUnit.era.en)}`;
+                                eraLink.style.display = 'inline-block';
+                            }
 
-                            // On configure le lien vers votre nouvelle page era.html avec le nom EN en paramètre
-                            eraLink.href = `../classement-perso/era.html?name=${encodeURIComponent(currentUnit.era.en)}`;
+                            // Gestion dynamique des Raids multiples
+                            if (currentUnit.raids && currentUnit.raids.length > 0) {
+                                raidsDataGlobal = currentUnit.raids;
+                                raidsContainer.innerHTML = ""; 
 
-                            // On applique le texte selon la langue sélectionnée en session
-                            const currentLang = sessionStorage.getItem("selectedLanguage") || "en";
-                            eraLink.innerText = currentLang === "fr" ? currentUnit.era.fr : currentUnit.era.en;
-                        } else {
-                            eraLink.style.display = 'none'; // Masque le bouton si l'unité n'a pas d'ère définie
+                                currentUnit.raids.forEach((raid, index) => {
+                                    const newRaidLink = document.createElement('a');
+                                    newRaidLink.id = `unit-raid-${index}`;
+                                    newRaidLink.className = 'raid';
+                                    newRaidLink.href = `../classement-perso/raid.html?name=${encodeURIComponent(raid.en)}`;
+                                    
+                                    newRaidLink.style.backgroundColor = 'orange';
+                                    newRaidLink.style.color = 'white';
+                                    newRaidLink.style.textDecoration = 'none';
+                                    newRaidLink.style.padding = '2px 8px';
+                                    newRaidLink.style.borderRadius = '4px';
+
+                                    raidsContainer.appendChild(newRaidLink);
+                                });
+                            }
                         }
                     })
                     .catch(err => {
-                        console.error("Erreur lors du chargement de l'ère depuis le JSON :", err);
-                        document.getElementById('unit-era').style.display = 'none';
+                        console.error("Erreur lors du chargement des données JSON :", err);
                     });
             }
 
+            // ✨ Modification de l'ordre d'exécution ici
             window.addEventListener("load", () => {
-                saveOriginalTexts();
-                loadUnitEraData(); // ✨ NOUVEAU : Déclenche le chargement de l'ère au chargement de la page
-                switchLanguageTo(sessionStorage.getItem("selectedLanguage") || "en");
+                saveOriginalTexts(); // 1. Sauvegarde l'anglais de base
+                
+                loadUnitEraData().then(() => { 
+                    // 2. ATTEND que le JSON soit chargé et que les boutons soient créés
+                    // 3. Applique enfin la langue (Français ou Anglais) sur TOUS les éléments d'un coup
+                    switchLanguageTo(sessionStorage.getItem("selectedLanguage") || "en");
+                });
+
                 document.getElementById("lang-fr").onclick = () => switchLanguageTo("fr");
                 document.getElementById("lang-en").onclick = () => switchLanguageTo("en");
             });
-        </script>
+            </script>
     </footer>
-
 </body>
-
 </html>

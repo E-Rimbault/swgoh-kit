@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title id="big-title">krrsantan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="author" content="Rimbault Enzo">
+    <link rel="icon" type="image/png" href="../image-perso/krrsantan/krrsantan-image.png">
+    <link rel="stylesheet" href="../style/unit-style.css">
+</head>
+
+<body class="simple">
+    <header class="perso" style="display: flex; align-items: center;">
+        <div style="flex: 0 0 20%; display: flex; justify-content: center; align-items: center;">
+            <img src="../image-perso/krrsantan/krrsantan-image.png" alt="krrsantan" style="max-width: 100%; max-height: 100%;">
+        </div>
+        <div style="flex: 1; padding-left: 20px;">
+            <!-- Sélecteur de langue -->
+            <div class="language-switcher">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_France.svg" alt="Français"
+                    id="lang-fr"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="English"
+                    id="lang-en"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+            </div>
+
+            <h1 id="title"><u>krrsantan</u></h1>
+            <p id="description">
+                Infamous Bounty Hunter Tank with an intimidating presence and unstoppable raw strength
+            </p>
+            <br>
+
+            <nav class="perso" style="font-size: 20px;">
+                <a class="capacite" style="color:red !important" href="../classement-perso/coté-obscur.html" id="darkside">Dark Side</a>
+                <a class="class" href="../classement-perso/tank.html" id="tank">Tank</a>
+                <a class="capacite" href="../classement-perso/chef.html" id="leader">Leader</a>
+                <a class="capacite" href="../classement-perso/chasseur-de-primes.html" id="hunter">Bounty Hunter</a>
+                <a class="capacite" href="../classement-perso/cartell-des-hutt.html" id="hutt">Hutt Cartel</a>
+                <a class="capacite" href="../classement-perso/mercenaire.html" id="mercenary">Mercenary</a>
+                <a class="capacite" href="../classement-perso/vaurien.html" id="scoundrel">Scoundrel</a>
+                <a class="capacite" href="../classement-perso/wookie.html" id="wookiee">Wookiee</a>
+                <a class="ere" href="#" style="background-color: #6a1b9a; color: white !important; display: none;" id="unit-era"></a>
+                <span id="raids-container" style="display: flex; gap: 10px; flex-wrap: wrap;"></span>
+            </nav>
+        </div>
+    </header>
+    <br>
+
+    <img class="first" src="../image-perso/" alt=""><br>
+
+    <!-- Capacités -->
+
+    <h2 class="titre" id="basic-attack-title"><u>Basic Attack: Knuckle Duster</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="krrsantan basic" src="../image-perso/krrsantan/krrsantan-basic.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="basic-attack">
+                Deal Physical damage to target enemy and inflict Potency Down for 2 turns with a 10% chance to inflict Shock for 2 turns.
+                <br><br>
+                If all allies were Hutt Cartel at the start of battle, and Krrsantan is Taunting, inflict Evasion Down and Shock on target enemy for 2 turns.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack1-title"><u>Special Attack : Ferocious Fusillade (cooldown: 3)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="krrsantan special 1" src="../image-perso/krrsantan/krrsantan-spe1.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack1">
+                Deal Physical damage to target enemy. Gain Defense Up and Taunt for 2 turns and recover 10% Health and Protection.
+                <br><br>
+                If the ally in the Leader slot is Hutt Cartel, gain Protection Up (50%) for 2 turns and recover 5% Health and Protection for each other Hutt Cartel ally.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack2-title"><u>Special Attack : (cooldown: 8)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="krrsantan special 2" src="../image-perso/krrsantan/krrsantan-spe2.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack2">
+                Deal Physical damage to target enemy and inflict <u class="speciale">Disarm</u> for 2 turns or until Krrsantan is defeated and remove it from all other enemies. This debuff can't be copied, dispelled, or resisted. This ability starts on cooldown.
+                <br><br>
+                If all allies were Hutt Cartel at the start of battle: Increase target enemy's cooldowns by 1, which can't be resisted. If Krrsantan is Taunting, inflict Ability Block for 2 turns and Krrsantan gains 50% Max Health (stacking, max 100%). Disarm instead lasts until the end of the encounter or until Krrsantan is defeated.
+                <br><br>
+                <u class="speciale">Disarm:</u> -50% Critical Damage and Offense (doesn't stack with Critical Damage Down or Offense Down); whenever this character uses a Basic ability, they gain Damage Over Time for 2 turns, which can't be resisted
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="lead-ability-title">Leader Ability: Formidable Ferocity</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="krrsantan lead" src="../image-perso/krrsantan/krrsantan-lead.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="lead-ability">
+                Scoundrel allies have +30% Health Steal, Max Health, and Max Protection.
+                <br><br>
+                Whenever a Hutt Cartel ally is critically hit, they gain 5% Offense (stacking) for 2 turns.
+                <br><br>
+                When Krrsantan is in the Leader slot, and not the Ally slot, the following Contract is active:
+                <br><br>
+                <u class="speciale">Contract:</u> Defeat the enemy Leader (only Scoundrel allies can contribute to the Contract.)
+                <br><br>
+                <u class="speciale">Reward:</u> All Bounty Hunter allies have their Payouts activated, and all Bounty Hunter or Scoundrel allies gain 25% Health Steal and Max Health.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability1-title">Unique Ability : Champion of the Fighting Pits</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="krrsantan unique 1" src="../image-perso/krrsantan/krrsantan-unique.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability1">
+                At the start of battle, Krrsantan gains 30% Defense and Max Health. Whenever Krrsantan loses Taunt, he recovers 10% Health and Protection.
+                <br><br>
+                If all allies were Hutt Cartel at the start of battle: At the start of each encounter, Krrsantan Taunts and gains Speed Up for 2 turns. Whenever he loses Taunt, he gains it for 1 turn if the ally in the Leader slot has more than 50% Protection. The first time he is defeated, he revives with 60% Health and recovers 60% Protection at the end of the ally in the Leader slot's turn. Dismember no longer starts on cooldown, and its cooldown is reset at the start of each encounter.
+                <br><br>
+                <u class="omicron">Omicron Boost : While in Grand Arenas:</u> At the start of battle, Krrsantan gains 40% Max Protection. While he is active, all enemies have -30% Potency.
+                <br><br>
+                If all allies were Hutt Cartel at the start of battle: Krrsantan is immune to Ability Block and cooldown increase and the first time the ally in the Leader slot (excluding himself) falls below 50% Health, Krrsantan Taunts for 2 turns and the ally in the Leader slot recovers 50% Protection.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="prime"><u class="prime" id="prime-title">Krrsantan's Payout</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="krrsantan prime" src="../image-perso/krrsantan/krrsantan-prime.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="prime">
+                Whenever Krrsantan receives Rewards from a Contract, he also gains the following Payout. (Contracts are granted by certain Bounty Hunter Leader abilities.)
+                <br><br>
+                <u class="speciale">Payout:</u> Krrsantan gains 50% Critical Avoidance until the end of battle. He Taunts for 2 turns and recovers 40% Health and Protection.
+                <br><br>
+                If the ally in the Leader slot is a Galactic Legend and Hutt Cartel, Krrsantan also gains Damage Immunity for 2 turns and 30% Tenacity until the end of the battle.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <button onclick="scrollToTop()" id="scrollBtn" title="Go to top">Top</button>
+        <script src="../javascript/bouton.js"></script>
+
+        <!-- SCRIPT DE TRADUCTION -->
+        <script>
+            // Dictionnaire français
+            const translationsFr = {
+                "big-title": "Krrsantan",
+                "title": "<u>Krrsantan</u>",
+                "description": "Tank chasseur de primes tristement célèbre à l'aura intimidante, doté d'une puissance brute implacable.",
+
+                "darkside": "Coté Obscur",
+                "tank": "Tank",
+                "leader": "Chef",
+                "hunter": "Chasseur de primes",
+                "hutt": "Cartel des Hutt",
+                "mercenary": "Mercenaire",
+                "scoundrel": "Vaurien",
+                "wookiee": "Wookiee",
+
+                "basic-attack-title": "<u>Attaque Basique: Ceste de combat</u>",
+                "basic-attack": "Inflige des dégâts physiques à la cible ennemie et inflige un malus de pouvoir pendant 2 tours, avec 10 % de chances d'infliger le choc pendant 2 tours.\n\nSi tous les alliés appartenaient au Cartel des hutt au début de l'affrontement, et que Krrsantan utilise Raillerie, inflige un malus d'esquive et le choc à la cible ennemie pendant 2 tours.",
+
+                "special-attack1-title": "<u>Attaque Spéciale : Fusillade féroce (délai : 3)</u>",
+                "special-attack1": "Inflige des dégâts physiques à une cible ennemie. Confère un bonus de défense et utilise Raillerie pendant 2 tours et récupère 10 % de santé et de protection.\n\nSi l'allié dans l'emplacement de chef appartient au Cartel des Hutt, obtient une hausse de protection (50 %) pendant 2 tours et récupère 5 % de santé et de protection pour chaque autre allié du Cartel des Hutt.",
+
+                "special-attack2-title": "<u>Attaque Spéciale : Démembrement (délai : 8)</u>",
+                "special-attack2": "Inflige des dégâts physiques à la cible ennemie et inflige le <u class='speciale'>Désarmement</u> pendant 2 tours, ou jusqu'à ce que Krrsantan soit vaincu ou le dissipe sur tous les autres ennemis. Cet affaiblissement ne peut pas être copié, dissipé ou résisté. Cette capacité commence avec un délai.\n\nSi tous les alliés appartenaient au Cartel des Hutt au début de l'affrontement : augmente les délais de la cible ennemie de 1 (ne peut pas être résisté). Si Krrsantan utilise Raillerie, inflige l'entrave des capacités pendant 2 tours et Krrsantan gagne 50 % de santé maximale (cumulable, 100 % maximum). Le désarmement dure jusqu'à la fin de l'affrontement ou jusqu'à ce que Krrsantan soit vaincu.\n\n<u class='speciale'>Désarmement :</u> -50 % de dégâts critiques et d'attaque (non cumulable avec un malus de dégâts critiques ou d'attaque). A chaque fois que ce personnage utilise une capacité de base, il subit des dégâts sur la durée pendant 2 tours (ne peut pas être résisté).",
+ 
+                "lead-ability-title": "<u>Capacité de Chef: Férocité redoutable</u>",
+                "lead-ability": "Les Vauriens alliés gagnent +30 % de vol de santé, de santé maximale et de protection maximale.\n\nA chaque fois qu'un allié du Cartel des Hutt subit un coup critique, il obtient 5 % d'attaque (cumulable) pendant 2 tours.\n\nLorsque Krrsantan est dans l'emplacement de chef et non dans l'emplacement d'allié, le contrat suivant est actif :\n\n<u class='speciale'>Contrat :</u> vaincre le chef ennemi (seuls les Vauriens alliés peuvent participer au contrat).\n\n<u class='speciale'>Récompense :</u> toutes les primes de tous les chasseurs de primes alliés sont activées, et tous les chasseurs de primes ou Vauriens alliés obtiennent 25 % de vol de santé et de santé maximale",
+
+                "unique-ability1-title": "<u>Capacité Unique : Champion des fosses de combat</u>",
+                "unique-ability1": "Au début de l'affrontement, Krrsantan gagne 30 % de défense et de santé maximale. A chaque fois que Krrsantan perd Raillerie, il récupère 10 % de santé et de protection.\n\nSi tous les alliés appartenaient au Cartel des Hutt au début de l'affrontement : au début de chaque affrontement, Krrsantan utilise Raillerie et gagne un bonus de vitesse pendant 2 tours. A chaque fois qu'il perd Raillerie, il l'obtient pendant 1 tour si l'aliié dans l'emplacement de chef dispose de plus de 50 % de protection. La première fois que'il est vaincu, il est ranimé avec 60 % de santé et récupère 60 % de protection à la fin du tour de l'allié dans l'emplacement de chef. Le démembrement ne commence plus avec un délai, et son délai est réinitialisé au début de chaque affrontement.\n\n<u class='omicron'>Amélioration Omicron : Dans les Grandes arènes :</u> au début de l'affrontement, Krrsantan obtient 40 % de protection maximale. Tant qu'il est actif, tous les ennemis subissent -30 % de pouvoir.\n\nSi tous les alliés appartenaient au Cartel des Hutt au début de l'affrontement : Krrsantan est immunisé contre l'entrave des capacités et l'augmentation des délais. La première fois que la santé de l'allié dans l'emplacement de chef (si ce n'est pas lui) est réduite à moins de 50 %, Krrsantan utilise Raillerie pendant 2 tours et l'alliés dans l'emplacement de chef récupère 50 % de protection.",
+
+                "prime-title": "Prime de Krrsantan",
+                "prime": "A chaque fois que Krrsantan reçoit les récompenses d'un contrat, il obtient également la prime suivante (les contrats sont conférés par certaines capacités de chef des Chasseurs de primes).\n\n<u class='speciale'>Prime :</u> Krrsantan obtient un bonus d'esquive des critiques de 50 % jusqu'à la fin de l'affrontement. Il utilise Raillerie pendant 2 tours et récupère 40 % de santé et de protection.\n\nSi l'allié dans l'emplacement de chef est une Légende galactique et appartient au Cartel des Hutt, Krrsantan obtient également l'immunité aux dégâts pendant 2 tours et 30 % de ténacité jusqu'à la fin de l'affrontement.",
+            };
+
+            const originalTexts = {};
+            let eraDataGlobal = null;
+            let raidsDataGlobal = [];
+
+            function saveOriginalTexts() {
+                for (const id in translationsFr) {
+                    const el = document.getElementById(id);
+                    if (el) originalTexts[id] = el.innerHTML;
+                }
+            }
+
+            function replaceNewLinesWithBr(text) {
+                return text.replace(/\n\s*\n/g, '<br><br>').replace(/([^\n])\n([^\n])/g, '$1<br>$2');
+            }
+
+            function switchLanguageTo(lang) {
+                sessionStorage.setItem("selectedLanguage", lang);
+
+                if (lang === "fr") {
+                    for (const [id, text] of Object.entries(translationsFr)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = replaceNewLinesWithBr(text);
+                    }
+                } else {
+                    for (const [id, text] of Object.entries(originalTexts)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = text;
+                    }
+                }
+
+                // Traduction en direct du bouton de l'Ère
+                const eraLink = document.getElementById('unit-era');
+                if (eraLink && eraDataGlobal) {
+                    eraLink.innerText = lang === "fr" ? eraDataGlobal.fr : eraDataGlobal.en;
+                }
+
+                // Traduction en direct de TOUS les boutons de raids générés
+                raidsDataGlobal.forEach((raid, index) => {
+                    const raidLink = document.getElementById(`unit-raid-${index}`);
+                    if (raidLink) {
+                        raidLink.innerText = lang === "fr" ? raid.fr : raid.en;
+                    }
+                });
+
+                updateFlagActive();
+            }
+
+            function updateFlagActive() {
+                const lang = sessionStorage.getItem("selectedLanguage") || "en";
+                if (document.getElementById("lang-en")) document.getElementById("lang-en").style.borderColor = lang === "en" ? "#007bff" : "transparent";
+                if (document.getElementById("lang-fr")) document.getElementById("lang-fr").style.borderColor = lang === "fr" ? "#007bff" : "transparent";
+            }
+
+            function loadUnitEraData() {
+                const params = new URLSearchParams(window.location.search);
+                const unitId = params.get('id') || "krrsantan"; //filtre unité ici
+
+                // On retourne le fetch pour pouvoir utiliser un .then() dans l'écouteur d'événement principal
+                return fetch('https://e-rimbault.github.io/swgoh-kit/filtre-recherche/units.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const currentUnit = data.find(u => u.id === unitId);
+                        const eraLink = document.getElementById('unit-era');
+                        const raidsContainer = document.getElementById('raids-container');
+
+                        if (currentUnit) {
+                            // Gestion de l'ère
+                            if (currentUnit.era) {
+                                eraDataGlobal = currentUnit.era;
+                                eraLink.href = `../classement-perso/era.html?name=${encodeURIComponent(currentUnit.era.en)}`;
+                                eraLink.style.display = 'inline-block';
+                            }
+
+                            // Gestion dynamique des Raids multiples
+                            if (currentUnit.raids && currentUnit.raids.length > 0) {
+                                raidsDataGlobal = currentUnit.raids;
+                                raidsContainer.innerHTML = ""; 
+
+                                currentUnit.raids.forEach((raid, index) => {
+                                    const newRaidLink = document.createElement('a');
+                                    newRaidLink.id = `unit-raid-${index}`;
+                                    newRaidLink.className = 'raid';
+                                    newRaidLink.href = `../classement-perso/raid.html?name=${encodeURIComponent(raid.en)}`;
+                                    
+                                    newRaidLink.style.backgroundColor = 'orange';
+                                    newRaidLink.style.color = 'white';
+                                    newRaidLink.style.textDecoration = 'none';
+                                    newRaidLink.style.padding = '2px 8px';
+                                    newRaidLink.style.borderRadius = '4px';
+
+                                    raidsContainer.appendChild(newRaidLink);
+                                });
+                            }
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Erreur lors du chargement des données JSON :", err);
+                    });
+            }
+
+            // ✨ Modification de l'ordre d'exécution ici
+            window.addEventListener("load", () => {
+                saveOriginalTexts(); // 1. Sauvegarde l'anglais de base
+                
+                loadUnitEraData().then(() => { 
+                    // 2. ATTEND que le JSON soit chargé et que les boutons soient créés
+                    // 3. Applique enfin la langue (Français ou Anglais) sur TOUS les éléments d'un coup
+                    switchLanguageTo(sessionStorage.getItem("selectedLanguage") || "en");
+                });
+
+                document.getElementById("lang-fr").onclick = () => switchLanguageTo("fr");
+                document.getElementById("lang-en").onclick = () => switchLanguageTo("en");
+            });
+            </script>
+    </footer>
+</body>
+</html>

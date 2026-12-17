@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title id="big-title">Tusken Raider (Summon)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="author" content="Rimbault Enzo">
+    <link rel="icon" type="image/png" href="../image-perso/tusken-raider/tusken-raider-image.png">
+    <link rel="stylesheet" href="../style/unit-style.css">
+</head>
+
+<body class="simple">
+    <header class="perso" style="display: flex; align-items: center;">
+        <div style="flex: 0 0 20%; display: flex; justify-content: center; align-items: center;">
+            <img src="../image-perso/tusken-raider/tusken-raider-image.png" alt="Tusken Raider" style="max-width: 100%; max-height: 100%;">
+        </div>
+        <div style="flex: 1; padding-left: 20px;">
+            <!-- Sélecteur de langue -->
+            <div class="language-switcher">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_France.svg" alt="Français"
+                    id="lang-fr"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="English"
+                    id="lang-en"
+                    style="cursor:pointer; width:32px; height:32px; border:2px solid transparent; border-radius:50%;">
+            </div>
+
+            <h1 id="title"><u>Tusken Raider (Summon)</u></h1>
+            <br>
+
+            <nav class="perso" style="font-size: 20px;">
+                <a class="capacite" style="color: red !important" href="../classement-perso/coté-obscur.html" id="darkside">Dark Side</a>
+                <a class="class" href="../classement-perso/attaquant.html" id="attacker">Attacker</a>
+                <a class="capacite" href="../classement-perso/tusken.html" id="tusken">Tusken</a>
+                <a class="ere" href="#" style="background-color: #6a1b9a; color: white !important; display: none;" id="unit-era"></a>
+                <span id="raids-container" style="display: flex; gap: 10px; flex-wrap: wrap;"></span>
+            </nav>
+            <br>
+            <!-- Partie pour les invocations -->
+            <section class="header-invocation">
+                <a href="../html/tusken-raider.html" class="invocation-link">
+                    <img class="invocation-image main-image" src="../image-perso/tusken-raider/tusken-raider-image.png" alt="Tusken Raider ">
+                </a>
+                <h2 class="invocation" id="invocation-title">
+                    <u style="margin-left: 25px;">Original Unit: Tusken Raider</u>
+                </h2>
+            </section>
+        </div>
+    </header>
+    <br>
+
+    <img class="first" src="../image-perso/" alt=""><br>
+
+    <!-- Capacités -->
+
+    <h2 class="titre" id="basic-attack-title"><u>Basic Attack: Rifle Shot</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Tusken Raider basic" src="../image-perso/tusken-raider/tusken-raider-basic.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="basic-attack">
+                Deal Physical damage to target enemy with a 55% chance to remove 50% Turn Meter.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre" id="special-attack1-title"><u>Special Attack : Tusken Ambush (cooldown: 2)</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Tusken Raider special 1" src="../image-perso/tusken-raider/tusken-raider-spe.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="special-attack1">
+                Deal Physical damage to target enemy and call a random ally to Assist. If the Assisting ally is Tusken, both attackers deal 75% more damage.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability1-title">Unique Ability : Strength in Numbers</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Tusken Raider unique 1" src="../image-perso/tusken-raider/tusken-raider-unique.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability1">
+                Gain Taunt for 1 turn at the start of each enemy's turn. If the summoned Tusken Raider is defeated while another Tusken ally is active, summon a Tusken Raider. Tusken Raider gains 15% Offense for each living ally, and all allies gain 15% Critical Chance and Critical Damage and 3 Speed for each living ally, and whenever an Tusken ally is defeated, reduce the cooldowns of all allies by 1 and dispel all debuffs on them.    
+            </p>
+        </div>
+    </div>
+
+    <h2 class="titre"><u id="unique-ability2-title">Unique Ability : Summoned</u></h2>
+    <div class="capacity-container">
+        <div class="left-column">
+            <img class="attaque" alt="Tusken Raider unique 2 Summoned" src="../image-perso/tusken-raider/tusken-raider-invocation.png">
+        </div>
+        <div class="right-column">
+            <p class="attaque" id="unique-ability2">
+                - This unit's stats scale with the summoner's stats.<br>
+                - This unit can only be summoned to the ally slot if it's available.<br>
+                - This unit can't be summoned in certain raids.<br>
+                - If an effect counts defeated units, this unit doesn't count.<br>
+                - When there are no other allied combatants, this unit escapes from battle.<br>
+                - A unit can't be revived if this summoned unit exists in their slot.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <button onclick="scrollToTop()" id="scrollBtn" title="Go to top">Top</button>
+        <script src="../javascript/bouton.js"></script>
+
+        <!-- SCRIPT DE TRADUCTION -->
+        <script>
+            // Dictionnaire français
+            const translationsFr = {
+                "big-title": "Pillard Tusken (Invocation)",
+                "title": "<u>Pillard Tusken (Invocation)</u>",
+
+                "darkside": "Coté Obscur",
+                "attacker": "Attaquant",
+                "tusken": "Tusken",
+
+                "basic-attack-title": "<u>Attaque Basique: Tir de fusil</u>",
+                "basic-attack": "Inflige des dégâts physiques à une cible ennemie avec 55 % de chances de réduire sa jauge de tour de 50 %.",
+
+                "special-attack1-title": "<u>Attaque Spéciale : Embuscade Tusken (délai : 2)</u>",
+                "special-attack1": "Inflige des dégâts physiques à une cible ennemie et invoque un allié aléatoire. Si ce dernier est un Tusken, les deux attaquants bénéficient d'un bonus de dégâts de 75 %.",
+
+                "unique-ability1-title": "<u>Capacité Unique : Force du nombre</u>",
+                "unique-ability1": "Obtient Raillerie pendant 1 tour au début de chaque tour ennemi. Si le Pillard Tusken est vaincu alors qu'un autre allié Tusken est actif, invoque un Pillard Tusken. Les Pillards Tuskens gagnent 15 % d'attaque pour chaque allié en vie et tous les alliés obtiennent 15 % de chances de coup critique et de dégâts critiques, ainsi que 3 de vitesse pour chaque allié en vie. A chaque fois qu'un allié Tusken est vaincu, les délais de tous les alliés sont réduits de 1 et tous les affaiblissements sont dissipés.",
+
+                "unique-ability2-title": "Invocation",
+                "unique-ability2": "- Les statistiques de cette unité s'ajustent aux statistiques de l'invocateur.\n- Cette unité peut uniquement être invoquée à l'emplacement d'allié si celui-ci est disponible.\n- Cette unité ne peut pas être invoquée dans certains raids.\n- Si un effet compte les unités vaincues, cet objet ne compte pas.\n- Lorsqu'il n'y a plus d'autres combattants alliés, cette unité fuit la bataille.\n- Une unité ne peut pas être ranimée si cette unité invoquée se trouve dans son emplacement.",
+
+                "invocation-title": "<u style='margin-left: 25px'>Unité Invocatrice : Pillard Tusken</u> "
+            };
+
+            const originalTexts = {};
+            let eraDataGlobal = null;
+            let raidsDataGlobal = [];
+
+            function saveOriginalTexts() {
+                for (const id in translationsFr) {
+                    const el = document.getElementById(id);
+                    if (el) originalTexts[id] = el.innerHTML;
+                }
+            }
+
+            function replaceNewLinesWithBr(text) {
+                return text.replace(/\n\s*\n/g, '<br><br>').replace(/([^\n])\n([^\n])/g, '$1<br>$2');
+            }
+
+            function switchLanguageTo(lang) {
+                sessionStorage.setItem("selectedLanguage", lang);
+
+                if (lang === "fr") {
+                    for (const [id, text] of Object.entries(translationsFr)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = replaceNewLinesWithBr(text);
+                    }
+                } else {
+                    for (const [id, text] of Object.entries(originalTexts)) {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = text;
+                    }
+                }
+
+                // Traduction en direct du bouton de l'Ère
+                const eraLink = document.getElementById('unit-era');
+                if (eraLink && eraDataGlobal) {
+                    eraLink.innerText = lang === "fr" ? eraDataGlobal.fr : eraDataGlobal.en;
+                }
+
+                // Traduction en direct de TOUS les boutons de raids générés
+                raidsDataGlobal.forEach((raid, index) => {
+                    const raidLink = document.getElementById(`unit-raid-${index}`);
+                    if (raidLink) {
+                        raidLink.innerText = lang === "fr" ? raid.fr : raid.en;
+                    }
+                });
+
+                updateFlagActive();
+            }
+
+            function updateFlagActive() {
+                const lang = sessionStorage.getItem("selectedLanguage") || "en";
+                if (document.getElementById("lang-en")) document.getElementById("lang-en").style.borderColor = lang === "en" ? "#007bff" : "transparent";
+                if (document.getElementById("lang-fr")) document.getElementById("lang-fr").style.borderColor = lang === "fr" ? "#007bff" : "transparent";
+            }
+
+            function loadUnitEraData() {
+                const params = new URLSearchParams(window.location.search);
+                const unitId = params.get('id') || ""; //filtre unité ici
+
+                // On retourne le fetch pour pouvoir utiliser un .then() dans l'écouteur d'événement principal
+                return fetch('https://e-rimbault.github.io/swgoh-kit/filtre-recherche/units.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const currentUnit = data.find(u => u.id === unitId);
+                        const eraLink = document.getElementById('unit-era');
+                        const raidsContainer = document.getElementById('raids-container');
+
+                        if (currentUnit) {
+                            // Gestion de l'ère
+                            if (currentUnit.era) {
+                                eraDataGlobal = currentUnit.era;
+                                eraLink.href = `../classement-perso/era.html?name=${encodeURIComponent(currentUnit.era.en)}`;
+                                eraLink.style.display = 'inline-block';
+                            }
+
+                            // Gestion dynamique des Raids multiples
+                            if (currentUnit.raids && currentUnit.raids.length > 0) {
+                                raidsDataGlobal = currentUnit.raids;
+                                raidsContainer.innerHTML = ""; 
+
+                                currentUnit.raids.forEach((raid, index) => {
+                                    const newRaidLink = document.createElement('a');
+                                    newRaidLink.id = `unit-raid-${index}`;
+                                    newRaidLink.className = 'raid';
+                                    newRaidLink.href = `../classement-perso/raid.html?name=${encodeURIComponent(raid.en)}`;
+                                    
+                                    newRaidLink.style.backgroundColor = 'orange';
+                                    newRaidLink.style.color = 'white';
+                                    newRaidLink.style.textDecoration = 'none';
+                                    newRaidLink.style.padding = '2px 8px';
+                                    newRaidLink.style.borderRadius = '4px';
+
+                                    raidsContainer.appendChild(newRaidLink);
+                                });
+                            }
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Erreur lors du chargement des données JSON :", err);
+                    });
+            }
+
+            // ✨ Modification de l'ordre d'exécution ici
+            window.addEventListener("load", () => {
+                saveOriginalTexts(); // 1. Sauvegarde l'anglais de base
+                
+                loadUnitEraData().then(() => { 
+                    // 2. ATTEND que le JSON soit chargé et que les boutons soient créés
+                    // 3. Applique enfin la langue (Français ou Anglais) sur TOUS les éléments d'un coup
+                    switchLanguageTo(sessionStorage.getItem("selectedLanguage") || "en");
+                });
+
+                document.getElementById("lang-fr").onclick = () => switchLanguageTo("fr");
+                document.getElementById("lang-en").onclick = () => switchLanguageTo("en");
+            });
+            </script>
+    </footer>
+</body>
+</html>
