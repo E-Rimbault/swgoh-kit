@@ -79,7 +79,6 @@
     }
 
     .effect-description-text {
-      white-space: pre-line;
       line-height: 1.5;
       color: var(--sw-text-main);
       font-size: 0.95rem;
@@ -138,20 +137,33 @@
     }
     .ability-desc { line-height: 1.5; color: var(--sw-text-main); }
 
-    /* Styles du texte des capacités, copiés de unit-style.css (limités à .ability-desc) */
-    .ability-desc u { text-decoration: none; }
-    .ability-desc strong { color: #B5E7F5; }
-    .ability-desc u.speciale { font-weight: bold; color: yellow; text-decoration: none; }
-    .ability-desc u.omicron { font-weight: bold; color: black; background-color: grey; text-decoration: none; }
-    .ability-desc u.omicron a.omicron-link { color: #22b422; text-decoration: underline; font-weight: inherit; }
-    .ability-desc u.ulti { font-weight: bold; color: orange; }
-    .ability-desc u.restreint { font-weight: bold; color: red; }
-    .ability-desc u.prime { font-weight: bold; color: cyan; text-decoration: underline; }
-    .ability-desc u.name { color: darkmagenta !important; }
-    .ability-desc u.ere { color: purple; }
-    .ability-desc u.red { color: red; }
-    .ability-desc u.blue { color: cyan; }
-    .ability-desc u.orange { color: orange; }
+    /* Styles du texte riche (capacités et description d'effet), copiés de unit-style.css */
+    .ability-desc u,
+    .effect-description-text u { text-decoration: none; }
+    .ability-desc strong,
+    .effect-description-text strong { color: #B5E7F5; }
+    .ability-desc u.speciale,
+    .effect-description-text u.speciale { font-weight: bold; color: yellow; text-decoration: none; }
+    .ability-desc u.omicron,
+    .effect-description-text u.omicron { font-weight: bold; color: black; background-color: grey; text-decoration: none; }
+    .ability-desc u.omicron a.omicron-link,
+    .effect-description-text u.omicron a.omicron-link { color: #22b422; text-decoration: underline; font-weight: inherit; }
+    .ability-desc u.ulti,
+    .effect-description-text u.ulti { font-weight: bold; color: orange; }
+    .ability-desc u.restreint,
+    .effect-description-text u.restreint { font-weight: bold; color: red; }
+    .ability-desc u.prime,
+    .effect-description-text u.prime { font-weight: bold; color: cyan; text-decoration: underline; }
+    .ability-desc u.name,
+    .effect-description-text u.name { color: darkmagenta !important; }
+    .ability-desc u.ere,
+    .effect-description-text u.ere { color: purple; }
+    .ability-desc u.red,
+    .effect-description-text u.red { color: red; }
+    .ability-desc u.blue,
+    .effect-description-text u.blue { color: cyan; }
+    .ability-desc u.orange,
+    .effect-description-text u.orange { color: orange; }
 
     /* Effets (Buffs/Debuffs) dans les cartes d'unité */
     .effects-container { margin-top: 10px; }
@@ -730,6 +742,16 @@
       setupAbilityLoading(abilityFilter);
     }
 
+    // Description d'effet (texte brut OU HTML avec <u class="speciale">, <br>...) -> HTML nettoyé.
+    // - "\\n" écrit littéralement dans le JSON est converti en vrai retour à la ligne
+    // - si la description contient déjà des <br>, les retours à la ligne de mise en forme sont ignorés ;
+    //   sinon ils deviennent des <br> (comme sur les pages d'unité)
+    function renderEffectDescription(raw) {
+      let text = String(raw || '').replace(/\r\n/g, '\n').replace(/\\n/g, '\n');
+      text = /<br\s*\/?>/i.test(text) ? text.replace(/\s*\n\s*/g, ' ') : frNewlinesToBr(text);
+      return sanitizeRichText(text, window.location.href);
+    }
+
     function updateEffectDescriptionCard(effect) {
       const card = document.getElementById("effect-detail-card");
       if (!effect) {
@@ -754,7 +776,7 @@
         card.className = "buff-mode";
       }
 
-      document.getElementById("effect-detail-desc").textContent = desc;
+      document.getElementById("effect-detail-desc").innerHTML = renderEffectDescription(desc);
       card.style.display = "block";
     }
 
