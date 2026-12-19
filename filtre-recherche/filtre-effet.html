@@ -115,6 +115,44 @@
         border-bottom: 1px solid #333; padding-bottom: 8px; 
     }
 
+    /* Capacités (lues dans la page de l'unité) qui appliquent l'effet filtré */
+    .ability-slot { margin-bottom: 10px; }
+    .ability-status { font-size: 0.75rem; color: var(--sw-text-muted); font-style: italic; }
+    .ability-box {
+      padding: 8px 10px; max-height: 320px; overflow-y: auto;
+      background: rgba(0, 162, 255, 0.05); border-left: 2px solid var(--sw-blue-text);
+      border-radius: 4px; font-size: 0.8rem;
+    }
+    .ability-item + .ability-item { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #333; }
+    .ability-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .ability-img {
+      flex: 0 0 auto; width: 48px; height: 48px; object-fit: cover;
+      border-radius: 6px; border: 1px solid #222; background: #111;
+    }
+    .ability-titles { min-width: 0; }
+    .ability-type { font-size: 0.65rem; text-transform: uppercase; color: var(--sw-blue-text); font-family: var(--font-titles); }
+    .ability-name { font-family: var(--font-titles); font-size: 0.8rem; color: #fff; line-height: 1.3; }
+    .ability-cd {
+      display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 10px;
+      font-size: 0.65rem; color: var(--sw-text-main); border: 1px solid #555; white-space: nowrap;
+    }
+    .ability-desc { line-height: 1.5; color: var(--sw-text-main); }
+
+    /* Styles du texte des capacités, copiés de unit-style.css (limités à .ability-desc) */
+    .ability-desc u { text-decoration: none; }
+    .ability-desc strong { color: #B5E7F5; }
+    .ability-desc u.speciale { font-weight: bold; color: yellow; text-decoration: none; }
+    .ability-desc u.omicron { font-weight: bold; color: black; background-color: grey; text-decoration: none; }
+    .ability-desc u.omicron a.omicron-link { color: #22b422; text-decoration: underline; font-weight: inherit; }
+    .ability-desc u.ulti { font-weight: bold; color: orange; }
+    .ability-desc u.restreint { font-weight: bold; color: red; }
+    .ability-desc u.prime { font-weight: bold; color: cyan; text-decoration: underline; }
+    .ability-desc u.name { color: darkmagenta !important; }
+    .ability-desc u.ere { color: purple; }
+    .ability-desc u.red { color: red; }
+    .ability-desc u.blue { color: cyan; }
+    .ability-desc u.orange { color: orange; }
+
     /* Effets (Buffs/Debuffs) dans les cartes d'unité */
     .effects-container { margin-top: 10px; }
     
@@ -303,6 +341,8 @@
     function generateEffectDropdowns() {
       const buffSelect = document.getElementById("buff-filter");
       const debuffSelect = document.getElementById("debuff-filter");
+      const prevBuff = buffSelect.value;
+      const prevDebuff = debuffSelect.value;
 
       const isFr = (currentLang === "fr");
       const sortFn = (a, b) => {
@@ -326,6 +366,9 @@
 
       buffSelect.innerHTML = `<option value="">-- ${isFr ? 'tous les bonus' : 'all buffs'} --</option>` + buffOptions;
       debuffSelect.innerHTML = `<option value="">-- ${isFr ? 'tous les malus' : 'all debuffs'} --</option>` + debuffOptions;
+
+      buffSelect.value = prevBuff;
+      debuffSelect.value = prevDebuff;
     }
 
     // Résolution d'un effet depuis l'ID ou l'objet vers l'objet global complet de effets.json
@@ -390,6 +433,248 @@
       });
     }
 
+    // =====================================================================
+    //  CAPACITÉS : lues dans les pages d'unité, à la demande
+    // =====================================================================
+    const abilityCache = new Map();   // unit.id -> Promise<capacités[]>
+    let abilityObserver = null;
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // HTML -> texte brut. sourceFormatted = true pour le HTML de la page (les retours à la ligne
+    // d'indentation sont ignorés, seuls les <br> comptent) ; false pour translationsFr (où \n est voulu).
+    function htmlToText(html, sourceFormatted) {
+      if (sourceFormatted) html = html.replace(/\s*\n\s*/g, ' ');
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      tmp.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+      return tmp.textContent
+        .replace(/[ \t]*\n[ \t]*/g, '\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .replace(/[ \t]+/g, ' ')
+        .trim();
+    }
+
+    // Nettoie le HTML d'une description : on ne garde que <br>, <u>, <strong>, <b>, <i>, <em>, <a>
+    // et l'attribut class (ex. <u class="speciale">), pour conserver les couleurs du site sans rien exécuter.
+    function sanitizeRichText(html, baseUrl) {
+      const doc = new DOMParser().parseFromString('<div>' + html + '</div>', 'text/html');   // document inerte
+      const KEEP = ['U', 'STRONG', 'B', 'I', 'EM'];
+      const walk = (node) => {
+        let out = '';
+        node.childNodes.forEach(child => {
+          if (child.nodeType === 3) { out += escapeHtml(child.textContent); return; }
+          if (child.nodeType !== 1) return;
+          const tag = child.tagName;
+          if (tag === 'BR') { out += '<br>'; return; }
+          if (tag === 'SCRIPT' || tag === 'STYLE') return;
+          const cls = (child.getAttribute('class') || '').replace(/[^\w\s-]/g, '').trim();
+          const clsAttr = cls ? ` class="${cls}"` : '';
+          if (KEEP.includes(tag)) {
+            const t = tag.toLowerCase();
+            out += `<${t}${clsAttr}>${walk(child)}</${t}>`;
+          } else if (tag === 'A') {
+            let href = '';
+            try { href = new URL(child.getAttribute('href') || '', baseUrl).href; } catch (e) { /* lien ignoré */ }
+            out += /^https?:/i.test(href)
+              ? `<a${clsAttr} href="${escapeHtml(href)}" target="_blank" rel="noopener">${walk(child)}</a>`
+              : walk(child);
+          } else {
+            out += walk(child);   // balise inconnue : on garde seulement son contenu
+          }
+        });
+        return out;
+      };
+      return walk(doc.body.firstElementChild);
+    }
+
+    // Même conversion que sur les pages d'unité pour le français (\n\n -> <br><br>, \n -> <br>)
+    function frNewlinesToBr(text) {
+      return text.replace(/\n\s*\n/g, '<br><br>').replace(/([^\n])\n([^\n])/g, '$1<br>$2');
+    }
+
+    // "Special Attack: Sabacc Shuffle (cooldown: 4)" -> { type, name, cooldown }
+    function parseAbilityTitle(text) {
+      let cooldown = null;
+      let rest = (text || '').trim();
+      const cd = rest.match(/\(\s*(?:cooldown|délai|delai)\s*:\s*(\d+)\s*\)\s*$/i);
+      if (cd) { cooldown = cd[1]; rest = rest.slice(0, cd.index).trim(); }
+      const idx = rest.indexOf(':');
+      if (idx > 0 && idx < rest.length - 1) {
+        return { type: rest.slice(0, idx).trim(), name: rest.slice(idx + 1).trim(), cooldown };
+      }
+      return { type: '', name: rest, cooldown };
+    }
+
+    // Récupère l'objet translationsFr déclaré dans le <script> de la page d'unité
+    function extractTranslationsFr(pageText) {
+      const result = {};
+      const start = pageText.indexOf('translationsFr');
+      if (start === -1) return result;
+      const endMatch = /\n\s*\};/.exec(pageText.slice(start));
+      const block = endMatch ? pageText.slice(start, start + endMatch.index) : pageText.slice(start);
+      const re = /"([^"]+)"\s*:\s*"((?:[^"\\]|\\.)*)"/g;
+      let m;
+      while ((m = re.exec(block)) !== null) {
+        try { result[m[1]] = JSON.parse('"' + m[2] + '"'); } catch (e) { /* on ignore la clé */ }
+      }
+      return result;
+    }
+
+    // Transforme le HTML d'une page d'unité en liste de capacités { title, desc } (en / fr)
+    function parseUnitPage(pageText, pageUrl) {
+      const doc = new DOMParser().parseFromString(pageText, 'text/html');
+      const fr = extractTranslationsFr(pageText);
+      const abilities = [];
+
+      doc.querySelectorAll('.capacity-container').forEach(container => {
+        // titre = h2 le plus proche avant le conteneur
+        let h2 = container.previousElementSibling;
+        while (h2 && h2.tagName !== 'H2') h2 = h2.previousElementSibling;
+
+        const paras = [...container.querySelectorAll('p')];
+        if (!paras.length) return;
+
+        const descEn = paras.map(p => htmlToText(p.innerHTML, true)).join('\n\n');
+        const descFr = paras.map(p =>
+          (p.id && fr[p.id] != null) ? htmlToText(fr[p.id], false) : htmlToText(p.innerHTML, true)
+        ).join('\n\n');
+
+        const titleEn = h2 ? htmlToText(h2.innerHTML, true) : '';
+        const titleFr = (h2 && h2.id && fr[h2.id] != null) ? htmlToText(fr[h2.id], false) : titleEn;
+
+        // Effets déclarés dans la page : data-buffs / data-debuffs (ids de effet.json).
+        // Si aucun des deux attributs n'existe, effectIds reste null (=> repli sur la recherche dans le texte).
+        let effectIds = null;
+        if (container.hasAttribute('data-buffs') || container.hasAttribute('data-debuffs')) {
+          effectIds = new Set(
+            `${container.getAttribute('data-buffs') || ''},${container.getAttribute('data-debuffs') || ''}`
+              .split(',').map(x => parseInt(x.trim(), 10)).filter(n => !isNaN(n))
+          );
+        }
+
+        // Version enrichie (couleurs, sauts de ligne) pour l'affichage
+        const htmlEn = paras.map(p => sanitizeRichText(p.innerHTML, pageUrl)).join('<br><br>');
+        const htmlFr = paras.map(p =>
+          (p.id && fr[p.id] != null) ? sanitizeRichText(frNewlinesToBr(fr[p.id]), pageUrl) : sanitizeRichText(p.innerHTML, pageUrl)
+        ).join('<br><br>');
+
+        // Image de la capacité (chemin relatif à la page de l'unité -> URL absolue)
+        let image = null;
+        const img = container.querySelector('.left-column img');
+        if (img && img.getAttribute('src')) {
+          try { image = new URL(img.getAttribute('src'), pageUrl).href; } catch (e) { /* pas d'image */ }
+        }
+
+        abilities.push({
+          head: { en: parseAbilityTitle(titleEn), fr: parseAbilityTitle(titleFr) },
+          desc: { en: descEn, fr: descFr },          // texte brut (utilisé pour la détection de repli)
+          descHtml: { en: htmlEn, fr: htmlFr },      // texte enrichi (affichage)
+          image,
+          effectIds
+        });
+      });
+      return abilities;
+    }
+
+    function loadUnitAbilities(unit) {
+      if (!abilityCache.has(unit.id)) {
+        const p = fetch(unit.page)
+          .then(res => { if (!res.ok) throw new Error(res.status); return res.text(); })
+          .then(text => parseUnitPage(text, unit.page));
+        p.catch(() => abilityCache.delete(unit.id));   // on pourra réessayer
+        abilityCache.set(unit.id, p);
+      }
+      return abilityCache.get(unit.id);
+    }
+
+    // Une capacité applique l'effet :
+    //  - si la page déclare ses effets (data-buffs / data-debuffs) : on se fie uniquement à cette liste d'ids ;
+    //  - sinon (page pas encore migrée) : repli sur le nom anglais de l'effet cherché comme mot entier dans la
+    //    description ("Target Locked" ne compte pas pour "Target Lock").
+    function abilityAppliesEffect(ability, effect) {
+      if (ability.effectIds) return ability.effectIds.has(effect.id);
+
+      const name = (effect['name-en'] || '').trim();
+      if (!name) return false;
+      const re = new RegExp('(?<![\\p{L}\\p{N}])' + escapeRegExp(name) + '(?![\\p{L}\\p{N}])', 'iu');
+      return re.test(ability.desc.en || '');
+    }
+
+    // Construit le test de capacité correspondant aux filtres actifs (ou null si aucun filtre d'effet)
+    function buildAbilityFilter(selectedEffect, effectSearch) {
+      if (!selectedEffect && !effectSearch) return null;
+      const searchEffects = effectSearch
+        ? effectsList.filter(e => ((currentLang === 'fr' ? e['name-fr'] : e['name-en']) || e['name-en'] || '').toLowerCase().includes(effectSearch))
+        : [];
+      return ability =>
+        (!selectedEffect || abilityAppliesEffect(ability, selectedEffect)) &&
+        (!effectSearch || searchEffects.some(e => abilityAppliesEffect(ability, e)));
+    }
+
+    function renderAbilitiesHtml(abilities) {
+      const isFr = (currentLang === 'fr');
+      if (!abilities.length) {
+        return `<div class="ability-status">${isFr ? 'Capacité non détectée dans la page de l\'unité.' : 'No ability detected in the unit page.'}</div>`;
+      }
+      return `<div class="ability-box">` + abilities.map(a => {
+        const h = a.head[currentLang] || a.head.en;
+        const cooldown = h.cooldown || a.head.en.cooldown || a.head.fr.cooldown;
+        const cdHtml = cooldown ? `<span class="ability-cd">${isFr ? 'Délai' : 'Cooldown'} : ${escapeHtml(cooldown)}</span>` : '';
+        const imgHtml = a.image ? `<img class="ability-img" src="${escapeHtml(a.image)}" alt="" loading="lazy">` : '';
+        return `
+        <div class="ability-item">
+          <div class="ability-head">
+            ${imgHtml}
+            <div class="ability-titles">
+              ${h.type ? `<div class="ability-type">${escapeHtml(h.type)}</div>` : ''}
+              <div class="ability-name">${escapeHtml(h.name)}${cdHtml}</div>
+            </div>
+          </div>
+          <div class="ability-desc">${a.descHtml[currentLang] || a.descHtml.en}</div>
+        </div>`;
+      }).join('') + `</div>`;
+    }
+
+    // Charge les capacités d'une carte uniquement quand elle approche de l'écran
+    function setupAbilityLoading(abilityFilter) {
+      if (abilityObserver) { abilityObserver.disconnect(); abilityObserver = null; }
+      if (!abilityFilter) return;
+
+      const isFr = (currentLang === 'fr');
+      const fill = (slot) => {
+        const unit = characters.find(u => u.id === slot.dataset.unitId);
+        if (!unit) return;
+        loadUnitAbilities(unit)
+          .then(abilities => {
+            if (!slot.isConnected) return;   // la liste a été re-générée entre temps
+            slot.innerHTML = renderAbilitiesHtml(abilities.filter(abilityFilter));
+          })
+          .catch(() => {
+            if (!slot.isConnected) return;
+            slot.innerHTML = `<div class="ability-status">${isFr ? 'Page de l\'unité indisponible.' : 'Unit page unavailable.'}</div>`;
+          });
+      };
+
+      const slots = document.querySelectorAll('#results .ability-slot');
+      if (!('IntersectionObserver' in window)) { slots.forEach(fill); return; }
+
+      abilityObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          abilityObserver.unobserve(entry.target);
+          fill(entry.target);
+        });
+      }, { rootMargin: '500px 0px' });
+      slots.forEach(slot => abilityObserver.observe(slot));
+    }
+
     function applyFilters() {
       const unitSearch = document.getElementById("unit-search").value.trim().toLowerCase();
       const selectedBuffId = document.getElementById("buff-filter").value;
@@ -440,7 +725,9 @@
       });
 
       renderActiveFilters(selectedEffect, unitSearch, effectSearch);
-      renderCharacters(filtered);
+      const abilityFilter = buildAbilityFilter(selectedEffect, effectSearch);
+      renderCharacters(filtered, abilityFilter);
+      setupAbilityLoading(abilityFilter);
     }
 
     function updateEffectDescriptionCard(effect) {
@@ -471,7 +758,7 @@
       card.style.display = "block";
     }
 
-    function renderCharacters(list) {
+    function renderCharacters(list, abilityFilter = null) {
       const isFr = (currentLang === "fr");
       document.getElementById("result-count").textContent = list.length;
       const container = document.getElementById("results");
@@ -514,6 +801,7 @@
             <div class="card-img-container"><img src="${c.image}" alt="${name}" loading="lazy"></div>
             <div class="card-body">
               <h5 class="card-title">${name}</h5>
+              ${abilityFilter ? `<div class="ability-slot" data-unit-id="${escapeHtml(c.id)}"><div class="ability-status">${isFr ? 'Chargement des capacités…' : 'Loading abilities…'}</div></div>` : ''}
               <div class="card-text">
                 <div class="effects-container">
                   <div class="accordion-block">
